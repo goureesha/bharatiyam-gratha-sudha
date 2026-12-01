@@ -14942,5 +14942,19 @@
         "file": "assets/data/chapters/grantha_prapanchasara_sarasangraha_p17.txt"
       }
     ]
+  },
+  {
+    "id": "grantha_prapanchasara_sarasangraha_vol2",
+    "title": "ಪ್ರಪಂಚಸಾರ ಸಾರಸಂಗ್ರಹಃ (ಭಾಗ ೨)",
+    "titleEn": "Prapanchasara Sarasangraha Part 2",
+    "category": "grantha",
+    "icon": "📜",
+    "chapters": [
+      {
+        "id": "grantha_prapanchasara_sarasangraha_p18",
+        "title": "ಅಷ್ಟಾದಶಃ ಪಟಲಃ — ಸಂತಾನಗೋಪಾಲ, ಕುಬೇರ, ಜ್ವರಶಾಂತಿ, ಇಂದ್ರ, ಇಂದ್ರಾಣೀ ಹಾಗೂ ಪ್ರಣವ-ಶಕ್ತಿಪ್ರಣವ ವಿಧಾನಮ್ (ಪುಟಗಳು ೨೪-೬೯ ಸಂಪೂರ್ಣ)",
+        "file": "assets/data/chapters/grantha_prapanchasara_sarasangraha_p18.txt"
+      }
+    ]
   }
 ]
