@@ -15031,5 +15031,19 @@
         "file": "assets/data/chapters/grantha_prapanchasara_sarasangraha_anubandha.txt"
       }
     ]
+  },
+  {
+    "id": "grantha_shri_vidyarnava_tantram_vol1",
+    "title": "ಶ್ರೀವಿದ್ಯಾರ್ಣವ ತನ್ತ್ರಮ್ (ಭಾಗ ೧)",
+    "titleEn": "Shri Vidyarnava Tantram Part 1",
+    "category": "grantha",
+    "icon": "📜",
+    "chapters": [
+      {
+        "id": "grantha_shri_vidyarnava_tantram_vol1_s1",
+        "title": "ಪ್ರಥಮಃ ಶ್ವಾಸಃ — ಮಂಗಲಾಚರಣ, ಕಾದಿ-ಕಾಲೀಮತ ಕಥನ, ಪಂಚಾಮ್ನಾಯ ಗುರುಪರಂಪರಾ-ಪಾದುಕಾರ್ಚನ ಹಾಗೂ ಗುರು-ಶಿಷ್ಯ ಲಕ್ಷಣಮ್ (ಪುಟಗಳು ೧೧೪-೧೪೪ ಸಂಪೂರ್ಣ)",
+        "file": "assets/data/chapters/grantha_shri_vidyarnava_tantram_vol1_s1.txt"
+      }
+    ]
   }
 ]
