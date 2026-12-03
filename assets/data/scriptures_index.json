@@ -15095,5 +15095,19 @@
         "file": "assets/data/chapters/grantha_shri_vidyarnava_tantram_vol1_s11.txt"
       }
     ]
+  },
+  {
+    "id": "grantha_shri_vidyarnava_tantram_vol2",
+    "title": "ಶ್ರೀವಿದ್ಯಾರ್ಣವ ತನ್ತ್ರಮ್ (ಪೂರ್ವಾರ್ಧ - ಭಾಗ ೨)",
+    "titleEn": "Shri Vidyarnava Tantram Purvardham Part 2",
+    "category": "grantha",
+    "icon": "📜",
+    "chapters": [
+      {
+        "id": "grantha_shri_vidyarnava_tantram_vol2_s12",
+        "title": "ದ್ವಾದಶಃ ಶ್ವಾಸಃ — ಶ್ರೀಚಕ್ರನಿರ್ಮಾಣ, ಮಣ್ಡಪ-ಅಷ್ಟಕುಣ್ಡ ನಿರ್ಮಾಣ, ವಾಸ್ತುಪೂಜಾ, ಅಂಕುರಾರ್ಪಣ, ದೀಕ್ಷಾಕಾಲನಿರ್ಣಯ, ಸರ್ವತೋಭದ್ರಮಣ್ಡಲ ಹಾಗೂ ಅಗ್ನಿಸಂಸ್ಕಾರ-ಹೋಮ ವಿಧಿಃ (ಪುಟಗಳು ೧೮-೭೮ ಸಂಪೂರ್ಣ)",
+        "file": "assets/data/chapters/grantha_shri_vidyarnava_tantram_vol2_s12.txt"
+      }
+    ]
   }
 ]
