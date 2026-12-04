@@ -15139,5 +15139,19 @@
         "file": "assets/data/chapters/grantha_shri_vidyarnava_tantram_vol2_s18.txt"
       }
     ]
+  },
+  {
+    "id": "grantha_shri_vidyarnava_tantram_vol3",
+    "title": "ಶ್ರೀವಿದ್ಯಾರ್ಣವ ತನ್ತ್ರಮ್ (ಉತ್ತರಾರ್ಧ - ಭಾಗ ೧)",
+    "titleEn": "Shri Vidyarnava Tantram Uttarardham Part 1",
+    "category": "grantha",
+    "icon": "📜",
+    "chapters": [
+      {
+        "id": "grantha_shri_vidyarnava_tantram_vol3_s19",
+        "title": "ಏಕೋನವಿಂಶಃ ಶ್ವಾಸಃ — ಷಡಂಗವಾಸನಾ, ಯೋಗಪೀಠ-ಅನ್ತರ್ಯಾಗ, ಪಾರ್ಥಿವ-ಪಾರದಲಿಂಗ, ಚತುರ್ವಿಂಶತಿ ವಿಷ್ಣುಮೂರ್ತಿ-ಶಾಲಗ್ರಾಮ ಲಕ್ಷಣ, ಷೋಡಶೋಪಚಾರ-ದೇವಶುದ್ಧಿ ಹಾಗೂ ಆರಾಧನೋದ್ವಾಸನ ವಿಧಿಃ (ಪುಟಗಳು ೧೮-೭೭ ಸಂಪೂರ್ಣ)",
+        "file": "assets/data/chapters/grantha_shri_vidyarnava_tantram_vol3_s19.txt"
+      }
+    ]
   }
 ]
