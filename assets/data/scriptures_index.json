@@ -15217,5 +15217,19 @@
         "file": "assets/data/chapters/grantha_shri_vidyarnava_tantram_vol4_s30.txt"
       }
     ]
+  },
+  {
+    "id": "grantha_shri_vidyarnava_tantram_vol5",
+    "title": "ಶ್ರೀವಿದ್ಯಾರ್ಣವ ತನ್ತ್ರಮ್ (ಉತ್ತರಾರ್ಧ - ಭಾಗ ೩)",
+    "titleEn": "Shri Vidyarnava Tantram Uttarardham Part 3",
+    "category": "grantha",
+    "icon": "📜",
+    "chapters": [
+      {
+        "id": "grantha_shri_vidyarnava_tantram_vol5_s31",
+        "title": "ಏಕತ್ರಿಂಶಃ ಶ್ವಾಸಃ — ತ್ರೈಯಂಬಕ ಮಂತ್ರಾಭಿಧಾನ, ಗಾಯತ್ರೀವಿಧಾನ, ಕಾದಿಮತ ಮಂತ್ರಪಾರಾಯಣಕ್ರಮ ಹಾಗೂ ಶ್ರೀಚಕ್ರಾದಿ ಲಲಿತಾಯಂತ್ರೋದ್ಧಾರ ವಿಧಿಃ (ಪುಟಗಳು ೨೨-೭೯ ಸಂಪೂರ್ಣ)",
+        "file": "assets/data/chapters/grantha_shri_vidyarnava_tantram_vol5_s31.txt"
+      }
+    ]
   }
 ]
