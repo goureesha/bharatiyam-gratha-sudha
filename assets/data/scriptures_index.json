@@ -15178,5 +15178,19 @@
         "file": "assets/data/chapters/grantha_shri_vidyarnava_tantram_vol3_s24.txt"
       }
     ]
+  },
+  {
+    "id": "grantha_shri_vidyarnava_tantram_vol4",
+    "title": "ಶ್ರೀವಿದ್ಯಾರ್ಣವ ತನ್ತ್ರಮ್ (ಉತ್ತರಾರ್ಧ - ಭಾಗ ೨)",
+    "titleEn": "Shri Vidyarnava Tantram Uttarardham Part 2",
+    "category": "grantha",
+    "icon": "📜",
+    "chapters": [
+      {
+        "id": "grantha_shri_vidyarnava_tantram_vol4_s25",
+        "title": "ಪಂಚವಿಂಶಃ ಶ್ವಾಸಃ — ಭುವನೇಶ್ವರೀ ಮಂತ್ರೋದ್ಧಾರ, ಯಂತ್ರ-ಸ್ತೋತ್ರ, ಮಹಿಷಮರ್ದಿನೀ-ಭದ್ರಕಾಳೀ-ಮಹಾಕಾಳೀ-ಶ್ಮಶಾನಕಾಳೀ ಹಾಗೂ ಆರ್ದ್ರಾಪಟೀ-ದಕ್ಷಿಣಾಕಾಳೀ ಪ್ರಯೋಗ ವಿಧಿಃ (ಪುಟಗಳು ೧೮-೯೫ ಸಂಪೂರ್ಣ)",
+        "file": "assets/data/chapters/grantha_shri_vidyarnava_tantram_vol4_s25.txt"
+      }
+    ]
   }
 ]
