@@ -15320,5 +15320,19 @@
         "file": "assets/data/chapters/grantha_brihat_jataka_dashadhyayi_a11_25.txt"
       }
     ]
+  },
+  {
+    "id": "grantha_brihat_jataka_bhattotpala",
+    "title": "ಬೃಹಜ್ಜಾತಕಮ್ (ಭಟ್ಟೋತ್ಪಲವಿವೃತ್ತಿಸಹಿತಮ್)",
+    "titleEn": "Brihat Jataka with Bhattotpala Vivrutti",
+    "category": "grantha",
+    "icon": "🌟",
+    "chapters": [
+      {
+        "id": "grantha_brihat_jataka_bhattotpala_a01",
+        "title": "ಪ್ರಥಮಾಧ್ಯಾಯಃ — ರಾಶಿಪ್ರಭೇದಾಧ್ಯಾಯಃ (ಭಟ್ಟೋತ್ಪಲ ವಿವೃತ್ತಿ ಸಹಿತ, ಪುಟಗಳು ೧೪-೪೬ ಸಂಪೂರ್ಣ)",
+        "file": "assets/data/chapters/grantha_brihat_jataka_bhattotpala_a01.txt"
+      }
+    ]
   }
 ]
