@@ -15643,5 +15643,17 @@
         "file": "assets/data/chapters/grantha_prashna_marga_part2_a32.txt"
       }
     ]
+  },
+  {
+    "id": "grantha_bodhayana_brahmakarma",
+    "title": "ಬೋಧಾಯನೀಯ ಬ್ರಹ್ಮಕರ್ಮಸಮುಚ್ಚಯಃ (ಕನ್ನಡ ಅನುವಾದ ಸಹಿತ)",
+    "category": "grantha",
+    "chapters": [
+      {
+        "id": "grantha_bodhayana_brahmakarma_a01",
+        "title": "ಆಹ್ನಿಕಕಾಂಡಮ್ — ಭಾಗ ೧ (ಪ್ರಾತಃಸ್ಮರಣ, ಶೌಚ, ಸ್ನಾನ, ಆಚಮನ, ಭಸ್ಮಧಾರಣ, ಸಂಧ್ಯೋಪಾಸನ — ಪತ್ರಗಳು ೧-೧೦)",
+        "file": "assets/data/chapters/grantha_bodhayana_brahmakarma_a01.txt"
+      }
+    ]
   }
 ]
