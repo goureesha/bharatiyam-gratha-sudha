@@ -7,11 +7,11 @@
       "icon": "🐘",
       "imageAsset": "assets/images/ganesha.png",
       "color": "#FFE65100",
-      "count": 207,
+      "count": 199,
       "shlokaCount": 88,
       "mantraCount": 82,
       "bhajanaCount": 44,
-      "svaraCount": 32,
+      "svaraCount": 30,
       "stotras": [
         {
           "id": "bhajana_BMActivity_541",
@@ -270,16 +270,6 @@
           "source": "AshtottaraActivity",
           "unicode": true,
           "type": "mantra",
-          "deityId": "ganapati",
-          "has_svara": false
-        },
-        {
-          "id": "namasthe_NamasteActivity_118",
-          "title": "ಕಿರಾತಾಷ್ಟಕಂ",
-          "font": "brhknd",
-          "source": "NamasteActivity",
-          "unicode": true,
-          "type": "shloka",
           "deityId": "ganapati",
           "has_svara": false
         },
@@ -784,16 +774,6 @@
           "has_svara": false
         },
         {
-          "id": "bhajana_BMActivity_746",
-          "title": "ಗೋಕರ್ಣ ಮಹಿಮೆ",
-          "font": "brhknd",
-          "source": "BMActivity",
-          "unicode": true,
-          "type": "bhajana",
-          "deityId": "ganapati",
-          "has_svara": false
-        },
-        {
           "id": "vrata_VVVActivity_18",
           "title": "ಚಂದ್ರ ಶಾಪ ವೃತ್ತಾಂತ",
           "font": "brhknd",
@@ -838,16 +818,6 @@
           "title": "ದೂರ್ವಾ ಗಣಪತಿ ವ್ರತ",
           "font": "brhknd",
           "source": "ASActivity",
-          "unicode": true,
-          "type": "mantra",
-          "deityId": "ganapati",
-          "has_svara": false
-        },
-        {
-          "id": "pooja_PoojaActivity_9",
-          "title": "ದೇವತಾ ಪೂಜಾ ವಿಧಿ - ಪ್ರಾರ್ಥನೆ",
-          "font": "brhknd",
-          "source": "PoojaActivity",
           "unicode": true,
           "type": "mantra",
           "deityId": "ganapati",
@@ -974,16 +944,6 @@
           "has_svara": false
         },
         {
-          "id": "namasthe_NamasteActivity_170",
-          "title": "ನಿತ್ಯ ಪ್ರಾರ್ಥನಾ ಸ್ತೋತ್ರಗಳು",
-          "font": "brhknd",
-          "source": "NamasteActivity",
-          "unicode": true,
-          "type": "shloka",
-          "deityId": "ganapati",
-          "has_svara": false
-        },
-        {
           "id": "pooja_SankashtaActivity_10",
           "title": "ನೀರಾಜನ",
           "font": "brhknd",
@@ -998,16 +958,6 @@
           "title": "ನೈವೇದ್ಯಂ.. ಮಂಗಳ ನೀರಾಜನ",
           "font": "brhknd",
           "source": "VVVActivity",
-          "unicode": true,
-          "type": "mantra",
-          "deityId": "ganapati",
-          "has_svara": true
-        },
-        {
-          "id": "mantra_MantraActivity_96",
-          "title": "ಪಂಚಾಮೃತಸ್ನಾನಂ",
-          "font": "brhknd",
-          "source": "MantraActivity",
           "unicode": true,
           "type": "mantra",
           "deityId": "ganapati",
@@ -1400,16 +1350,6 @@
           "source": "GaneshaActivity",
           "unicode": true,
           "type": "shloka",
-          "deityId": "ganapati",
-          "has_svara": false
-        },
-        {
-          "id": "bhajana_BMActivity_733",
-          "title": "ವರನ ಪೂಜೆ",
-          "font": "brhknd",
-          "source": "BMActivity",
-          "unicode": true,
-          "type": "mantra",
           "deityId": "ganapati",
           "has_svara": false
         },
@@ -2004,16 +1944,6 @@
           "has_svara": false
         },
         {
-          "id": "mantra_MantraActivity_127",
-          "title": "ಸಭಾಪೂಜಾ",
-          "font": "brhknd",
-          "source": "MantraActivity",
-          "unicode": true,
-          "type": "mantra",
-          "deityId": "ganapati",
-          "has_svara": true
-        },
-        {
           "id": "bhajana_BMActivity_505",
           "title": "ಸರಳ ಭಜನೆಗಳು - ಗಣಪತಿ",
           "font": "brhknd",
@@ -2040,16 +1970,6 @@
           "source": "AshtottaraActivity",
           "unicode": true,
           "type": "mantra",
-          "deityId": "ganapati",
-          "has_svara": false
-        },
-        {
-          "id": "bhajana_BMActivity_154",
-          "title": "ಸುದಾಮ ಚರಿತ್ರೆ ಹಾಡು",
-          "font": "brhknd",
-          "source": "BMActivity",
-          "unicode": true,
-          "type": "bhajana",
           "deityId": "ganapati",
           "has_svara": false
         },
@@ -2092,11 +2012,11 @@
       "icon": "🔱",
       "imageAsset": "assets/images/shiva.png",
       "color": "#FF37474F",
-      "count": 511,
+      "count": 501,
       "shlokaCount": 347,
       "mantraCount": 125,
       "bhajanaCount": 76,
-      "svaraCount": 47,
+      "svaraCount": 44,
       "stotras": [
         {
           "id": "shiva_ShivaActivity_167",
@@ -2459,16 +2379,6 @@
           "has_svara": true
         },
         {
-          "id": "mantra_MantraActivity_130",
-          "title": "ಆಶೀರ್ವಚನ ಮಂತ್ರಾಃ",
-          "font": "brhknd",
-          "source": "MantraActivity",
-          "unicode": true,
-          "type": "mantra",
-          "deityId": "shiva",
-          "has_svara": true
-        },
-        {
           "id": "hanumanta_HSActivity_7",
           "title": "ಇಚ್ಛಿತ ಪತಿಯನ್ನೂ ಅಗಲಿದ ಮಗುವನ್ನೂ ಪಡೆದುದು",
           "font": "brhknd",
@@ -2507,16 +2417,6 @@
           "type": "mantra",
           "deityId": "shiva",
           "has_svara": false
-        },
-        {
-          "id": "mantra_MantraActivity_202",
-          "title": "ಉತ್ತರ ನೀರಾಜನ",
-          "font": "brhknd",
-          "source": "MantraActivity",
-          "unicode": true,
-          "type": "mantra",
-          "deityId": "shiva",
-          "has_svara": true
         },
         {
           "id": "shiva_ShivaActivity_64",
@@ -2669,16 +2569,6 @@
           "has_svara": false
         },
         {
-          "id": "pooja_PoojaActivity_4",
-          "title": "ಕರನ್ಯಾಸ, ಅಂಗನ್ಯಾಸ",
-          "font": "brhknd",
-          "source": "PoojaActivity",
-          "unicode": true,
-          "type": "mantra",
-          "deityId": "shiva",
-          "has_svara": false
-        },
-        {
           "id": "bhajana_BMActivity_60",
           "title": "ಕರುಣಾಳು ಯಡೆಯೂರವಾಸ",
           "font": "brhknd",
@@ -2795,6 +2685,16 @@
           "source": "ShivaActivity",
           "unicode": true,
           "type": "bhajana",
+          "deityId": "shiva",
+          "has_svara": false
+        },
+        {
+          "id": "namasthe_NamasteActivity_118",
+          "title": "ಕಿರಾತಾಷ್ಟಕಂ",
+          "font": "brhknd",
+          "source": "NamasteActivity",
+          "unicode": true,
+          "type": "shloka",
           "deityId": "shiva",
           "has_svara": false
         },
@@ -2921,6 +2821,16 @@
         {
           "id": "bhajana_BMActivity_711",
           "title": "ಗೋಕರ್ಣ ಮಹಾತ್ಮೆ",
+          "font": "brhknd",
+          "source": "BMActivity",
+          "unicode": true,
+          "type": "bhajana",
+          "deityId": "shiva",
+          "has_svara": false
+        },
+        {
+          "id": "bhajana_BMActivity_746",
+          "title": "ಗೋಕರ್ಣ ಮಹಿಮೆ",
           "font": "brhknd",
           "source": "BMActivity",
           "unicode": true,
@@ -3379,16 +3289,6 @@
           "has_svara": false
         },
         {
-          "id": "pooja_HomaActivity_2",
-          "title": "ದೇವತಾ ಪ್ರಾರ್ಥನೆ",
-          "font": "brhknd",
-          "source": "HomaActivity",
-          "unicode": true,
-          "type": "shloka",
-          "deityId": "shiva",
-          "has_svara": false
-        },
-        {
           "id": "shiva_ShivaActivity_190",
           "title": "ದೇವರ್ಷಿ ಕೃತ ಶಿವ ಸ್ತೋತ್ರಮ್",
           "font": "brhknd",
@@ -3605,16 +3505,6 @@
           "source": "BMActivity",
           "unicode": true,
           "type": "bhajana",
-          "deityId": "shiva",
-          "has_svara": false
-        },
-        {
-          "id": "namasthe_NamasteActivity_182",
-          "title": "ನವಮಣಿಮಾಲಾ",
-          "font": "brhknd",
-          "source": "NamasteActivity",
-          "unicode": true,
-          "type": "shloka",
           "deityId": "shiva",
           "has_svara": false
         },
@@ -3999,16 +3889,6 @@
           "has_svara": false
         },
         {
-          "id": "mantra_MantraActivity_159",
-          "title": "ಪ್ರೋಕ್ಷಣ ಮಂತ್ರಾಃ",
-          "font": "brhknd",
-          "source": "MantraActivity",
-          "unicode": true,
-          "type": "mantra",
-          "deityId": "shiva",
-          "has_svara": true
-        },
-        {
           "id": "shiva_ShivaActivity_198",
           "title": "ಬಟುಕ ಭೈರವ ಕವಚಮ್",
           "font": "brhknd",
@@ -4049,16 +3929,6 @@
           "has_svara": false
         },
         {
-          "id": "other_EkavimshatiActivity_12",
-          "title": "ಬಲಿಚಕ್ರವರ್ತಿ",
-          "font": "brhknd",
-          "source": "EkavimshatiActivity",
-          "unicode": true,
-          "type": "mantra",
-          "deityId": "shiva",
-          "has_svara": false
-        },
-        {
           "id": "bhajana_BMActivity_413",
           "title": "ಬಸವಾನಿ ದೇವನೇ ಸೋಮೇಶ/ ಶ್ರೀ ಸೋಮೇಶ್ವರ ರತ್ನಮಾಲಿಕಾ",
           "font": "brhknd",
@@ -4075,16 +3945,6 @@
           "source": "ShivaActivity",
           "unicode": true,
           "type": "shloka",
-          "deityId": "shiva",
-          "has_svara": false
-        },
-        {
-          "id": "other_EkavimshatiActivity_9",
-          "title": "ಬಾಲರಾಮ",
-          "font": "brhknd",
-          "source": "EkavimshatiActivity",
-          "unicode": true,
-          "type": "mantra",
           "deityId": "shiva",
           "has_svara": false
         },
@@ -4269,42 +4129,12 @@
           "has_svara": false
         },
         {
-          "id": "pooja_HomaActivity_0",
-          "title": "ಮಂಗಲಾಚರಣಂ",
-          "font": "brhknd",
-          "source": "HomaActivity",
-          "unicode": true,
-          "type": "shloka",
-          "deityId": "shiva",
-          "has_svara": false
-        },
-        {
           "id": "bhajana_BMActivity_331",
           "title": "ಮಂಗಳಾಂಗನಾ ಮಂಜುನಾಥನಾ",
           "font": "brhknd",
           "source": "BMActivity",
           "unicode": true,
           "type": "bhajana",
-          "deityId": "shiva",
-          "has_svara": false
-        },
-        {
-          "id": "namasthe_NamasteActivity_173",
-          "title": "ಮಂಗಳಾಷ್ಟಕಮ್",
-          "font": "brhknd",
-          "source": "NamasteActivity",
-          "unicode": true,
-          "type": "shloka",
-          "deityId": "shiva",
-          "has_svara": false
-        },
-        {
-          "id": "namasthe_NamasteActivity_174",
-          "title": "ಮಂಗಳಾಷ್ಟಕಮ್ (ಕನ್ನಡ)",
-          "font": "brhknd",
-          "source": "NamasteActivity",
-          "unicode": true,
-          "type": "shloka",
           "deityId": "shiva",
           "has_svara": false
         },
@@ -4533,16 +4363,6 @@
           "title": "ಮಹೇಶ್ವರ ಸ್ತೋತ್ರಂ",
           "font": "brhknd",
           "source": "ShivaActivity",
-          "unicode": true,
-          "type": "shloka",
-          "deityId": "shiva",
-          "has_svara": false
-        },
-        {
-          "id": "namasthe_NamasteActivity_177",
-          "title": "ಮಾತೃ ಸ್ತೋತ್ರಮ್",
-          "font": "brhknd",
-          "source": "NamasteActivity",
           "unicode": true,
           "type": "shloka",
           "deityId": "shiva",
@@ -7217,7 +7037,7 @@
       "icon": "🌺",
       "imageAsset": "assets/images/devi.png",
       "color": "#FFAD1457",
-      "count": 1344,
+      "count": 1356,
       "shlokaCount": 852,
       "mantraCount": 184,
       "bhajanaCount": 256,
@@ -9874,6 +9694,16 @@
           "has_svara": false
         },
         {
+          "id": "ashtottara_AshtottaraActivity_89",
+          "title": "ಗೋಮಾತಾ",
+          "font": "brhknd",
+          "source": "AshtottaraActivity",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "devi",
+          "has_svara": false
+        },
+        {
           "id": "bhajana_BMActivity_929",
           "title": "ಗೌರಿ ಆರತಿ ಹಾಡು, ಪೂಜೆ ಮಾಡೋಣ",
           "font": "brhknd",
@@ -10750,6 +10580,16 @@
           "source": "NamasteActivity",
           "unicode": true,
           "type": "shloka",
+          "deityId": "devi",
+          "has_svara": false
+        },
+        {
+          "id": "namasthe_NamasteActivity_110",
+          "title": "ತುಂಗಾ ಆರತಿ / ತುಂಗಾದೇವ್ಯಾಃ ಆರಾತ್ರಿಕಂ",
+          "font": "brhknd",
+          "source": "NamasteActivity",
+          "unicode": true,
+          "type": "bhajana",
           "deityId": "devi",
           "has_svara": false
         },
@@ -12084,6 +11924,16 @@
           "has_svara": false
         },
         {
+          "id": "namasthe_NamasteActivity_23",
+          "title": "ನದೀ ತಾರತಮ್ಯ ಸ್ತೋತ್ರಂ",
+          "font": "brhknd",
+          "source": "NamasteActivity",
+          "unicode": true,
+          "type": "shloka",
+          "deityId": "devi",
+          "has_svara": false
+        },
+        {
           "id": "namasthe_NamasteActivity_9",
           "title": "ನದೀ ಸ್ತೋತ್ರಂ",
           "font": "brhknd",
@@ -12228,6 +12078,16 @@
           "title": "ನವಮಂಗಳ ಸ್ತೋತ್ರಂ",
           "font": "brhknd",
           "source": "ParvatiActivity",
+          "unicode": true,
+          "type": "shloka",
+          "deityId": "devi",
+          "has_svara": false
+        },
+        {
+          "id": "namasthe_NamasteActivity_182",
+          "title": "ನವಮಣಿಮಾಲಾ",
+          "font": "brhknd",
+          "source": "NamasteActivity",
           "unicode": true,
           "type": "shloka",
           "deityId": "devi",
@@ -13694,6 +13554,16 @@
           "has_svara": false
         },
         {
+          "id": "ashtottara_AshtottaraActivity_312",
+          "title": "ಭಗವತೀ",
+          "font": "brhknd",
+          "source": "AshtottaraActivity",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "devi",
+          "has_svara": false
+        },
+        {
           "id": "devi_ParvatiActivity_242",
           "title": "ಭಗವತ್ಯಷ್ಟಕಂ",
           "font": "brhknd",
@@ -14844,6 +14714,16 @@
           "has_svara": false
         },
         {
+          "id": "namasthe_NamasteActivity_177",
+          "title": "ಮಾತೃ ಸ್ತೋತ್ರಮ್",
+          "font": "brhknd",
+          "source": "NamasteActivity",
+          "unicode": true,
+          "type": "shloka",
+          "deityId": "devi",
+          "has_svara": false
+        },
+        {
           "id": "devi_ParvatiActivity_382",
           "title": "ಮಾತೃಕಾ ದೇವಿ ಸ್ತೋತ್ರಮ್",
           "font": "brhknd",
@@ -14868,6 +14748,26 @@
           "title": "ಮಾತೃಕಾಸ್ತೋತ್ರಮ್",
           "font": "brhknd",
           "source": "ParvatiActivity",
+          "unicode": true,
+          "type": "shloka",
+          "deityId": "devi",
+          "has_svara": false
+        },
+        {
+          "id": "namasthe_NamasteActivity_288",
+          "title": "ಮಾತೃಗಣಾ ಸ್ತೋತ್ರಮ್",
+          "font": "brhknd",
+          "source": "NamasteActivity",
+          "unicode": true,
+          "type": "shloka",
+          "deityId": "devi",
+          "has_svara": false
+        },
+        {
+          "id": "namasthe_NamasteActivity_21",
+          "title": "ಮಾತೃಪಂಚಕಂ",
+          "font": "brhknd",
+          "source": "NamasteActivity",
           "unicode": true,
           "type": "shloka",
           "deityId": "devi",
@@ -19794,6 +19694,16 @@
           "has_svara": false
         },
         {
+          "id": "namasthe_NamasteActivity_250",
+          "title": "ಸಂಕ್ಷಿಪ್ತ ಗೋ ಪೂಜಾ",
+          "font": "brhknd",
+          "source": "NamasteActivity",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "devi",
+          "has_svara": false
+        },
+        {
           "id": "devi_TulasiActivity_5",
           "title": "ಸಂಕ್ಷಿಪ್ತ ತುಲಸೀ ಪೂಜಾ ವಿಧಿಃ",
           "font": "brhknd",
@@ -20374,6 +20284,16 @@
           "has_svara": false
         },
         {
+          "id": "other_EkavimshatiActivity_3",
+          "title": "ಸೌಮ್ಯನಾಯಕಿ",
+          "font": "brhknd",
+          "source": "EkavimshatiActivity",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "devi",
+          "has_svara": false
+        },
+        {
           "id": "ashtottara_AshtottaraActivity_159",
           "title": "ಸ್ಕಂದಮಾತಾದೇವಿ",
           "font": "brhknd",
@@ -20398,6 +20318,16 @@
           "title": "ಸ್ವಧಾ ದೇವಿ ಸ್ತೋತ್ರ",
           "font": "brhknd",
           "source": "ParvatiActivity",
+          "unicode": true,
+          "type": "shloka",
+          "deityId": "devi",
+          "has_svara": false
+        },
+        {
+          "id": "namasthe_NamasteActivity_176",
+          "title": "ಸ್ವಧಾ ಸ್ತೋತ್ರಮ್",
+          "font": "brhknd",
+          "source": "NamasteActivity",
           "unicode": true,
           "type": "shloka",
           "deityId": "devi",
@@ -20614,6 +20544,16 @@
           "has_svara": false
         },
         {
+          "id": "ashtottara_AshtottaraActivity_209",
+          "title": "ಹಾಸನಾಂಬ",
+          "font": "brhknd",
+          "source": "AshtottaraActivity",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "devi",
+          "has_svara": false
+        },
+        {
           "id": "devi_ParvatiActivity_299",
           "title": "ಹಿಂಗುಲಾಂಬಿಕಾ ಮೂಲಾಕ್ಷರ ಸಹಸ್ರನಾಮ ಸ್ತೋತ್ರಮ್",
           "font": "brhknd",
@@ -20672,7 +20612,7 @@
       "icon": "🔵",
       "imageAsset": "assets/images/vishnu.png",
       "color": "#FF1565C0",
-      "count": 795,
+      "count": 791,
       "shlokaCount": 334,
       "mantraCount": 120,
       "bhajanaCount": 339,
@@ -27529,16 +27469,6 @@
           "has_svara": false
         },
         {
-          "id": "ashtottara_AshtottaraActivity_196",
-          "title": "ಶ್ರೀಮಾರ್ಕಂಡೇಯ",
-          "font": "brhknd",
-          "source": "AshtottaraActivity",
-          "unicode": true,
-          "type": "mantra",
-          "deityId": "vishnu",
-          "has_svara": false
-        },
-        {
           "id": "vishnu_VishnuActivity_90",
           "title": "ಶ್ರೀರಂಗ ಸ್ತೋತ್ರಮ್",
           "font": "brhknd",
@@ -27909,16 +27839,6 @@
           "has_svara": false
         },
         {
-          "id": "ashtottara_AshtottaraActivity_207",
-          "title": "ಸಪ್ತಚಿರಂಜೀವಿ",
-          "font": "brhknd",
-          "source": "AshtottaraActivity",
-          "unicode": true,
-          "type": "mantra",
-          "deityId": "vishnu",
-          "has_svara": false
-        },
-        {
           "id": "vishnu_VenkateshaActivity_24",
           "title": "ಸಪ್ತರ್ಷೀಕೃತ ಶ್ರೀ ವೆಂಕಟೇಶ್ವರ ಶರಣಾಗತಿ ಸ್ತೋತ್ರಮ್",
           "font": "brhknd",
@@ -28195,16 +28115,6 @@
           "source": "BMActivity",
           "unicode": true,
           "type": "bhajana",
-          "deityId": "vishnu",
-          "has_svara": false
-        },
-        {
-          "id": "other_EkavimshatiActivity_3",
-          "title": "ಸೌಮ್ಯನಾಯಕಿ",
-          "font": "brhknd",
-          "source": "EkavimshatiActivity",
-          "unicode": true,
-          "type": "mantra",
           "deityId": "vishnu",
           "has_svara": false
         },
@@ -28599,16 +28509,6 @@
           "has_svara": false
         },
         {
-          "id": "namasthe_NamasteActivity_263",
-          "title": "ಹೋಲಿಕಾ ಸ್ತೋತ್ರಮ್",
-          "font": "brhknd",
-          "source": "NamasteActivity",
-          "unicode": true,
-          "type": "shloka",
-          "deityId": "vishnu",
-          "has_svara": false
-        },
-        {
           "id": "bhajana_BMActivity_688",
           "title": "ಹ್ಯಾಂಗೆ ಮೆಚ್ಚಿದೆ",
           "font": "brhknd",
@@ -28637,7 +28537,7 @@
       "icon": "🦚",
       "imageAsset": "assets/images/krishna.png",
       "color": "#FF283593",
-      "count": 406,
+      "count": 384,
       "shlokaCount": 151,
       "mantraCount": 30,
       "bhajanaCount": 255,
@@ -28714,16 +28614,6 @@
           "has_svara": false
         },
         {
-          "id": "namasthe_NamasteActivity_304",
-          "title": "ಅಗ್ನೇರ್ದೇವಸ್ಯ ಸ್ತವನಂ",
-          "font": "brhknd",
-          "source": "NamasteActivity",
-          "unicode": true,
-          "type": "shloka",
-          "deityId": "krishna",
-          "has_svara": false
-        },
-        {
           "id": "vrata_KAVActivity_10",
           "title": "ಅಘ್ರ್ಯಂ .. ಪ್ರಾರ್ಥನಂ",
           "font": "brhknd",
@@ -28740,16 +28630,6 @@
           "source": "Vidyarnava",
           "unicode": true,
           "type": "mantra",
-          "deityId": "krishna",
-          "has_svara": false
-        },
-        {
-          "id": "namasthe_NamasteActivity_209",
-          "title": "ಅಧಿಕ ಮಾಸ",
-          "font": "brhknd",
-          "source": "NamasteActivity",
-          "unicode": true,
-          "type": "shloka",
           "deityId": "krishna",
           "has_svara": false
         },
@@ -29054,16 +28934,6 @@
           "has_svara": false
         },
         {
-          "id": "namasthe_NamasteActivity_241",
-          "title": "ಉತ್ತರ ತೀರ್ಥಪ್ರಬಂಧ",
-          "font": "brhknd",
-          "source": "NamasteActivity",
-          "unicode": true,
-          "type": "shloka",
-          "deityId": "krishna",
-          "has_svara": false
-        },
-        {
           "id": "vrata_KAVActivity_11",
           "title": "ಉಪಾಯನದಾನಂ",
           "font": "brhknd",
@@ -29160,16 +29030,6 @@
           "source": "BMActivity",
           "unicode": true,
           "type": "bhajana",
-          "deityId": "krishna",
-          "has_svara": false
-        },
-        {
-          "id": "namasthe_NamasteActivity_6",
-          "title": "ಏಕಶ್ಲೋಕೀ",
-          "font": "brhknd",
-          "source": "NamasteActivity",
-          "unicode": true,
-          "type": "shloka",
           "deityId": "krishna",
           "has_svara": false
         },
@@ -29994,16 +29854,6 @@
           "has_svara": false
         },
         {
-          "id": "ashtottara_AshtottaraActivity_89",
-          "title": "ಗೋಮಾತಾ",
-          "font": "brhknd",
-          "source": "AshtottaraActivity",
-          "unicode": true,
-          "type": "mantra",
-          "deityId": "krishna",
-          "has_svara": false
-        },
-        {
           "id": "krishna_KrishnaActivity_31",
           "title": "ಗೋವರ್ಧನಾಷ್ಟಕಂ",
           "font": "brhknd",
@@ -30294,16 +30144,6 @@
           "has_svara": false
         },
         {
-          "id": "namasthe_NamasteActivity_140",
-          "title": "ತೀರ್ಥಪ್ರಬಂಧಃ - ಉತ್ತರ",
-          "font": "brhknd",
-          "source": "NamasteActivity",
-          "unicode": true,
-          "type": "shloka",
-          "deityId": "krishna",
-          "has_svara": false
-        },
-        {
           "id": "bhajana_MBActivity_116",
           "title": "ತುಳಸಿ ಮಧ್ಯದಿ ಇರುವ",
           "font": "brhknd",
@@ -30454,16 +30294,6 @@
           "has_svara": false
         },
         {
-          "id": "namasthe_NamasteActivity_266",
-          "title": "ದ್ರೋಣ ಪರ್ವ",
-          "font": "brhknd",
-          "source": "NamasteActivity",
-          "unicode": true,
-          "type": "shloka",
-          "deityId": "krishna",
-          "has_svara": false
-        },
-        {
           "id": "bhajana_BMActivity_648",
           "title": "ದ್ರೌಪದಿ ಮಾನ ಸಂರಕ್ಷಣೆ ಹಾಡು",
           "font": "brhknd",
@@ -30594,42 +30424,12 @@
           "has_svara": false
         },
         {
-          "id": "namasthe_NamasteActivity_23",
-          "title": "ನದೀ ತಾರತಮ್ಯ ಸ್ತೋತ್ರಂ",
-          "font": "brhknd",
-          "source": "NamasteActivity",
-          "unicode": true,
-          "type": "shloka",
-          "deityId": "krishna",
-          "has_svara": false
-        },
-        {
           "id": "bhajana_BMActivity_500",
           "title": "ನರಜನ್ಮ ಬಂದಾಗ",
           "font": "brhknd",
           "source": "BMActivity",
           "unicode": true,
           "type": "bhajana",
-          "deityId": "krishna",
-          "has_svara": false
-        },
-        {
-          "id": "namasthe_NamasteActivity_226",
-          "title": "ನಾರದ ಸ್ತೋತ್ರಂ",
-          "font": "brhknd",
-          "source": "NamasteActivity",
-          "unicode": true,
-          "type": "shloka",
-          "deityId": "krishna",
-          "has_svara": false
-        },
-        {
-          "id": "namasthe_NamasteActivity_227",
-          "title": "ನಾರದ ಸ್ತೋತ್ರಂ",
-          "font": "brhknd",
-          "source": "NamasteActivity",
-          "unicode": true,
-          "type": "shloka",
           "deityId": "krishna",
           "has_svara": false
         },
@@ -30690,16 +30490,6 @@
           "source": "BMActivity",
           "unicode": true,
           "type": "bhajana",
-          "deityId": "krishna",
-          "has_svara": false
-        },
-        {
-          "id": "pooja_PoojaActivity_25",
-          "title": "ನೈವೇದ್ಯ  =  ಸಂಸ್ಕೃತ ಭಾಷೆಯಲ್ಲಿ",
-          "font": "brhknd",
-          "source": "PoojaActivity",
-          "unicode": true,
-          "type": "mantra",
           "deityId": "krishna",
           "has_svara": false
         },
@@ -30830,16 +30620,6 @@
           "source": "BMActivity",
           "unicode": true,
           "type": "bhajana",
-          "deityId": "krishna",
-          "has_svara": false
-        },
-        {
-          "id": "namasthe_NamasteActivity_128",
-          "title": "ಪ್ರಬೋಧಸುಧಾಕರಃ",
-          "font": "brhknd",
-          "source": "NamasteActivity",
-          "unicode": true,
-          "type": "shloka",
           "deityId": "krishna",
           "has_svara": false
         },
@@ -31134,46 +30914,6 @@
           "has_svara": false
         },
         {
-          "id": "namasthe_NamasteActivity_164",
-          "title": "ಬ್ರಹ್ಮಸೂತ್ರಾಣಿ - ಅಧ್ಯಾಯ 1",
-          "font": "brhknd",
-          "source": "NamasteActivity",
-          "unicode": true,
-          "type": "shloka",
-          "deityId": "krishna",
-          "has_svara": false
-        },
-        {
-          "id": "namasthe_NamasteActivity_165",
-          "title": "ಬ್ರಹ್ಮಸೂತ್ರಾಣಿ - ಅಧ್ಯಾಯ 2",
-          "font": "brhknd",
-          "source": "NamasteActivity",
-          "unicode": true,
-          "type": "shloka",
-          "deityId": "krishna",
-          "has_svara": false
-        },
-        {
-          "id": "namasthe_NamasteActivity_166",
-          "title": "ಬ್ರಹ್ಮಸೂತ್ರಾಣಿ - ಅಧ್ಯಾಯ 3",
-          "font": "brhknd",
-          "source": "NamasteActivity",
-          "unicode": true,
-          "type": "shloka",
-          "deityId": "krishna",
-          "has_svara": false
-        },
-        {
-          "id": "namasthe_NamasteActivity_167",
-          "title": "ಬ್ರಹ್ಮಸೂತ್ರಾಣಿ - ಅಧ್ಯಾಯ 4",
-          "font": "brhknd",
-          "source": "NamasteActivity",
-          "unicode": true,
-          "type": "shloka",
-          "deityId": "krishna",
-          "has_svara": false
-        },
-        {
           "id": "bhajana_BMActivity_196",
           "title": "ಬ್ರೂಹಿ ಮುಕುಂದೇತಿ",
           "font": "brhknd",
@@ -31210,16 +30950,6 @@
           "source": "BGActivity",
           "unicode": true,
           "type": "shloka",
-          "deityId": "krishna",
-          "has_svara": false
-        },
-        {
-          "id": "ashtottara_AshtottaraActivity_312",
-          "title": "ಭಗವತೀ",
-          "font": "brhknd",
-          "source": "AshtottaraActivity",
-          "unicode": true,
-          "type": "mantra",
           "deityId": "krishna",
           "has_svara": false
         },
@@ -31454,26 +31184,6 @@
           "has_svara": false
         },
         {
-          "id": "namasthe_NamasteActivity_288",
-          "title": "ಮಾತೃಗಣಾ ಸ್ತೋತ್ರಮ್",
-          "font": "brhknd",
-          "source": "NamasteActivity",
-          "unicode": true,
-          "type": "shloka",
-          "deityId": "krishna",
-          "has_svara": false
-        },
-        {
-          "id": "namasthe_NamasteActivity_21",
-          "title": "ಮಾತೃಪಂಚಕಂ",
-          "font": "brhknd",
-          "source": "NamasteActivity",
-          "unicode": true,
-          "type": "shloka",
-          "deityId": "krishna",
-          "has_svara": false
-        },
-        {
           "id": "krishna_KrishnaActivity_11",
           "title": "ಮುಕುಂದಮಾಲಾಸ್ತೋತ್ರಮ್ (ಸಂಸ್ಕರಣ 1)",
           "font": "brhknd",
@@ -31560,16 +31270,6 @@
           "source": "BGActivity",
           "unicode": true,
           "type": "shloka",
-          "deityId": "krishna",
-          "has_svara": false
-        },
-        {
-          "id": "ashtottara_AshtottaraActivity_43",
-          "title": "ಯಾಜ್ಞವಲ್ಕ್ಯ",
-          "font": "brhknd",
-          "source": "AshtottaraActivity",
-          "unicode": true,
-          "type": "mantra",
           "deityId": "krishna",
           "has_svara": false
         },
@@ -32314,16 +32014,6 @@
           "has_svara": false
         },
         {
-          "id": "namasthe_NamasteActivity_228",
-          "title": "ಶ್ರೀನಾರದ ಭಗವಾನ್ ಸ್ತುತಿಃ",
-          "font": "brhknd",
-          "source": "NamasteActivity",
-          "unicode": true,
-          "type": "shloka",
-          "deityId": "krishna",
-          "has_svara": false
-        },
-        {
           "id": "ashtottara_AshtottaraActivity_13",
           "title": "ಶ್ರೀಮದ್ಭಗವದ್ಗೀತಾ",
           "font": "brhknd",
@@ -32370,16 +32060,6 @@
           "source": "KrishnaActivity",
           "unicode": true,
           "type": "shloka",
-          "deityId": "krishna",
-          "has_svara": false
-        },
-        {
-          "id": "namasthe_NamasteActivity_250",
-          "title": "ಸಂಕ್ಷಿಪ್ತ ಗೋ ಪೂಜಾ",
-          "font": "brhknd",
-          "source": "NamasteActivity",
-          "unicode": true,
-          "type": "mantra",
           "deityId": "krishna",
           "has_svara": false
         },
@@ -32504,6 +32184,16 @@
           "has_svara": true
         },
         {
+          "id": "bhajana_BMActivity_154",
+          "title": "ಸುದಾಮ ಚರಿತ್ರೆ ಹಾಡು",
+          "font": "brhknd",
+          "source": "BMActivity",
+          "unicode": true,
+          "type": "bhajana",
+          "deityId": "krishna",
+          "has_svara": false
+        },
+        {
           "id": "bhajana_BMActivity_777",
           "title": "ಸುದಾಮ ಚರಿತ್ರೆ ಹಾಡು",
           "font": "brhknd",
@@ -32560,16 +32250,6 @@
           "source": "BMActivity",
           "unicode": true,
           "type": "bhajana",
-          "deityId": "krishna",
-          "has_svara": false
-        },
-        {
-          "id": "namasthe_NamasteActivity_176",
-          "title": "ಸ್ವಧಾ ಸ್ತೋತ್ರಮ್",
-          "font": "brhknd",
-          "source": "NamasteActivity",
-          "unicode": true,
-          "type": "shloka",
           "deityId": "krishna",
           "has_svara": false
         },
@@ -32712,7 +32392,7 @@
       "icon": "🏹",
       "imageAsset": "assets/images/rama.png",
       "color": "#FF2E7D32",
-      "count": 159,
+      "count": 155,
       "shlokaCount": 85,
       "mantraCount": 5,
       "bhajanaCount": 81,
@@ -32749,16 +32429,6 @@
           "has_svara": false
         },
         {
-          "id": "namasthe_NamasteActivity_237",
-          "title": "ಅಷ್ಟಾವಧಾನ ಸೇವಾ ಶ್ಲೋಕಾಃ",
-          "font": "brhknd",
-          "source": "NamasteActivity",
-          "unicode": true,
-          "type": "shloka",
-          "deityId": "rama",
-          "has_svara": false
-        },
-        {
           "id": "rama_RamaActivity_0",
           "title": "ಅಹಲ್ಯಾಕೃತ ರಾಮಸ್ತೋತ್ರಂ",
           "font": "brhknd",
@@ -32775,16 +32445,6 @@
           "source": "BMActivity",
           "unicode": true,
           "type": "bhajana",
-          "deityId": "rama",
-          "has_svara": false
-        },
-        {
-          "id": "mantra_MantraActivity_144",
-          "title": "ಆಶೀರ್ವಾದ ಗದ್ಯಾನಿ",
-          "font": "brhknd",
-          "source": "MantraActivity",
-          "unicode": true,
-          "type": "mantra",
           "deityId": "rama",
           "has_svara": false
         },
@@ -32835,16 +32495,6 @@
           "source": "BMActivity",
           "unicode": true,
           "type": "bhajana",
-          "deityId": "rama",
-          "has_svara": false
-        },
-        {
-          "id": "namasthe_NamasteActivity_7",
-          "title": "ಏಕಶ್ಲೋಕೀ ಸ್ತೋತ್ರಗಳು",
-          "font": "brhknd",
-          "source": "NamasteActivity",
-          "unicode": true,
-          "type": "shloka",
           "deityId": "rama",
           "has_svara": false
         },
@@ -33029,16 +32679,6 @@
           "has_svara": false
         },
         {
-          "id": "namasthe_NamasteActivity_315",
-          "title": "ತ್ರಿಮತ ಸಿದ್ಧಾಂತ ಶ್ಲೋಕ",
-          "font": "brhknd",
-          "source": "NamasteActivity",
-          "unicode": true,
-          "type": "shloka",
-          "deityId": "rama",
-          "has_svara": false
-        },
-        {
           "id": "bhajana_BMActivity_126",
           "title": "ತ್ರೈಜಗ ತುಂಬಿಹನು",
           "font": "brhknd",
@@ -33175,6 +32815,16 @@
           "source": "RamaActivity",
           "unicode": true,
           "type": "bhajana",
+          "deityId": "rama",
+          "has_svara": false
+        },
+        {
+          "id": "other_EkavimshatiActivity_9",
+          "title": "ಬಾಲರಾಮ",
+          "font": "brhknd",
+          "source": "EkavimshatiActivity",
+          "unicode": true,
+          "type": "mantra",
           "deityId": "rama",
           "has_svara": false
         },
@@ -33879,16 +33529,6 @@
           "has_svara": false
         },
         {
-          "id": "ashtottara_AshtottaraActivity_113",
-          "title": "ಶ್ರೀ ವಿದ್ಯಾರಣ್ಯ",
-          "font": "brhknd",
-          "source": "AshtottaraActivity",
-          "unicode": true,
-          "type": "mantra",
-          "deityId": "rama",
-          "has_svara": false
-        },
-        {
           "id": "rama_RamaActivity_46",
           "title": "ಶ್ರೀ ಸೀತಾರಾಮ ಸ್ತೋತ್ರಂ",
           "font": "brhknd",
@@ -34317,11 +33957,11 @@
       "icon": "🙏",
       "imageAsset": "assets/images/hanuman.png",
       "color": "#FFD84315",
-      "count": 177,
+      "count": 174,
       "shlokaCount": 88,
       "mantraCount": 21,
       "bhajanaCount": 68,
-      "svaraCount": 9,
+      "svaraCount": 8,
       "stotras": [
         {
           "id": "bhajana_MBActivity_70",
@@ -35064,16 +34704,6 @@
           "has_svara": true
         },
         {
-          "id": "mantra_MantraActivity_157",
-          "title": "ಪವಿತ್ರ ಧಾರಣ ಮಂತ್ರಃ",
-          "font": "brhknd",
-          "source": "MantraActivity",
-          "unicode": true,
-          "type": "mantra",
-          "deityId": "hanumanta",
-          "has_svara": true
-        },
-        {
           "id": "bhajana_MBActivity_63",
           "title": "ಪಾಲಯ ಮಾಂ ಪವಮಾನ",
           "font": "brhknd",
@@ -35724,16 +35354,6 @@
           "has_svara": false
         },
         {
-          "id": "namasthe_NamasteActivity_121",
-          "title": "ಸಪ್ತ ಚಿರಂಜೀವಿ ಸ್ತೋತ್ರಂ",
-          "font": "brhknd",
-          "source": "NamasteActivity",
-          "unicode": true,
-          "type": "shloka",
-          "deityId": "hanumanta",
-          "has_svara": false
-        },
-        {
           "id": "hanumanta_HanumanActivity_38",
           "title": "ಸಪ್ತಮುಖೀ ಹನುಮತ್ಕವಚಮ್",
           "font": "brhknd",
@@ -36080,16 +35700,6 @@
           "source": "HanumanActivity",
           "unicode": true,
           "type": "shloka",
-          "deityId": "hanumanta",
-          "has_svara": false
-        },
-        {
-          "id": "ashtottara_AshtottaraActivity_209",
-          "title": "ಹಾಸನಾಂಬ",
-          "font": "brhknd",
-          "source": "AshtottaraActivity",
-          "unicode": true,
-          "type": "mantra",
           "deityId": "hanumanta",
           "has_svara": false
         }
@@ -37147,7 +36757,7 @@
       "icon": "🔱",
       "imageAsset": "",
       "color": "#FFC62828",
-      "count": 98,
+      "count": 99,
       "shlokaCount": 58,
       "mantraCount": 29,
       "bhajanaCount": 6,
@@ -37300,6 +36910,16 @@
           "source": "KartikeyaActivity",
           "unicode": true,
           "type": "bhajana",
+          "deityId": "subrahmanya",
+          "has_svara": false
+        },
+        {
+          "id": "namasthe_NamasteActivity_267",
+          "title": "ನಾಗ ಪರಿವಾರ ಆಶೀರ್ವಾದ ಶ್ಲೋಕ",
+          "font": "brhknd",
+          "source": "NamasteActivity",
+          "unicode": true,
+          "type": "shloka",
           "deityId": "subrahmanya",
           "has_svara": false
         },
@@ -40602,11 +40222,11 @@
       "icon": "☀️",
       "imageAsset": "assets/images/surya.png",
       "color": "#FFF57F17",
-      "count": 171,
+      "count": 158,
       "shlokaCount": 128,
       "mantraCount": 37,
       "bhajanaCount": 6,
-      "svaraCount": 15,
+      "svaraCount": 12,
       "stotras": [
         {
           "id": "navagraha_NavagrahaActivity_26",
@@ -40799,16 +40419,6 @@
           "has_svara": false
         },
         {
-          "id": "mantra_MantraActivity_193",
-          "title": "ಕಠೋಪನಿಷತ್",
-          "font": "brhknd",
-          "source": "MantraActivity",
-          "unicode": true,
-          "type": "shloka",
-          "deityId": "surya",
-          "has_svara": false
-        },
-        {
           "id": "ashtottara_AshtottaraActivity_28",
           "title": "ಕೇತು",
           "font": "brhknd",
@@ -40979,26 +40589,6 @@
           "has_svara": false
         },
         {
-          "id": "mantra_MantraActivity_80",
-          "title": "ತೈತ್ತರೀಯ ಬ್ರಾಹ್ಮಣೇ ತೃತೀಯಾಷ್ಟಕ ಚತುರ್ಥ ಪ್ರಪಾಠಕ",
-          "font": "brhknd",
-          "source": "MantraActivity",
-          "unicode": true,
-          "type": "mantra",
-          "deityId": "surya",
-          "has_svara": true
-        },
-        {
-          "id": "mantra_MantraActivity_37",
-          "title": "ತ್ರಿಸುಪರ್ಣಂ",
-          "font": "brhknd",
-          "source": "MantraActivity",
-          "unicode": true,
-          "type": "mantra",
-          "deityId": "surya",
-          "has_svara": true
-        },
-        {
           "id": "navagraha_NavagrahaActivity_16",
           "title": "ದಶರಥ ಕೃತ ಶನಿ ಸ್ತೋತ್ರಂ",
           "font": "brhknd",
@@ -41023,16 +40613,6 @@
           "title": "ದಶರಥ ಶನಿ ಸ್ತೋತ್ರಂ (ಪದ್ಮಪುರಾಣ)",
           "font": "brhknd",
           "source": "NavagrahaActivity",
-          "unicode": true,
-          "type": "shloka",
-          "deityId": "surya",
-          "has_svara": false
-        },
-        {
-          "id": "namasthe_NamasteActivity_239",
-          "title": "ದೇವ ಸ್ತೋತ್ರಗಳು",
-          "font": "brhknd",
-          "source": "NamasteActivity",
           "unicode": true,
           "type": "shloka",
           "deityId": "surya",
@@ -41299,26 +40879,6 @@
           "has_svara": false
         },
         {
-          "id": "namasthe_NamasteActivity_267",
-          "title": "ನಾಗ ಪರಿವಾರ ಆಶೀರ್ವಾದ ಶ್ಲೋಕ",
-          "font": "brhknd",
-          "source": "NamasteActivity",
-          "unicode": true,
-          "type": "shloka",
-          "deityId": "surya",
-          "has_svara": false
-        },
-        {
-          "id": "namasthe_NamasteActivity_13",
-          "title": "ಪ್ರಾತಃ ಸ್ಮರಣ ಸ್ತೋತ್ರಂ",
-          "font": "brhknd",
-          "source": "NamasteActivity",
-          "unicode": true,
-          "type": "shloka",
-          "deityId": "surya",
-          "has_svara": false
-        },
-        {
           "id": "ashtottara_AshtottaraActivity_30",
           "title": "ಬುಧ",
           "font": "brhknd",
@@ -41449,16 +41009,6 @@
           "has_svara": false
         },
         {
-          "id": "mantra_MantraActivity_47",
-          "title": "ಭಾಗ್ಯ/ಪ್ರಾತಃ ಸೂಕ್ತಂ",
-          "font": "brhknd",
-          "source": "MantraActivity",
-          "unicode": true,
-          "type": "mantra",
-          "deityId": "surya",
-          "has_svara": true
-        },
-        {
           "id": "surya_SuryaActivity_7",
           "title": "ಭಾಸ್ಕರ ಸ್ತೋತ್ರಮ್",
           "font": "brhknd",
@@ -41497,16 +41047,6 @@
           "type": "mantra",
           "deityId": "surya",
           "has_svara": true
-        },
-        {
-          "id": "namasthe_NamasteActivity_207",
-          "title": "ಯಕ್ಷ ಪ್ರಶ್ನೆ",
-          "font": "brhknd",
-          "source": "NamasteActivity",
-          "unicode": true,
-          "type": "shloka",
-          "deityId": "surya",
-          "has_svara": false
         },
         {
           "id": "surya_SuryaActivity_27",
@@ -41615,16 +41155,6 @@
           "source": "NavagrahaActivity",
           "unicode": true,
           "type": "shloka",
-          "deityId": "surya",
-          "has_svara": false
-        },
-        {
-          "id": "mantra_MantraActivity_124",
-          "title": "ವಿವಾಹ ಸೂಕ್ತಂ",
-          "font": "brhknd",
-          "source": "MantraActivity",
-          "unicode": true,
-          "type": "mantra",
           "deityId": "surya",
           "has_svara": false
         },
@@ -41909,16 +41439,6 @@
           "has_svara": false
         },
         {
-          "id": "sahasranama_SahasraActivity_28",
-          "title": "ಶ್ರೀ ಯೋಗೀಶ್ವರ ಯಾಜ್ಞವಲ್ಕ್ಯ ಮಹರ್ಷಿ",
-          "font": "brhknd",
-          "source": "SahasraActivity",
-          "unicode": true,
-          "type": "mantra",
-          "deityId": "surya",
-          "has_svara": false
-        },
-        {
           "id": "navagraha_NavagrahaActivity_7",
           "title": "ಶ್ರೀ ಶನಿ ಅಷ್ಟೋತ್ತರಶತನಾಮ ಸ್ತೋತ್ರಂ",
           "font": "brhknd",
@@ -42025,16 +41545,6 @@
           "source": "SuryaActivity",
           "unicode": true,
           "type": "shloka",
-          "deityId": "surya",
-          "has_svara": false
-        },
-        {
-          "id": "namasthe_NamasteActivity_246",
-          "title": "ಸಂಕಲ್ಪ ಪದ್ಧತಿಃ",
-          "font": "brhknd",
-          "source": "NamasteActivity",
-          "unicode": true,
-          "type": "mantra",
           "deityId": "surya",
           "has_svara": false
         },
@@ -42297,26 +41807,6 @@
           "type": "mantra",
           "deityId": "surya",
           "has_svara": false
-        },
-        {
-          "id": "namasthe_NamasteActivity_259",
-          "title": "ಸ್ನಾನ ಸಂಕಲ್ಪ ಪದ್ಧತಿಃ ಸ್ತೋತ್ರಮ್",
-          "font": "brhknd",
-          "source": "NamasteActivity",
-          "unicode": true,
-          "type": "mantra",
-          "deityId": "surya",
-          "has_svara": false
-        },
-        {
-          "id": "namasthe_NamasteActivity_138",
-          "title": "ಹಸ್ತಾಮಲಕ ಸ್ತೋತ್ರಂ",
-          "font": "brhknd",
-          "source": "NamasteActivity",
-          "unicode": true,
-          "type": "shloka",
-          "deityId": "surya",
-          "has_svara": false
         }
       ]
     },
@@ -42327,7 +41817,7 @@
       "icon": "📿",
       "imageAsset": "",
       "color": "#FF8D6E63",
-      "count": 798,
+      "count": 815,
       "shlokaCount": 560,
       "mantraCount": 38,
       "bhajanaCount": 138,
@@ -43064,6 +42554,16 @@
           "has_svara": false
         },
         {
+          "id": "namasthe_NamasteActivity_241",
+          "title": "ಉತ್ತರ ತೀರ್ಥಪ್ರಬಂಧ",
+          "font": "brhknd",
+          "source": "NamasteActivity",
+          "unicode": true,
+          "type": "shloka",
+          "deityId": "guru",
+          "has_svara": false
+        },
+        {
           "id": "rama_RSVActivity_47",
           "title": "ಉತ್ತಿಷ್ಠತ ಜಾಗ್ರತ, ಮನುಜ",
           "font": "brhknd",
@@ -43248,6 +42748,26 @@
           "title": "ಏಕವಿಂಶೋಽಧ್ಯಾಯಃ - ಭಕ್ತಿವರ್ಣನಮ್",
           "font": "brhknd",
           "source": "GuruDSActivity",
+          "unicode": true,
+          "type": "shloka",
+          "deityId": "guru",
+          "has_svara": false
+        },
+        {
+          "id": "namasthe_NamasteActivity_6",
+          "title": "ಏಕಶ್ಲೋಕೀ",
+          "font": "brhknd",
+          "source": "NamasteActivity",
+          "unicode": true,
+          "type": "shloka",
+          "deityId": "guru",
+          "has_svara": false
+        },
+        {
+          "id": "namasthe_NamasteActivity_7",
+          "title": "ಏಕಶ್ಲೋಕೀ ಸ್ತೋತ್ರಗಳು",
+          "font": "brhknd",
+          "source": "NamasteActivity",
           "unicode": true,
           "type": "shloka",
           "deityId": "guru",
@@ -44384,8 +43904,8 @@
           "has_svara": false
         },
         {
-          "id": "namasthe_NamasteActivity_139",
-          "title": "ತೀರ್ಥಪ್ರಬಂಧಃ - ಪಶ್ಚಿಮ",
+          "id": "namasthe_NamasteActivity_140",
+          "title": "ತೀರ್ಥಪ್ರಬಂಧಃ - ಉತ್ತರ",
           "font": "brhknd",
           "source": "NamasteActivity",
           "unicode": true,
@@ -44394,12 +43914,12 @@
           "has_svara": false
         },
         {
-          "id": "namasthe_NamasteActivity_110",
-          "title": "ತುಂಗಾ ಆರತಿ / ತುಂಗಾದೇವ್ಯಾಃ ಆರಾತ್ರಿಕಂ",
+          "id": "namasthe_NamasteActivity_139",
+          "title": "ತೀರ್ಥಪ್ರಬಂಧಃ - ಪಶ್ಚಿಮ",
           "font": "brhknd",
           "source": "NamasteActivity",
           "unicode": true,
-          "type": "bhajana",
+          "type": "shloka",
           "deityId": "guru",
           "has_svara": false
         },
@@ -44498,6 +44018,16 @@
           "title": "ತ್ರಯೋವಿಂಶೋಽಧ್ಯಾಯಃ - ಮ್ಲೇಚ್ಛೋದ್ಧಾರಣಮ್",
           "font": "brhknd",
           "source": "GuruDSActivity",
+          "unicode": true,
+          "type": "shloka",
+          "deityId": "guru",
+          "has_svara": false
+        },
+        {
+          "id": "namasthe_NamasteActivity_315",
+          "title": "ತ್ರಿಮತ ಸಿದ್ಧಾಂತ ಶ್ಲೋಕ",
+          "font": "brhknd",
+          "source": "NamasteActivity",
           "unicode": true,
           "type": "shloka",
           "deityId": "guru",
@@ -44988,6 +44518,26 @@
           "title": "ನಾಮಧಾರಕಕೃತ ಶ್ರೀಗುರುಸ್ತೋತ್ರಮ್",
           "font": "brhknd",
           "source": "GuruDSActivity",
+          "unicode": true,
+          "type": "shloka",
+          "deityId": "guru",
+          "has_svara": false
+        },
+        {
+          "id": "namasthe_NamasteActivity_226",
+          "title": "ನಾರದ ಸ್ತೋತ್ರಂ",
+          "font": "brhknd",
+          "source": "NamasteActivity",
+          "unicode": true,
+          "type": "shloka",
+          "deityId": "guru",
+          "has_svara": false
+        },
+        {
+          "id": "namasthe_NamasteActivity_227",
+          "title": "ನಾರದ ಸ್ತೋತ್ರಂ",
+          "font": "brhknd",
+          "source": "NamasteActivity",
           "unicode": true,
           "type": "shloka",
           "deityId": "guru",
@@ -45574,6 +45124,16 @@
           "has_svara": false
         },
         {
+          "id": "namasthe_NamasteActivity_128",
+          "title": "ಪ್ರಬೋಧಸುಧಾಕರಃ",
+          "font": "brhknd",
+          "source": "NamasteActivity",
+          "unicode": true,
+          "type": "shloka",
+          "deityId": "guru",
+          "has_svara": false
+        },
+        {
           "id": "namasthe_NamasteActivity_87",
           "title": "ಪ್ರಶ್ನೋತ್ತರ ರತ್ನಮಾಲಿಕಾ",
           "font": "brhknd",
@@ -45938,6 +45498,46 @@
           "title": "ಬ್ರಹ್ಮಸೂತ್ರಕ್ಕೆ ಭಾಷ್ಯ",
           "font": "brhknd",
           "source": "SKActivity",
+          "unicode": true,
+          "type": "shloka",
+          "deityId": "guru",
+          "has_svara": false
+        },
+        {
+          "id": "namasthe_NamasteActivity_164",
+          "title": "ಬ್ರಹ್ಮಸೂತ್ರಾಣಿ - ಅಧ್ಯಾಯ 1",
+          "font": "brhknd",
+          "source": "NamasteActivity",
+          "unicode": true,
+          "type": "shloka",
+          "deityId": "guru",
+          "has_svara": false
+        },
+        {
+          "id": "namasthe_NamasteActivity_165",
+          "title": "ಬ್ರಹ್ಮಸೂತ್ರಾಣಿ - ಅಧ್ಯಾಯ 2",
+          "font": "brhknd",
+          "source": "NamasteActivity",
+          "unicode": true,
+          "type": "shloka",
+          "deityId": "guru",
+          "has_svara": false
+        },
+        {
+          "id": "namasthe_NamasteActivity_166",
+          "title": "ಬ್ರಹ್ಮಸೂತ್ರಾಣಿ - ಅಧ್ಯಾಯ 3",
+          "font": "brhknd",
+          "source": "NamasteActivity",
+          "unicode": true,
+          "type": "shloka",
+          "deityId": "guru",
+          "has_svara": false
+        },
+        {
+          "id": "namasthe_NamasteActivity_167",
+          "title": "ಬ್ರಹ್ಮಸೂತ್ರಾಣಿ - ಅಧ್ಯಾಯ 4",
+          "font": "brhknd",
+          "source": "NamasteActivity",
           "unicode": true,
           "type": "shloka",
           "deityId": "guru",
@@ -46560,6 +46160,16 @@
           "source": "RaghavendraActivity",
           "unicode": true,
           "type": "shloka",
+          "deityId": "guru",
+          "has_svara": false
+        },
+        {
+          "id": "ashtottara_AshtottaraActivity_43",
+          "title": "ಯಾಜ್ಞವಲ್ಕ್ಯ",
+          "font": "brhknd",
+          "source": "AshtottaraActivity",
+          "unicode": true,
+          "type": "mantra",
           "deityId": "guru",
           "has_svara": false
         },
@@ -48224,6 +47834,16 @@
           "has_svara": false
         },
         {
+          "id": "sahasranama_SahasraActivity_28",
+          "title": "ಶ್ರೀ ಯೋಗೀಶ್ವರ ಯಾಜ್ಞವಲ್ಕ್ಯ ಮಹರ್ಷಿ",
+          "font": "brhknd",
+          "source": "SahasraActivity",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "guru",
+          "has_svara": false
+        },
+        {
           "id": "guru_GuruActivity_77",
           "title": "ಶ್ರೀ ರಮಣ ಚತ್ವಾರಿಂಶತ್",
           "font": "brhknd",
@@ -48520,6 +48140,16 @@
           "source": "GuruActivity",
           "unicode": true,
           "type": "shloka",
+          "deityId": "guru",
+          "has_svara": false
+        },
+        {
+          "id": "ashtottara_AshtottaraActivity_113",
+          "title": "ಶ್ರೀ ವಿದ್ಯಾರಣ್ಯ",
+          "font": "brhknd",
+          "source": "AshtottaraActivity",
+          "unicode": true,
+          "type": "mantra",
           "deityId": "guru",
           "has_svara": false
         },
@@ -49114,6 +48744,16 @@
           "has_svara": false
         },
         {
+          "id": "namasthe_NamasteActivity_228",
+          "title": "ಶ್ರೀನಾರದ ಭಗವಾನ್ ಸ್ತುತಿಃ",
+          "font": "brhknd",
+          "source": "NamasteActivity",
+          "unicode": true,
+          "type": "shloka",
+          "deityId": "guru",
+          "has_svara": false
+        },
+        {
           "id": "ashtottara_AshtottaraActivity_50",
           "title": "ಶ್ರೀಮಜ್ಜಗದ್ಗುರು ಶ್ರೀಚಂದ್ರಶೇಖರಭಾರತೀ ಮಹಾಸ್ವಾಮಿ",
           "font": "brhknd",
@@ -49160,6 +48800,16 @@
           "source": "GuruActivity",
           "unicode": true,
           "type": "shloka",
+          "deityId": "guru",
+          "has_svara": false
+        },
+        {
+          "id": "ashtottara_AshtottaraActivity_196",
+          "title": "ಶ್ರೀಮಾರ್ಕಂಡೇಯ",
+          "font": "brhknd",
+          "source": "AshtottaraActivity",
+          "unicode": true,
+          "type": "mantra",
           "deityId": "guru",
           "has_svara": false
         },
@@ -50254,6 +49904,16 @@
           "has_svara": false
         },
         {
+          "id": "namasthe_NamasteActivity_138",
+          "title": "ಹಸ್ತಾಮಲಕ ಸ್ತೋತ್ರಂ",
+          "font": "brhknd",
+          "source": "NamasteActivity",
+          "unicode": true,
+          "type": "shloka",
+          "deityId": "guru",
+          "has_svara": false
+        },
+        {
           "id": "raghavendra_RaghavendraActivity_58",
           "title": "ಹಾಲಲ್ಲಾದರೂ ಹಾಕು",
           "font": "brhknd",
@@ -50322,11 +49982,11 @@
       "icon": "🪔",
       "imageAsset": "",
       "color": "#FF546E7A",
-      "count": 520,
+      "count": 554,
       "shlokaCount": 195,
       "mantraCount": 134,
       "bhajanaCount": 128,
-      "svaraCount": 123,
+      "svaraCount": 132,
       "stotras": [
         {
           "id": "mantra_MantraActivity_69",
@@ -50579,6 +50239,16 @@
           "has_svara": false
         },
         {
+          "id": "namasthe_NamasteActivity_304",
+          "title": "ಅಗ್ನೇರ್ದೇವಸ್ಯ ಸ್ತವನಂ",
+          "font": "brhknd",
+          "source": "NamasteActivity",
+          "unicode": true,
+          "type": "shloka",
+          "deityId": "other",
+          "has_svara": false
+        },
+        {
           "id": "pooja_VastuActivity_2",
           "title": "ಅಗ್ನ್ಯುತ್ತಾರಣಂ .. ಪ್ರಾಣಪ್ರತಿಷ್ಠಾ",
           "font": "brhknd",
@@ -50603,6 +50273,16 @@
           "title": "ಅತಿಥಿಃ",
           "font": "brhknd",
           "source": "SanKanActivity",
+          "unicode": true,
+          "type": "shloka",
+          "deityId": "other",
+          "has_svara": false
+        },
+        {
+          "id": "namasthe_NamasteActivity_209",
+          "title": "ಅಧಿಕ ಮಾಸ",
+          "font": "brhknd",
+          "source": "NamasteActivity",
           "unicode": true,
           "type": "shloka",
           "deityId": "other",
@@ -50789,6 +50469,16 @@
           "has_svara": false
         },
         {
+          "id": "namasthe_NamasteActivity_237",
+          "title": "ಅಷ್ಟಾವಧಾನ ಸೇವಾ ಶ್ಲೋಕಾಃ",
+          "font": "brhknd",
+          "source": "NamasteActivity",
+          "unicode": true,
+          "type": "shloka",
+          "deityId": "other",
+          "has_svara": false
+        },
+        {
           "id": "mantra_MantraActivity_139",
           "title": "ಅಸ್ಯವಾಮೀಯ ಸೂಕ್ತಮ್",
           "font": "brhknd",
@@ -50939,6 +50629,26 @@
           "has_svara": false
         },
         {
+          "id": "mantra_MantraActivity_130",
+          "title": "ಆಶೀರ್ವಚನ ಮಂತ್ರಾಃ",
+          "font": "brhknd",
+          "source": "MantraActivity",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "other",
+          "has_svara": true
+        },
+        {
+          "id": "mantra_MantraActivity_144",
+          "title": "ಆಶೀರ್ವಾದ ಗದ್ಯಾನಿ",
+          "font": "brhknd",
+          "source": "MantraActivity",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "other",
+          "has_svara": false
+        },
+        {
           "id": "mantra_MantraActivity_186",
           "title": "ಆಶುಃ ಶಿಶಾನೋ",
           "font": "brhknd",
@@ -51021,6 +50731,16 @@
         {
           "id": "mantra_MantraActivity_40",
           "title": "ಈಶಾವಾಸ್ಯೋಪನಿಷತ್",
+          "font": "brhknd",
+          "source": "MantraActivity",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "other",
+          "has_svara": true
+        },
+        {
+          "id": "mantra_MantraActivity_202",
+          "title": "ಉತ್ತರ ನೀರಾಜನ",
           "font": "brhknd",
           "source": "MantraActivity",
           "unicode": true,
@@ -51409,10 +51129,30 @@
           "has_svara": false
         },
         {
+          "id": "mantra_MantraActivity_193",
+          "title": "ಕಠೋಪನಿಷತ್",
+          "font": "brhknd",
+          "source": "MantraActivity",
+          "unicode": true,
+          "type": "shloka",
+          "deityId": "other",
+          "has_svara": false
+        },
+        {
           "id": "namasthe_NamasteActivity_95",
           "title": "ಕನ್ಯಾದಾನ ಮಹಾಸಂಕಲ್ಪಃ",
           "font": "brhknd",
           "source": "NamasteActivity",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "other",
+          "has_svara": false
+        },
+        {
+          "id": "pooja_PoojaActivity_4",
+          "title": "ಕರನ್ಯಾಸ, ಅಂಗನ್ಯಾಸ",
+          "font": "brhknd",
+          "source": "PoojaActivity",
           "unicode": true,
           "type": "mantra",
           "deityId": "other",
@@ -52179,6 +51919,16 @@
           "has_svara": false
         },
         {
+          "id": "mantra_MantraActivity_80",
+          "title": "ತೈತ್ತರೀಯ ಬ್ರಾಹ್ಮಣೇ ತೃತೀಯಾಷ್ಟಕ ಚತುರ್ಥ ಪ್ರಪಾಠಕ",
+          "font": "brhknd",
+          "source": "MantraActivity",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "other",
+          "has_svara": true
+        },
+        {
           "id": "mantra_ps_p29_agni",
           "title": "ತ್ರಿಷ್ಟುಪ್-ಜಾತವೇದೋ ಮತ್ತು ಆಗ್ನೇಯಾಸ್ತ್ರ ಮಂತ್ರಗಳು (ಪ್ರಪಂಚಸಾರ ಸಾರಸಂಗ್ರಹ)",
           "font": "brhknd",
@@ -52187,6 +51937,16 @@
           "type": "mantra",
           "deityId": "other",
           "has_svara": false
+        },
+        {
+          "id": "mantra_MantraActivity_37",
+          "title": "ತ್ರಿಸುಪರ್ಣಂ",
+          "font": "brhknd",
+          "source": "MantraActivity",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "other",
+          "has_svara": true
         },
         {
           "id": "mantra_MantraActivity_150",
@@ -52349,6 +52109,16 @@
           "has_svara": false
         },
         {
+          "id": "namasthe_NamasteActivity_239",
+          "title": "ದೇವ ಸ್ತೋತ್ರಗಳು",
+          "font": "brhknd",
+          "source": "NamasteActivity",
+          "unicode": true,
+          "type": "shloka",
+          "deityId": "other",
+          "has_svara": false
+        },
+        {
           "id": "pooja_TarpanaActivity_1",
           "title": "ದೇವ, ಋಷಿ ತರ್ಪಣಮ್",
           "font": "brhknd",
@@ -52399,6 +52169,26 @@
           "has_svara": false
         },
         {
+          "id": "pooja_PoojaActivity_9",
+          "title": "ದೇವತಾ ಪೂಜಾ ವಿಧಿ - ಪ್ರಾರ್ಥನೆ",
+          "font": "brhknd",
+          "source": "PoojaActivity",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "other",
+          "has_svara": false
+        },
+        {
+          "id": "pooja_HomaActivity_2",
+          "title": "ದೇವತಾ ಪ್ರಾರ್ಥನೆ",
+          "font": "brhknd",
+          "source": "HomaActivity",
+          "unicode": true,
+          "type": "shloka",
+          "deityId": "other",
+          "has_svara": false
+        },
+        {
           "id": "namasthe_NamasteActivity_269",
           "title": "ದೇವತಾ ವಿಸರ್ಜನೆ/ ಉದ್ವಾಸನೆ",
           "font": "brhknd",
@@ -52435,6 +52225,16 @@
           "source": "RSSActivity",
           "unicode": true,
           "type": "bhajana",
+          "deityId": "other",
+          "has_svara": false
+        },
+        {
+          "id": "namasthe_NamasteActivity_266",
+          "title": "ದ್ರೋಣ ಪರ್ವ",
+          "font": "brhknd",
+          "source": "NamasteActivity",
+          "unicode": true,
+          "type": "shloka",
           "deityId": "other",
           "has_svara": false
         },
@@ -52619,6 +52419,16 @@
           "has_svara": true
         },
         {
+          "id": "namasthe_NamasteActivity_170",
+          "title": "ನಿತ್ಯ ಪ್ರಾರ್ಥನಾ ಸ್ತೋತ್ರಗಳು",
+          "font": "brhknd",
+          "source": "NamasteActivity",
+          "unicode": true,
+          "type": "shloka",
+          "deityId": "other",
+          "has_svara": false
+        },
+        {
           "id": "bhajana_BMActivity_366",
           "title": "ನಿನ್ನ ದರುಶನಕೆ ಬಂದವನಲ್ಲವೊ",
           "font": "brhknd",
@@ -52689,10 +52499,30 @@
           "has_svara": false
         },
         {
+          "id": "pooja_PoojaActivity_25",
+          "title": "ನೈವೇದ್ಯ  =  ಸಂಸ್ಕೃತ ಭಾಷೆಯಲ್ಲಿ",
+          "font": "brhknd",
+          "source": "PoojaActivity",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "other",
+          "has_svara": false
+        },
+        {
           "id": "pooja_VastuActivity_13",
           "title": "ಪಂಚ ಬಿಲ್ವ ಫಲಾಹುತಿಃ .. ಮಹಾಮೃತ್ಯುಂಜಯ",
           "font": "brhknd",
           "source": "VastuActivity",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "other",
+          "has_svara": true
+        },
+        {
+          "id": "mantra_MantraActivity_96",
+          "title": "ಪಂಚಾಮೃತಸ್ನಾನಂ",
+          "font": "brhknd",
+          "source": "MantraActivity",
           "unicode": true,
           "type": "mantra",
           "deityId": "other",
@@ -52771,6 +52601,16 @@
         {
           "id": "mantra_MantraActivity_44",
           "title": "ಪವಮಾನಸೂಕ್ತಂ - ಪುಣ್ಯಾಹವಾಚನಂ",
+          "font": "brhknd",
+          "source": "MantraActivity",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "other",
+          "has_svara": true
+        },
+        {
+          "id": "mantra_MantraActivity_157",
+          "title": "ಪವಿತ್ರ ಧಾರಣ ಮಂತ್ರಃ",
           "font": "brhknd",
           "source": "MantraActivity",
           "unicode": true,
@@ -53039,6 +52879,26 @@
           "has_svara": false
         },
         {
+          "id": "namasthe_NamasteActivity_13",
+          "title": "ಪ್ರಾತಃ ಸ್ಮರಣ ಸ್ತೋತ್ರಂ",
+          "font": "brhknd",
+          "source": "NamasteActivity",
+          "unicode": true,
+          "type": "shloka",
+          "deityId": "other",
+          "has_svara": false
+        },
+        {
+          "id": "mantra_MantraActivity_159",
+          "title": "ಪ್ರೋಕ್ಷಣ ಮಂತ್ರಾಃ",
+          "font": "brhknd",
+          "source": "MantraActivity",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "other",
+          "has_svara": true
+        },
+        {
           "id": "sanskrit_conversation_SanKanActivity_5",
           "title": "ಫಲ-ಪುಷ್ಪ",
           "font": "brhknd",
@@ -53085,6 +52945,16 @@
           "source": "RSSActivity",
           "unicode": true,
           "type": "shloka",
+          "deityId": "other",
+          "has_svara": false
+        },
+        {
+          "id": "other_EkavimshatiActivity_12",
+          "title": "ಬಲಿಚಕ್ರವರ್ತಿ",
+          "font": "brhknd",
+          "source": "EkavimshatiActivity",
+          "unicode": true,
+          "type": "mantra",
           "deityId": "other",
           "has_svara": false
         },
@@ -53299,6 +53169,16 @@
           "has_svara": false
         },
         {
+          "id": "mantra_MantraActivity_47",
+          "title": "ಭಾಗ್ಯ/ಪ್ರಾತಃ ಸೂಕ್ತಂ",
+          "font": "brhknd",
+          "source": "MantraActivity",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "other",
+          "has_svara": true
+        },
+        {
           "id": "other_AmarakoshaActivity_1",
           "title": "ಭಾರತ",
           "font": "brhknd",
@@ -53359,6 +53239,16 @@
           "has_svara": false
         },
         {
+          "id": "pooja_HomaActivity_0",
+          "title": "ಮಂಗಲಾಚರಣಂ",
+          "font": "brhknd",
+          "source": "HomaActivity",
+          "unicode": true,
+          "type": "shloka",
+          "deityId": "other",
+          "has_svara": false
+        },
+        {
           "id": "namasthe_NamasteActivity_86",
           "title": "ಮಂಗಳ ಶ್ಲೋಕಗಳು",
           "font": "brhknd",
@@ -53387,6 +53277,26 @@
           "type": "mantra",
           "deityId": "other",
           "has_svara": true
+        },
+        {
+          "id": "namasthe_NamasteActivity_173",
+          "title": "ಮಂಗಳಾಷ್ಟಕಮ್",
+          "font": "brhknd",
+          "source": "NamasteActivity",
+          "unicode": true,
+          "type": "shloka",
+          "deityId": "other",
+          "has_svara": false
+        },
+        {
+          "id": "namasthe_NamasteActivity_174",
+          "title": "ಮಂಗಳಾಷ್ಟಕಮ್ (ಕನ್ನಡ)",
+          "font": "brhknd",
+          "source": "NamasteActivity",
+          "unicode": true,
+          "type": "shloka",
+          "deityId": "other",
+          "has_svara": false
         },
         {
           "id": "pooja_VastuActivity_3",
@@ -53719,6 +53629,16 @@
           "has_svara": false
         },
         {
+          "id": "namasthe_NamasteActivity_207",
+          "title": "ಯಕ್ಷ ಪ್ರಶ್ನೆ",
+          "font": "brhknd",
+          "source": "NamasteActivity",
+          "unicode": true,
+          "type": "shloka",
+          "deityId": "other",
+          "has_svara": false
+        },
+        {
           "id": "mantra_MantraActivity_185",
           "title": "ಯಕ್ಷ್ಮನಾಶನ ಸೂಕ್ತಮ್",
           "font": "brhknd",
@@ -54029,6 +53949,16 @@
           "has_svara": false
         },
         {
+          "id": "bhajana_BMActivity_733",
+          "title": "ವರನ ಪೂಜೆ",
+          "font": "brhknd",
+          "source": "BMActivity",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "other",
+          "has_svara": false
+        },
+        {
           "id": "ashtottara_AshtottaraActivity_151",
           "title": "ವರುಣ ದೇವ",
           "font": "brhknd",
@@ -54265,6 +54195,16 @@
           "source": "NamasteActivity",
           "unicode": true,
           "type": "shloka",
+          "deityId": "other",
+          "has_svara": false
+        },
+        {
+          "id": "mantra_MantraActivity_124",
+          "title": "ವಿವಾಹ ಸೂಕ್ತಂ",
+          "font": "brhknd",
+          "source": "MantraActivity",
+          "unicode": true,
+          "type": "mantra",
           "deityId": "other",
           "has_svara": false
         },
@@ -54689,6 +54629,16 @@
           "has_svara": false
         },
         {
+          "id": "namasthe_NamasteActivity_246",
+          "title": "ಸಂಕಲ್ಪ ಪದ್ಧತಿಃ",
+          "font": "brhknd",
+          "source": "NamasteActivity",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "other",
+          "has_svara": false
+        },
+        {
           "id": "sanskrit_conversation_SanKanActivity_31",
           "title": "ಸಂಕೀರ್ಣ ವಾಕ್ಯಾನಿ",
           "font": "brhknd",
@@ -54817,6 +54767,36 @@
           "type": "shloka",
           "deityId": "other",
           "has_svara": false
+        },
+        {
+          "id": "namasthe_NamasteActivity_121",
+          "title": "ಸಪ್ತ ಚಿರಂಜೀವಿ ಸ್ತೋತ್ರಂ",
+          "font": "brhknd",
+          "source": "NamasteActivity",
+          "unicode": true,
+          "type": "shloka",
+          "deityId": "other",
+          "has_svara": false
+        },
+        {
+          "id": "ashtottara_AshtottaraActivity_207",
+          "title": "ಸಪ್ತಚಿರಂಜೀವಿ",
+          "font": "brhknd",
+          "source": "AshtottaraActivity",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "other",
+          "has_svara": false
+        },
+        {
+          "id": "mantra_MantraActivity_127",
+          "title": "ಸಭಾಪೂಜಾ",
+          "font": "brhknd",
+          "source": "MantraActivity",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "other",
+          "has_svara": true
         },
         {
           "id": "rama_RSSActivity_30",
@@ -55269,6 +55249,16 @@
           "has_svara": false
         },
         {
+          "id": "namasthe_NamasteActivity_259",
+          "title": "ಸ್ನಾನ ಸಂಕಲ್ಪ ಪದ್ಧತಿಃ ಸ್ತೋತ್ರಮ್",
+          "font": "brhknd",
+          "source": "NamasteActivity",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "other",
+          "has_svara": false
+        },
+        {
           "id": "rama_RSSActivity_34",
           "title": "ಸ್ಮೃತಿಸಚೇತಕ ಧ್ವಜ ನಮೋ",
           "font": "brhknd",
@@ -55515,6 +55505,16 @@
           "source": "HomaActivity",
           "unicode": true,
           "type": "mantra",
+          "deityId": "other",
+          "has_svara": false
+        },
+        {
+          "id": "namasthe_NamasteActivity_263",
+          "title": "ಹೋಲಿಕಾ ಸ್ತೋತ್ರಮ್",
+          "font": "brhknd",
+          "source": "NamasteActivity",
+          "unicode": true,
+          "type": "shloka",
           "deityId": "other",
           "has_svara": false
         },
