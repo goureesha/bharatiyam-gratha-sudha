@@ -108,6 +108,16 @@ class _ReaderScreenState extends State<ReaderScreen> {
       ),
       (_) => '\n',
     );
+    // Keep bullet lines attached ONLY when they follow a Shabdartha section
+    final shabdarthaBulletPattern = RegExp(
+      r'(ಶಬ್ದಾರ್ಥ:[^\n]*(?:\n[ \t]*•[^\n]*)*)\n\s*\n([ \t]*•)',
+    );
+    while (shabdarthaBulletPattern.hasMatch(normalized)) {
+      normalized = normalized.replaceAllMapped(
+        shabdarthaBulletPattern,
+        (m) => '${m.group(1)}\n${m.group(2)}',
+      );
+    }
     return normalized;
   }
 
