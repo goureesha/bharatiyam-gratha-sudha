@@ -7,7 +7,7 @@
       "icon": "🐘",
       "imageAsset": "assets/images/ganesha.png",
       "color": "#FFE65100",
-      "count": 210,
+      "count": 218,
       "shlokaCount": 88,
       "mantraCount": 82,
       "bhajanaCount": 44,
@@ -174,6 +174,16 @@
           "has_svara": false
         },
         {
+          "id": "mantra_mt_p20_ganapati_uttara",
+          "title": "ಉತ್ತರಾಮ್ನಾಯ ಗಣಪತಿ ಮಂತ್ರಗಳು (ಮೇರುತಂತ್ರ)",
+          "font": "brhknd",
+          "source": "MeruTantra",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "ganapati",
+          "has_svara": false
+        },
+        {
           "id": "ganapati_GaneshaActivity_65",
           "title": "ಉತ್ಪಾತ ನಾಶನ ಗಣೇಶಸ್ತೋತ್ರಮ್",
           "font": "brhknd",
@@ -198,6 +208,16 @@
           "title": "ಉಪಾಯನದಾನಂ",
           "font": "brhknd",
           "source": "VVVActivity",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "ganapati",
+          "has_svara": false
+        },
+        {
+          "id": "mantra_mt_p17_ganapati_urdhva",
+          "title": "ಊರ್ಧ್ವಾಮ್ನಾಯ ಗಣಪತಿ ಮಂತ್ರಗಳು (ಮೇರುತಂತ್ರ)",
+          "font": "brhknd",
+          "source": "MeruTantra",
           "unicode": true,
           "type": "mantra",
           "deityId": "ganapati",
@@ -230,6 +250,16 @@
           "source": "GaneshaActivity",
           "unicode": true,
           "type": "shloka",
+          "deityId": "ganapati",
+          "has_svara": false
+        },
+        {
+          "id": "mantra_st_p13_ganapati",
+          "title": "ಏಕಾಕ್ಷರೀ ಮತ್ತು ಮಹಾಗಣಪತಿ ೨೮-ಅಕ್ಷರೀ ಮಹಾಮಂತ್ರ (ಶಾರದಾತಿಲಕ)",
+          "font": "brhknd",
+          "source": "SharadaTilaka",
+          "unicode": true,
+          "type": "mantra",
           "deityId": "ganapati",
           "has_svara": false
         },
@@ -834,6 +864,16 @@
           "has_svara": false
         },
         {
+          "id": "mantra_mt_p16_ganapati_dakshina",
+          "title": "ದಕ್ಷಿಣಾಮ್ನಾಯ ಗಣಪತಿ ಮಂತ್ರಗಳು (ಮೇರುತಂತ್ರ)",
+          "font": "brhknd",
+          "source": "MeruTantra",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "ganapati",
+          "has_svara": false
+        },
+        {
           "id": "vrata_ASActivity_17",
           "title": "ದೂರ್ವಾ ಗಣಪತಿ ವ್ರತ",
           "font": "brhknd",
@@ -1054,6 +1094,16 @@
           "has_svara": false
         },
         {
+          "id": "mantra_mt_p19_ganapati_paschima",
+          "title": "ಪಶ್ಚಿಮಾಮ್ನಾಯ ಗಣಪತಿ ಮಂತ್ರಗಳು (ಮೇರುತಂತ್ರ)",
+          "font": "brhknd",
+          "source": "MeruTantra",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "ganapati",
+          "has_svara": false
+        },
+        {
           "id": "bhajana_BMActivity_86",
           "title": "ಪಾರ್ವತಿ ತಪಸ್ಸಿನ ಪುಣ್ಯ ಫಲ",
           "font": "brhknd",
@@ -1070,6 +1120,16 @@
           "source": "BMActivity",
           "unicode": true,
           "type": "bhajana",
+          "deityId": "ganapati",
+          "has_svara": false
+        },
+        {
+          "id": "mantra_mt_p18_ganapati_purva",
+          "title": "ಪೂರ್ವಾಮ್ನಾಯ ಗಣಪತಿ ಮಂತ್ರಗಳು (ಮೇರುತಂತ್ರ)",
+          "font": "brhknd",
+          "source": "MeruTantra",
+          "unicode": true,
+          "type": "mantra",
           "deityId": "ganapati",
           "has_svara": false
         },
@@ -1258,6 +1318,16 @@
           "title": "ಮಹಾಗಣಪತಿ",
           "font": "brhknd",
           "source": "AshtottaraActivity",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "ganapati",
+          "has_svara": false
+        },
+        {
+          "id": "mantra_sv_s32_ganapati",
+          "title": "ಮಹಾಗಣಪತಿ ಏಕಾಕ್ಷರಾದಿ, ಹೇರಂಬ, ಉಚ್ಛಿಷ್ಟಗಣಪತಿ ಮತ್ತು ಸೂರ್ಯ ಮಂತ್ರಗಳು (ಶ್ರೀವಿದ್ಯಾರ್ಣವ ತಂತ್ರ)",
+          "font": "brhknd",
+          "source": "Vidyarnava",
           "unicode": true,
           "type": "mantra",
           "deityId": "ganapati",
@@ -1824,6 +1894,16 @@
           "has_svara": false
         },
         {
+          "id": "mantra_ps_p16_ganapati",
+          "title": "ಶ್ರೀ ಮಹಾಗಣಪತಿ ಮತ್ತು ಬೀಜಗಣಪತಿ ಮಂತ್ರಗಳು (ಪ್ರಪಂಚಸಾರ ಸಾರಸಂಗ್ರಹ)",
+          "font": "brhknd",
+          "source": "Prapanchasara",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "ganapati",
+          "has_svara": false
+        },
+        {
           "id": "ganapati_GaneshaActivity_41",
           "title": "ಶ್ರೀ ವಲ್ಲಭೇಶ ಕರಾವಲಂಬ ಸ್ತೋತ್ರಮ್",
           "font": "brhknd",
@@ -2122,7 +2202,7 @@
       "icon": "🔱",
       "imageAsset": "assets/images/shiva.png",
       "color": "#FF37474F",
-      "count": 558,
+      "count": 573,
       "shlokaCount": 347,
       "mantraCount": 125,
       "bhajanaCount": 76,
@@ -2193,6 +2273,16 @@
           "title": "ಅಘೋರ ರುದ್ರ ಮಂತ್ರ",
           "font": "brhknd",
           "source": "ShivaActivity",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "shiva",
+          "has_svara": false
+        },
+        {
+          "id": "mantra_st_p20_aghora",
+          "title": "ಅಘೋರಾಸ್ತ್ರ ೫೧-ಅಕ್ಷರ ಮಹಾಮಂತ್ರ (ಶಾರದಾತಿಲಕ)",
+          "font": "brhknd",
+          "source": "SharadaTilaka",
           "unicode": true,
           "type": "mantra",
           "deityId": "shiva",
@@ -3449,6 +3539,26 @@
           "has_svara": false
         },
         {
+          "id": "mantra_ps_p30_tryambaka",
+          "title": "ತ್ರ್ಯಂಬಕ ಮಂತ್ರ-ಕಲ್ಪ ಮತ್ತು ಶೂಲಿನೀ ತ್ರ್ಯಂಬಕಕಲ್ಪ (ಪ್ರಪಂಚಸಾರ ಸಾರಸಂಗ್ರಹ)",
+          "font": "brhknd",
+          "source": "Prapanchasara",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "shiva",
+          "has_svara": false
+        },
+        {
+          "id": "mantra_st_p23_mrityunjaya",
+          "title": "ತ್ರ್ಯಂಬಕ ೩೨-ಅಕ್ಷರ ಮಹಾಮೃತ್ಯುಂಜಯ ಮಂತ್ರ (ಶಾರದಾತಿಲಕ)",
+          "font": "brhknd",
+          "source": "SharadaTilaka",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "shiva",
+          "has_svara": false
+        },
+        {
           "id": "ashtottara_AshtottaraActivity_49",
           "title": "ದಕ್ಷಿಣಾಮೂರ್ತಿ",
           "font": "brhknd",
@@ -3463,6 +3573,26 @@
           "title": "ದಕ್ಷಿಣಾಮೂರ್ತಿ",
           "font": "brhknd",
           "source": "SahasraActivity",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "shiva",
+          "has_svara": false
+        },
+        {
+          "id": "mantra_st_p19_dakshinamurti",
+          "title": "ದಕ್ಷಿಣಾಮೂರ್ತಿ ೩೬-ಅಕ್ಷರ ಮಹಾಮಂತ್ರ (ಶಾರದಾತಿಲಕ)",
+          "font": "brhknd",
+          "source": "SharadaTilaka",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "shiva",
+          "has_svara": false
+        },
+        {
+          "id": "mantra_ps_p26_dakshinamurti",
+          "title": "ದಕ್ಷಿಣಾಮೂರ್ತಿ, ಹಯಗ್ರೀವ ಮತ್ತು ಧೂಮಾವತೀ ಮಂತ್ರಗಳು (ಪ್ರಪಂಚಸಾರ ಸಾರಸಂಗ್ರಹ)",
+          "font": "brhknd",
+          "source": "Prapanchasara",
           "unicode": true,
           "type": "mantra",
           "deityId": "shiva",
@@ -3989,6 +4119,16 @@
           "has_svara": true
         },
         {
+          "id": "mantra_st_p18_shiva",
+          "title": "ಪಂಚಾಕ್ಷರ ಮತ್ತು ಷಡಕ್ಷರ ಶಿವಮಂತ್ರಗಳು (ಶಾರದಾತಿಲಕ)",
+          "font": "brhknd",
+          "source": "SharadaTilaka",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "shiva",
+          "has_svara": false
+        },
+        {
           "id": "vrata_JBActivity_3",
           "title": "ಪಂಚಾಮೃತ ಸ್ನಾನ .. ಶುದ್ಧೋದಕ ಸ್ನಾನಂ",
           "font": "brhknd",
@@ -4055,6 +4195,16 @@
           "source": "ShivaActivity",
           "unicode": true,
           "type": "shloka",
+          "deityId": "shiva",
+          "has_svara": false
+        },
+        {
+          "id": "mantra_mt_p09_parthiva",
+          "title": "ಪಾರ್ಥಿವಲಿಂಗ ಪೂಜಾವಿಧಿ (ಮೇರುತಂತ್ರ)",
+          "font": "brhknd",
+          "source": "MeruTantra",
+          "unicode": true,
+          "type": "mantra",
           "deityId": "shiva",
           "has_svara": false
         },
@@ -4295,6 +4445,16 @@
           "source": "NamasteActivity",
           "unicode": true,
           "type": "shloka",
+          "deityId": "shiva",
+          "has_svara": false
+        },
+        {
+          "id": "mantra_ps_p25_panchakshari",
+          "title": "ಪ್ರಾಸಾದ, ಪಂಚಾಕ್ಷರೀ, ನೀಲಕಂಠ ಮತ್ತು ಭೈರವ ಮಂತ್ರಗಳು (ಪ್ರಪಂಚಸಾರ ಸಾರಸಂಗ್ರಹ)",
+          "font": "brhknd",
+          "source": "Prapanchasara",
+          "unicode": true,
+          "type": "mantra",
           "deityId": "shiva",
           "has_svara": false
         },
@@ -4565,6 +4725,16 @@
           "source": "ShivaActivity",
           "unicode": true,
           "type": "shloka",
+          "deityId": "shiva",
+          "has_svara": false
+        },
+        {
+          "id": "mantra_mt_p32_bhairava",
+          "title": "ಭೈರವಾದಿ ಮಂತ್ರಕಥನ (ಮೇರುತಂತ್ರ)",
+          "font": "brhknd",
+          "source": "MeruTantra",
+          "unicode": true,
+          "type": "mantra",
           "deityId": "shiva",
           "has_svara": false
         },
@@ -5085,6 +5255,16 @@
           "source": "ShivaActivity",
           "unicode": true,
           "type": "shloka",
+          "deityId": "shiva",
+          "has_svara": false
+        },
+        {
+          "id": "mantra_ps_p27_mrityunjaya",
+          "title": "ಮೃತ್ಯುಂಜಯ, ಧನ್ವಂತರಿ ಮತ್ತು ಅರ್ಧನಾರೀಶ್ವರ ಮಂತ್ರಗಳು (ಪ್ರಪಂಚಸಾರ ಸಾರಸಂಗ್ರಹ)",
+          "font": "brhknd",
+          "source": "Prapanchasara",
+          "unicode": true,
+          "type": "mantra",
           "deityId": "shiva",
           "has_svara": false
         },
@@ -6189,6 +6369,16 @@
           "has_svara": false
         },
         {
+          "id": "mantra_mt_p31_shiva",
+          "title": "ಶಿವ ಮಂತ್ರಕಥನ (ಮೇರುತಂತ್ರ)",
+          "font": "brhknd",
+          "source": "MeruTantra",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "shiva",
+          "has_svara": false
+        },
+        {
           "id": "shiva_ShivaActivity_12",
           "title": "ಶಿವ ಮಾನಸ ಪೂಜಾ",
           "font": "brhknd",
@@ -6355,6 +6545,16 @@
           "source": "ShivaActivity",
           "unicode": true,
           "type": "shloka",
+          "deityId": "shiva",
+          "has_svara": false
+        },
+        {
+          "id": "mantra_mm_t16_shiva",
+          "title": "ಶಿವ, ಮೃತ್ಯುಂಜಯ ಮತ್ತು ದಕ್ಷಿಣಾಮೂರ್ತಿ ಮಂತ್ರಗಳು (ಮಂತ್ರ ಮಹೋದಧಿ)",
+          "font": "brhknd",
+          "source": "MantraMahodadhi",
+          "unicode": true,
+          "type": "mantra",
           "deityId": "shiva",
           "has_svara": false
         },
@@ -6743,6 +6943,16 @@
           "title": "ಶೈಲಾ",
           "font": "brhknd",
           "source": "AshtottaraActivity",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "shiva",
+          "has_svara": false
+        },
+        {
+          "id": "mantra_sv_s30_shaiva",
+          "title": "ಶೈವಪಂಚಾಕ್ಷರ, ದಕ್ಷಿಣಾಮೂರ್ತಿ, ಮೃತ್ಯುಂಜಯ ಮತ್ತು ಅಘೋರಾಸ್ತ್ರ ಮಂತ್ರಗಳು (ಶ್ರೀವಿದ್ಯಾರ್ಣವ ತಂತ್ರ)",
+          "font": "brhknd",
+          "source": "Vidyarnava",
           "unicode": true,
           "type": "mantra",
           "deityId": "shiva",
@@ -7609,6 +7819,16 @@
           "has_svara": false
         },
         {
+          "id": "mantra_mm_t20_bhairava",
+          "title": "ಸ್ವರ್ಣಾಕರ್ಷಣ ಭೈರವ ಮಂತ್ರ ಮತ್ತು ಯಂತ್ರ ವಿಧಾನ (ಮಂತ್ರ ಮಹೋದಧಿ)",
+          "font": "brhknd",
+          "source": "MantraMahodadhi",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "shiva",
+          "has_svara": false
+        },
+        {
           "id": "shiva_ShivaActivity_215",
           "title": "ಸ್ವರ್ಣಾಕರ್ಷಣ ಭೈರವ ಮಂತ್ರಮಯ ಸ್ತೋತ್ರಂ",
           "font": "brhknd",
@@ -7689,6 +7909,16 @@
           "has_svara": false
         },
         {
+          "id": "mantra_ps_p32_harihara",
+          "title": "ಹರಿಹರ ಮಂತ್ರವಿಧಾನ (ಪ್ರಪಂಚಸಾರ ಸಾರಸಂಗ್ರಹ)",
+          "font": "brhknd",
+          "source": "Prapanchasara",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "shiva",
+          "has_svara": false
+        },
+        {
           "id": "shiva_ShivaActivity_206",
           "title": "ಹಾಲಾಸ್ಯೇಶಾಷ್ಟಕಂ",
           "font": "brhknd",
@@ -7717,7 +7947,7 @@
       "icon": "🌺",
       "imageAsset": "assets/images/devi.png",
       "color": "#FFAD1457",
-      "count": 1297,
+      "count": 1336,
       "shlokaCount": 852,
       "mantraCount": 184,
       "bhajanaCount": 256,
@@ -7984,6 +8214,16 @@
           "has_svara": true
         },
         {
+          "id": "mantra_st_p22_dinastra",
+          "title": "ಅತಿದುರ್ಗಾ ದಿನಾಸ್ತ್ರ-ಕೃತ್ಯಾಸ್ತ್ರ ಮಂತ್ರಗಳು (ಶಾರದಾತಿಲಕ)",
+          "font": "brhknd",
+          "source": "SharadaTilaka",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "devi",
+          "has_svara": false
+        },
+        {
           "id": "vishnu_VPActivity_0",
           "title": "ಅಧ್ಯಾಯ 1",
           "font": "brhknd",
@@ -8220,6 +8460,16 @@
           "source": "ParvatiActivity",
           "unicode": true,
           "type": "shloka",
+          "deityId": "devi",
+          "has_svara": false
+        },
+        {
+          "id": "mantra_mm_t10_annapurna",
+          "title": "ಅನ್ನಪೂರ್ಣಾ ಮತ್ತು ಸ್ವಪ್ನವಾರಾಹೀ ಮಂತ್ರಗಳು (ಮಂತ್ರ ಮಹೋದಧಿ)",
+          "font": "brhknd",
+          "source": "MantraMahodadhi",
+          "unicode": true,
+          "type": "mantra",
           "deityId": "devi",
           "has_svara": false
         },
@@ -9604,6 +9854,26 @@
           "has_svara": false
         },
         {
+          "id": "mantra_sv_s24_kali_tara",
+          "title": "ಕಾಳೀ, ತಾರಾ ಮತ್ತು ಷೋಡಶನಿತ್ಯಾ-ತ್ರಿಪುರಸುಂದರೀ ಮಂತ್ರಗಳು (ಶ್ರೀವಿದ್ಯಾರ್ಣವ ತಂತ್ರ)",
+          "font": "brhknd",
+          "source": "Vidyarnava",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "devi",
+          "has_svara": false
+        },
+        {
+          "id": "mantra_mm_t03_kali",
+          "title": "ಕಾಳೀ, ಸುಮುಖೀ, ಲಘುಶ್ಯಾಮಲಾ ಮಂತ್ರಗಳು (ಮಂತ್ರ ಮಹೋದಧಿ)",
+          "font": "brhknd",
+          "source": "MantraMahodadhi",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "devi",
+          "has_svara": false
+        },
+        {
           "id": "ashtottara_AshtottaraActivity_112",
           "title": "ಕಾವೇರೀ",
           "font": "brhknd",
@@ -10114,6 +10384,16 @@
           "has_svara": false
         },
         {
+          "id": "mantra_ps_p28_gayatri",
+          "title": "ಗಾಯತ್ರೀ ನ್ಯಾಸ-ಯಂತ್ರ-ಪೂಜಾವಿಧಾನ (ಪ್ರಪಂಚಸಾರ ಸಾರಸಂಗ್ರಹ)",
+          "font": "brhknd",
+          "source": "Prapanchasara",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "devi",
+          "has_svara": false
+        },
+        {
           "id": "gayatri_GayatriActivity_21",
           "title": "ಗಾಯತ್ರೀ ಭುಜಂಗ ಸ್ತೋತ್ರಮ್",
           "font": "brhknd",
@@ -10554,6 +10834,16 @@
           "has_svara": false
         },
         {
+          "id": "mantra_mm_t18_chandi",
+          "title": "ಚಂಡೀ, ಶತಚಂಡೀ ಮತ್ತು ದುರ್ಗಾ ಸಪ್ತಶತೀ ಪ್ರಯೋಗಗಳು (ಮಂತ್ರ ಮಹೋದಧಿ)",
+          "font": "brhknd",
+          "source": "MantraMahodadhi",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "devi",
+          "has_svara": false
+        },
+        {
           "id": "devi_ParvatiActivity_51",
           "title": "ಚಂಡೀಕವಚಮ್/ ದುರ್ಗಾ ಕವಚ ಸ್ತೋತ್ರಂ",
           "font": "brhknd",
@@ -10750,6 +11040,16 @@
           "source": "ParvatiActivity",
           "unicode": true,
           "type": "shloka",
+          "deityId": "devi",
+          "has_svara": false
+        },
+        {
+          "id": "mantra_mm_t06_chhinnamasta",
+          "title": "ಛಿನ್ನಮಸ್ತಾ ಮಂತ್ರ ಮತ್ತು ಪೂಜಾವಿಧಾನ (ಮಂತ್ರ ಮಹೋದಧಿ)",
+          "font": "brhknd",
+          "source": "MantraMahodadhi",
+          "unicode": true,
+          "type": "mantra",
           "deityId": "devi",
           "has_svara": false
         },
@@ -11144,6 +11444,26 @@
           "has_svara": false
         },
         {
+          "id": "mantra_mm_t04_tara",
+          "title": "ತಾರಾ ಮತ್ತು ಏಕಜಟಾ ಮಂತ್ರಗಳು (ಮಂತ್ರ ಮಹೋದಧಿ)",
+          "font": "brhknd",
+          "source": "MantraMahodadhi",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "devi",
+          "has_svara": false
+        },
+        {
+          "id": "mantra_mm_t05_tarabheda",
+          "title": "ತಾರಾಭೇದ ಮತ್ತು ವಿದ್ಯಾರಾಜ್ಞೀ ಮಂತ್ರಗಳು (ಮಂತ್ರ ಮಹೋದಧಿ)",
+          "font": "brhknd",
+          "source": "MantraMahodadhi",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "devi",
+          "has_svara": false
+        },
+        {
           "id": "bhajana_BMActivity_654",
           "title": "ತುಂಗ ತರಂಗೇ ಗಂಗೇ",
           "font": "brhknd",
@@ -11314,6 +11634,16 @@
           "has_svara": false
         },
         {
+          "id": "mantra_st_p21_gayatri",
+          "title": "ತ್ರಿಪದಾ ಗಾಯತ್ರೀ ಮಹಾಮಂತ್ರ (ಶಾರದಾತಿಲಕ)",
+          "font": "brhknd",
+          "source": "SharadaTilaka",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "devi",
+          "has_svara": false
+        },
+        {
           "id": "devi_ParvatiActivity_161",
           "title": "ತ್ರಿಪುರ ಸುಂದರೀ ವೇದ ಪಾದ ಸ್ತೋತ್ರಮ್",
           "font": "brhknd",
@@ -11354,12 +11684,42 @@
           "has_svara": false
         },
         {
+          "id": "mantra_ps_p12_tvarita",
+          "title": "ತ್ರಿಪುರಾ, ಧರಣೀ, ತ್ವರಿತಾ ಮತ್ತು ನಿತ್ಯಕ್ಲಿನ್ನಾ ಮಂತ್ರಗಳು (ಪ್ರಪಂಚಸಾರ ಸಾರಸಂಗ್ರಹ)",
+          "font": "brhknd",
+          "source": "Prapanchasara",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "devi",
+          "has_svara": false
+        },
+        {
+          "id": "mantra_ps_p08_tripura",
+          "title": "ತ್ರಿಪುರಾ, ಶ್ರೀವಿದ್ಯಾ ಮತ್ತು ಮಾತಂಗೀ ಮಂತ್ರಗಳು (ಪ್ರಪಂಚಸಾರ ಸಾರಸಂಗ್ರಹ)",
+          "font": "brhknd",
+          "source": "Prapanchasara",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "devi",
+          "has_svara": false
+        },
+        {
           "id": "devi_ParvatiActivity_307",
           "title": "ತ್ರಿಪುರಾದೇವಿ ಕವಚಮ್",
           "font": "brhknd",
           "source": "ParvatiActivity",
           "unicode": true,
           "type": "shloka",
+          "deityId": "devi",
+          "has_svara": false
+        },
+        {
+          "id": "mantra_st_p12_bhairavi",
+          "title": "ತ್ರಿಪುರಾಭೈರವೀ ಮಂತ್ರಗಳು (ಶಾರದಾತಿಲಕ)",
+          "font": "brhknd",
+          "source": "SharadaTilaka",
+          "unicode": true,
+          "type": "mantra",
           "deityId": "devi",
           "has_svara": false
         },
@@ -11394,12 +11754,42 @@
           "has_svara": false
         },
         {
+          "id": "mantra_sv_s31_gayatri_lalita",
+          "title": "ತ್ರೈಯಂಬಕ, ಗಾಯತ್ರೀ ಮತ್ತು ಲಲಿತಾ ಶ್ರೀಚಕ್ರ ಮಂತ್ರಗಳು (ಶ್ರೀವಿದ್ಯಾರ್ಣವ ತಂತ್ರ)",
+          "font": "brhknd",
+          "source": "Vidyarnava",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "devi",
+          "has_svara": false
+        },
+        {
           "id": "devi_ParvatiActivity_141",
           "title": "ತ್ರೈಲೋಕ್ಯ ಮಂಗಲ ಶ್ರೀಭುವನೇಶ್ವರಿ ಕವಚಂ",
           "font": "brhknd",
           "source": "ParvatiActivity",
           "unicode": true,
           "type": "shloka",
+          "deityId": "devi",
+          "has_svara": false
+        },
+        {
+          "id": "mantra_st_p10_tvarita",
+          "title": "ತ್ವರಿತಾ ಮತ್ತು ನಿತ್ಯಾ ಮಂತ್ರಗಳು (ಶಾರದಾತಿಲಕ)",
+          "font": "brhknd",
+          "source": "SharadaTilaka",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "devi",
+          "has_svara": false
+        },
+        {
+          "id": "mantra_sv_s21_tvarita",
+          "title": "ತ್ವರಿತಾ, ಕುಲಸುಂದರೀ, ನೀಲಪತಾಕಾ ಮತ್ತು ವಿಜಯಾ ಮಂತ್ರಗಳು (ಶ್ರೀವಿದ್ಯಾರ್ಣವ ತಂತ್ರ)",
+          "font": "brhknd",
+          "source": "Vidyarnava",
+          "unicode": true,
+          "type": "mantra",
           "deityId": "devi",
           "has_svara": false
         },
@@ -11758,6 +12148,16 @@
           "title": "ದುರ್ಗಾ ಹೋಮ ವಿಧಿಃ",
           "font": "brhknd",
           "source": "HomaActivity",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "devi",
+          "has_svara": false
+        },
+        {
+          "id": "mantra_st_p11_durga",
+          "title": "ದುರ್ಗಾ, ಮಹಿಷಮರ್ದಿನೀ, ಶೂಲಿನೀ ಮತ್ತು ವನದುರ್ಗಾ ಮಂತ್ರಗಳು (ಶಾರದಾತಿಲಕ)",
+          "font": "brhknd",
+          "source": "SharadaTilaka",
           "unicode": true,
           "type": "mantra",
           "deityId": "devi",
@@ -12298,6 +12698,16 @@
           "title": "ಧೂಪಃ .. ಮಂತ್ರಪುಷ್ಪಾಂಜಲಿ",
           "font": "brhknd",
           "source": "JLVActivity",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "devi",
+          "has_svara": false
+        },
+        {
+          "id": "mantra_mm_t07_bagalamukhi",
+          "title": "ಧೂಮಾವತೀ, ಬಗಳಾಮುಖೀ ಮತ್ತು ಪ್ರತ್ಯಂಗಿರಾ ಮಂತ್ರಗಳು (ಮಂತ್ರ ಮಹೋದಧಿ)",
+          "font": "brhknd",
+          "source": "MantraMahodadhi",
           "unicode": true,
           "type": "mantra",
           "deityId": "devi",
@@ -13434,6 +13844,16 @@
           "has_svara": false
         },
         {
+          "id": "mantra_mt_p14_pratyangira",
+          "title": "ಪ್ರತ್ಯಂಗಿರಾ ಮಂತ್ರಕಥನ (ಮೇರುತಂತ್ರ)",
+          "font": "brhknd",
+          "source": "MeruTantra",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "devi",
+          "has_svara": false
+        },
+        {
           "id": "devi_ParvatiActivity_46",
           "title": "ಪ್ರತ್ಯಂಗಿರಾ ಸಹಸ್ರನಾಮಸ್ತೋತ್ರಮ್",
           "font": "brhknd",
@@ -13664,6 +14084,16 @@
           "has_svara": false
         },
         {
+          "id": "mantra_sv_s23_bagala",
+          "title": "ಬಗಲಾಮುಖೀ ಮತ್ತು ಮಹಾಬಗಲಾ ಮಂತ್ರಗಳು (ಶ್ರೀವಿದ್ಯಾರ್ಣವ ತಂತ್ರ)",
+          "font": "brhknd",
+          "source": "Vidyarnava",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "devi",
+          "has_svara": false
+        },
+        {
           "id": "devi_ParvatiActivity_375",
           "title": "ಬಗಳಾಮುಖೀ ಸ್ತೋತ್ರಂ",
           "font": "brhknd",
@@ -13814,6 +14244,16 @@
           "has_svara": false
         },
         {
+          "id": "mantra_mm_t09_bala",
+          "title": "ಬಾಲಾ ತ್ರಿಪುರಸುಂದರೀ ಮಂತ್ರ (ಮಂತ್ರ ಮಹೋದಧಿ)",
+          "font": "brhknd",
+          "source": "MantraMahodadhi",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "devi",
+          "has_svara": false
+        },
+        {
           "id": "sahasranama_SahasraActivity_23",
           "title": "ಬಾಲಾತ್ರಿಪುರಸುಂದರೀ",
           "font": "brhknd",
@@ -13942,6 +14382,16 @@
           "type": "mantra",
           "deityId": "devi",
           "has_svara": true
+        },
+        {
+          "id": "mantra_mt_p23_matrika",
+          "title": "ಬ್ರಾಹ್ಮ್ಯಾದ್ಯಷ್ಟಮಾತೃಕಾ ಮಂತ್ರಗಳು (ಮೇರುತಂತ್ರ)",
+          "font": "brhknd",
+          "source": "MeruTantra",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "devi",
+          "has_svara": false
         },
         {
           "id": "devi_ParvatiActivity_242",
@@ -14174,6 +14624,56 @@
           "has_svara": false
         },
         {
+          "id": "mantra_st_p09_bhuvaneshwari",
+          "title": "ಭುವನೇಶ್ವರೀ ಮಂತ್ರಗಳು (ಶಾರದಾತಿಲಕ)",
+          "font": "brhknd",
+          "source": "SharadaTilaka",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "devi",
+          "has_svara": false
+        },
+        {
+          "id": "mantra_ps_p11_lakshmi",
+          "title": "ಭುವನೇಶ್ವರೀ ಮತ್ತು ಶ್ರೀಲಕ್ಷ್ಮೀ-ಶ್ರೀಸೂಕ್ತ ಮಂತ್ರಗಳು (ಪ್ರಪಂಚಸಾರ ಸಾರಸಂಗ್ರಹ)",
+          "font": "brhknd",
+          "source": "Prapanchasara",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "devi",
+          "has_svara": false
+        },
+        {
+          "id": "mantra_ps_p10_bhuvaneshwari",
+          "title": "ಭುವನೇಶ್ವರೀ ಯಂತ್ರ ಮತ್ತು ಪಾಶಾಂಕುಶ ಮಂತ್ರ (ಪ್ರಪಂಚಸಾರ ಸಾರಸಂಗ್ರಹ)",
+          "font": "brhknd",
+          "source": "Prapanchasara",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "devi",
+          "has_svara": false
+        },
+        {
+          "id": "mantra_ps_p31_annapurna",
+          "title": "ಭುವನೇಶ್ವರೀ, ಅನ್ನಪೂರ್ಣಾ, ಬಗಲಾಮುಖೀ ಮತ್ತು ಮಾತಂಗೀ ಮಂತ್ರಗಳು (ಪ್ರಪಂಚಸಾರ ಸಾರಸಂಗ್ರಹ)",
+          "font": "brhknd",
+          "source": "Prapanchasara",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "devi",
+          "has_svara": false
+        },
+        {
+          "id": "mantra_sv_s25_bhuvaneshwari",
+          "title": "ಭುವನೇಶ್ವರೀ, ಮಹಿಷಮರ್ದಿನೀ ಮತ್ತು ಭದ್ರಕಾಳೀ ಮಂತ್ರಗಳು (ಶ್ರೀವಿದ್ಯಾರ್ಣವ ತಂತ್ರ)",
+          "font": "brhknd",
+          "source": "Vidyarnava",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "devi",
+          "has_svara": false
+        },
+        {
           "id": "devi_LakshmiActivity_80",
           "title": "ಭೂದೇವಿ ಶತಾಷ್ಟಕಂ",
           "font": "brhknd",
@@ -14200,6 +14700,16 @@
           "source": "LakshmiActivity",
           "unicode": true,
           "type": "shloka",
+          "deityId": "devi",
+          "has_svara": false
+        },
+        {
+          "id": "mantra_sv_s20_nitya",
+          "title": "ಭೇರುಂಡಾ, ವಹ್ನಿವಾಸಿನೀ ಮತ್ತು ಶಿವದೂತೀ ನಿತ್ಯಾ ಮಂತ್ರಗಳು (ಶ್ರೀವಿದ್ಯಾರ್ಣವ ತಂತ್ರ)",
+          "font": "brhknd",
+          "source": "Vidyarnava",
+          "unicode": true,
+          "type": "mantra",
           "deityId": "devi",
           "has_svara": false
         },
@@ -14714,6 +15224,16 @@
           "has_svara": false
         },
         {
+          "id": "mantra_st_p08_mahalakshmi",
+          "title": "ಮಹಾಲಕ್ಷ್ಮೀ ಮತ್ತು ಗಜಲಕ್ಷ್ಮೀ ಮಂತ್ರಗಳು (ಶಾರದಾತಿಲಕ)",
+          "font": "brhknd",
+          "source": "SharadaTilaka",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "devi",
+          "has_svara": false
+        },
+        {
           "id": "ashtottara_AshtottaraActivity_282",
           "title": "ಮಹಾಲಕ್ಷ್ಮೀ ಮದ್ದರಲಕ್ಕಮ್ಮದೇವಿ",
           "font": "brhknd",
@@ -14780,6 +15300,16 @@
           "source": "AshtottaraActivity",
           "unicode": true,
           "type": "shloka",
+          "deityId": "devi",
+          "has_svara": false
+        },
+        {
+          "id": "mantra_ps_p22_varahi",
+          "title": "ಮಹಾವಾರಾಹೀ ಮತ್ತು ಸ್ವಪ್ನವಾರಾಹೀ ಮಂತ್ರಗಳು (ಪ್ರಪಂಚಸಾರ ಸಾರಸಂಗ್ರಹ)",
+          "font": "brhknd",
+          "source": "Prapanchasara",
+          "unicode": true,
+          "type": "mantra",
           "deityId": "devi",
           "has_svara": false
         },
@@ -14930,6 +15460,16 @@
           "source": "ParvatiActivity",
           "unicode": true,
           "type": "shloka",
+          "deityId": "devi",
+          "has_svara": false
+        },
+        {
+          "id": "mantra_mm_t08_matangi",
+          "title": "ಮಾತಂಗೀ ಮತ್ತು ಕರ್ಣಪಿಶಾಚಿನೀ ಮಂತ್ರಗಳು (ಮಂತ್ರ ಮಹೋದಧಿ)",
+          "font": "brhknd",
+          "source": "MantraMahodadhi",
+          "unicode": true,
+          "type": "mantra",
           "deityId": "devi",
           "has_svara": false
         },
@@ -15244,6 +15784,16 @@
           "has_svara": false
         },
         {
+          "id": "mantra_ps_p13_durga",
+          "title": "ಮೂಲದುರ್ಗಾ, ಮಹಿಷಮರ್ದಿನೀ, ವನದುರ್ಗಾ ಮತ್ತು ಶೂಲಿನೀ ಮಂತ್ರಗಳು (ಪ್ರಪಂಚಸಾರ ಸಾರಸಂಗ್ರಹ)",
+          "font": "brhknd",
+          "source": "Prapanchasara",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "devi",
+          "has_svara": false
+        },
+        {
           "id": "devi_CSActivity_5",
           "title": "ಮೂಲಮಂತ್ರಾನ್ಯಾಸಃ",
           "font": "brhknd",
@@ -15464,6 +16014,16 @@
           "has_svara": false
         },
         {
+          "id": "mantra_sv_s22_rama_lakshmi",
+          "title": "ರಮಾ, ಮಹಾಲಕ್ಷ್ಮೀ, ಕಮಲಾತ್ಮಿಕಾ ಮತ್ತು ಚಂಡೀ ಮಂತ್ರಗಳು (ಶ್ರೀವಿದ್ಯಾರ್ಣವ ತಂತ್ರ)",
+          "font": "brhknd",
+          "source": "Vidyarnava",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "devi",
+          "has_svara": false
+        },
+        {
           "id": "devi_LakshmiActivity_104",
           "title": "ರಮಾಹೃದಯ ಸ್ತೋತ್ರಂ",
           "font": "brhknd",
@@ -15490,6 +16050,16 @@
           "source": "CSActivity",
           "unicode": true,
           "type": "shloka",
+          "deityId": "devi",
+          "has_svara": false
+        },
+        {
+          "id": "mantra_sv_s26_matangi_varahi",
+          "title": "ರಾಜಮಾತಂಗೀ, ವಾರಾಹೀ, ಶೀತಲಾ ಮತ್ತು ಕಾಳರಾತ್ರಿ ಮಂತ್ರಗಳು (ಶ್ರೀವಿದ್ಯಾರ್ಣವ ತಂತ್ರ)",
+          "font": "brhknd",
+          "source": "Vidyarnava",
+          "unicode": true,
+          "type": "mantra",
           "deityId": "devi",
           "has_svara": false
         },
@@ -16414,6 +16984,16 @@
           "has_svara": false
         },
         {
+          "id": "mantra_st_p07_saraswati",
+          "title": "ವಾಗೀಶ್ವರೀ ಮತ್ತು ಸಾರಸ್ವತ ಮಂತ್ರಗಳು (ಶಾರದಾತಿಲಕ)",
+          "font": "brhknd",
+          "source": "SharadaTilaka",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "devi",
+          "has_svara": false
+        },
+        {
           "id": "devi_SaraswatiActivity_25",
           "title": "ವಾಗ್ವಾದಿನೀ ಶಾರದಾಮಂತ್ರ",
           "font": "brhknd",
@@ -16660,6 +17240,16 @@
           "source": "NamasteActivity",
           "unicode": true,
           "type": "shloka",
+          "deityId": "devi",
+          "has_svara": false
+        },
+        {
+          "id": "mantra_mt_p30_vishnushakti",
+          "title": "ವಿಷ್ಣುಶಕ್ತಿ ಮಂತ್ರಗಳು (ಮೇರುತಂತ್ರ)",
+          "font": "brhknd",
+          "source": "MeruTantra",
+          "unicode": true,
+          "type": "mantra",
           "deityId": "devi",
           "has_svara": false
         },
@@ -19104,6 +19694,16 @@
           "has_svara": false
         },
         {
+          "id": "mantra_mm_t12_srichakra",
+          "title": "ಶ್ರೀಚಕ್ರ ಪೂಜಾವಿಧಾನ ಮತ್ತು ಹೋಮವಿಧಿ (ಮಂತ್ರ ಮಹೋದಧಿ)",
+          "font": "brhknd",
+          "source": "MantraMahodadhi",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "devi",
+          "has_svara": false
+        },
+        {
           "id": "bhajana_BMActivity_303",
           "title": "ಶ್ರೀಚಕ್ರ ಮಹಿಮೆ -",
           "font": "brhknd",
@@ -19584,6 +20184,16 @@
           "has_svara": false
         },
         {
+          "id": "mantra_mm_t11_shodashi",
+          "title": "ಶ್ರೀವಿದ್ಯಾ ಮಹಾಷೋಡಶೀ ಮಂತ್ರ (ಮಂತ್ರ ಮಹೋದಧಿ)",
+          "font": "brhknd",
+          "source": "MantraMahodadhi",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "devi",
+          "has_svara": false
+        },
+        {
           "id": "devi_ParvatiActivity_171",
           "title": "ಶ್ರೀವಿದ್ಯಾ ಮಾಲಾ ಮಂತ್ರಂ",
           "font": "brhknd",
@@ -20040,6 +20650,16 @@
           "source": "SridharaActivity",
           "unicode": true,
           "type": "shloka",
+          "deityId": "devi",
+          "has_svara": false
+        },
+        {
+          "id": "mantra_ps_p09_saraswati",
+          "title": "ಸರಸ್ವತೀ-ವಾಗೀಶ್ವರೀ ಮತ್ತು ಭುವನೇಶ್ವರೀ ಮಂತ್ರಗಳು (ಪ್ರಪಂಚಸಾರ ಸಾರಸಂಗ್ರಹ)",
+          "font": "brhknd",
+          "source": "Prapanchasara",
+          "unicode": true,
+          "type": "mantra",
           "deityId": "devi",
           "has_svara": false
         },
@@ -20702,7 +21322,7 @@
       "icon": "🔵",
       "imageAsset": "assets/images/vishnu.png",
       "color": "#FF1565C0",
-      "count": 805,
+      "count": 815,
       "shlokaCount": 334,
       "mantraCount": 120,
       "bhajanaCount": 339,
@@ -21115,6 +21735,26 @@
           "source": "NamasteActivity",
           "unicode": true,
           "type": "shloka",
+          "deityId": "vishnu",
+          "has_svara": false
+        },
+        {
+          "id": "mantra_ps_p19_narayana",
+          "title": "ಅಷ್ಟಾಕ್ಷರ ನಾರಾಯಣ ಮಂತ್ರ ಮತ್ತು ನ್ಯಾಸ-ಪೂಜಾವಿಧಾನ (ಪ್ರಪಂಚಸಾರ ಸಾರಸಂಗ್ರಹ)",
+          "font": "brhknd",
+          "source": "Prapanchasara",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "vishnu",
+          "has_svara": false
+        },
+        {
+          "id": "mantra_st_p15_vishnu",
+          "title": "ಅಷ್ಟಾಕ್ಷರೀ ನಾರಾಯಣ ಮತ್ತು ವೈಷ್ಣವ ಮಂತ್ರಗಳು (ಶಾರದಾತಿಲಕ)",
+          "font": "brhknd",
+          "source": "SharadaTilaka",
+          "unicode": true,
+          "type": "mantra",
           "deityId": "vishnu",
           "has_svara": false
         },
@@ -22579,6 +23219,16 @@
           "has_svara": false
         },
         {
+          "id": "mantra_mt_p27_chaturvimshati",
+          "title": "ಚತುರ್ವಿಂಶತಿ ವಿಷ್ಣುಮೂರ್ತಿ ಮಂತ್ರಗಳು (ಮೇರುತಂತ್ರ)",
+          "font": "brhknd",
+          "source": "MeruTantra",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "vishnu",
+          "has_svara": false
+        },
+        {
           "id": "bhajana_BMActivity_150",
           "title": "ಚಿಂತ್ಯಾಕ ಮಾಡಿತಿದ್ದಿ ಚಿನ್ಮಯನಿದ್ದಾನೆ",
           "font": "brhknd",
@@ -23105,6 +23755,16 @@
           "source": "BMActivity",
           "unicode": true,
           "type": "bhajana",
+          "deityId": "vishnu",
+          "has_svara": false
+        },
+        {
+          "id": "mantra_mt_p26_dashavatara",
+          "title": "ದಶಾವತಾರ ಮಂತ್ರವಿಧಿ (ಮೇರುತಂತ್ರ)",
+          "font": "brhknd",
+          "source": "MeruTantra",
+          "unicode": true,
+          "type": "mantra",
           "deityId": "vishnu",
           "has_svara": false
         },
@@ -23769,6 +24429,16 @@
           "has_svara": true
         },
         {
+          "id": "mantra_ps_p21_namatraya",
+          "title": "ನಾರಾಯಣ ಅಷ್ಟಾಕ್ಷರ ಮತ್ತು ನಾಮತ್ರಯ ಮಂತ್ರಗಳು (ಪ್ರಪಂಚಸಾರ ಸಾರಸಂಗ್ರಹ)",
+          "font": "brhknd",
+          "source": "Prapanchasara",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "vishnu",
+          "has_svara": false
+        },
+        {
           "id": "vishnu_VishnuActivity_168",
           "title": "ನಾರಾಯಣ ಅಷ್ಟಾಕ್ಷರೀ ಸ್ತುತಿಃ",
           "font": "brhknd",
@@ -23965,6 +24635,16 @@
           "source": "VishnuActivity",
           "unicode": true,
           "type": "shloka",
+          "deityId": "vishnu",
+          "has_svara": false
+        },
+        {
+          "id": "mantra_sv_s27_vaishnava",
+          "title": "ನಾರಾಯಣಾಷ್ಟಾಕ್ಷರ, ದಧಿವಾಮನ, ಹಯಗ್ರೀವ, ವರಾಹ ಮತ್ತು ಸುದರ್ಶನ ಮಂತ್ರಗಳು (ಶ್ರೀವಿದ್ಯಾರ್ಣವ ತಂತ್ರ)",
+          "font": "brhknd",
+          "source": "Vidyarnava",
+          "unicode": true,
+          "type": "mantra",
           "deityId": "vishnu",
           "has_svara": false
         },
@@ -24547,6 +25227,16 @@
           "type": "mantra",
           "deityId": "vishnu",
           "has_svara": true
+        },
+        {
+          "id": "mantra_st_p17_purushottama",
+          "title": "ಪುರುಷೋತ್ತಮ ದ್ವಿಶತಾಕ್ಷರ ಮಹಾಮಂತ್ರ ಮತ್ತು ಶ್ರೀಕರ ಮಂತ್ರ (ಶಾರದಾತಿಲಕ)",
+          "font": "brhknd",
+          "source": "SharadaTilaka",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "vishnu",
+          "has_svara": false
         },
         {
           "id": "vishnu_VishnuActivity_40",
@@ -26189,6 +26879,16 @@
           "has_svara": false
         },
         {
+          "id": "mantra_mt_p29_ayudha",
+          "title": "ವಿಷ್ಣು ಆಯುಧ ಮಂತ್ರಗಳು (ಮೇರುತಂತ್ರ)",
+          "font": "brhknd",
+          "source": "MeruTantra",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "vishnu",
+          "has_svara": false
+        },
+        {
           "id": "vishnu_VishnuActivity_44",
           "title": "ವಿಷ್ಣು ಚಾಲೀಸಾ",
           "font": "brhknd",
@@ -26235,6 +26935,16 @@
           "source": "VishnuActivity",
           "unicode": true,
           "type": "shloka",
+          "deityId": "vishnu",
+          "has_svara": false
+        },
+        {
+          "id": "mantra_mm_t14_vishnu",
+          "title": "ವಿಷ್ಣು ಮತ್ತು ಗರುಡ ಮಂತ್ರಗಳು (ಮಂತ್ರ ಮಹೋದಧಿ)",
+          "font": "brhknd",
+          "source": "MantraMahodadhi",
+          "unicode": true,
+          "type": "mantra",
           "deityId": "vishnu",
           "has_svara": false
         },
@@ -26335,6 +27045,16 @@
           "source": "VishnuActivity",
           "unicode": true,
           "type": "shloka",
+          "deityId": "vishnu",
+          "has_svara": false
+        },
+        {
+          "id": "mantra_mt_p28_vishnupriya",
+          "title": "ವಿಷ್ಣುಪ್ರಿಯ ಮಂತ್ರಗಳು (ಮೇರುತಂತ್ರ)",
+          "font": "brhknd",
+          "source": "MeruTantra",
+          "unicode": true,
+          "type": "mantra",
           "deityId": "vishnu",
           "has_svara": false
         },
@@ -28767,7 +29487,7 @@
       "icon": "🦚",
       "imageAsset": "assets/images/krishna.png",
       "color": "#FF283593",
-      "count": 418,
+      "count": 422,
       "shlokaCount": 151,
       "mantraCount": 30,
       "bhajanaCount": 255,
@@ -28860,6 +29580,16 @@
           "source": "KAVActivity",
           "unicode": true,
           "type": "shloka",
+          "deityId": "krishna",
+          "has_svara": false
+        },
+        {
+          "id": "mantra_sv_s28_nrisimha_rama_krishna",
+          "title": "ಅಚ್ಯುತ-ನೃಸಿಂಹ, ರಾಮ-ಹನುಮದ್ ಮತ್ತು ಗೋಪಾಲ-ಕೃಷ್ಣ ಮಂತ್ರಗಳು (ಶ್ರೀವಿದ್ಯಾರ್ಣವ ತಂತ್ರ)",
+          "font": "brhknd",
+          "source": "Vidyarnava",
+          "unicode": true,
+          "type": "mantra",
           "deityId": "krishna",
           "has_svara": false
         },
@@ -30100,6 +30830,16 @@
           "source": "HSActivity",
           "unicode": true,
           "type": "shloka",
+          "deityId": "krishna",
+          "has_svara": false
+        },
+        {
+          "id": "mantra_ps_p17_gopalakrishna",
+          "title": "ಗೋಪಾಲಕೃಷ್ಣ ಅಷ್ಟಾದಶಾಕ್ಷರೀ-ದಶಾಕ್ಷರೀ ಮಂತ್ರಗಳು (ಪ್ರಪಂಚಸಾರ ಸಾರಸಂಗ್ರಹ)",
+          "font": "brhknd",
+          "source": "Prapanchasara",
+          "unicode": true,
+          "type": "mantra",
           "deityId": "krishna",
           "has_svara": false
         },
@@ -32654,6 +33394,16 @@
           "has_svara": false
         },
         {
+          "id": "mantra_ps_p18_santanagopala",
+          "title": "ಸಂತಾನಗೋಪಾಲ, ಕುಬೇರ ಮತ್ತು ಇಂದ್ರ ಮಂತ್ರಗಳು (ಪ್ರಪಂಚಸಾರ ಸಾರಸಂಗ್ರಹ)",
+          "font": "brhknd",
+          "source": "Prapanchasara",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "krishna",
+          "has_svara": false
+        },
+        {
           "id": "bhajana_BMActivity_638",
           "title": "ಸಂಬಳಕಿಟ್ಟುಕೊಳ್ಳೋ ಕೃಷ್ಣ",
           "font": "brhknd",
@@ -32750,6 +33500,16 @@
           "source": "BMActivity",
           "unicode": true,
           "type": "bhajana",
+          "deityId": "krishna",
+          "has_svara": false
+        },
+        {
+          "id": "mantra_mm_t15_krishna",
+          "title": "ಸೂರ್ಯ, ಗೋಪಾಲ ಮತ್ತು ಕೃಷ್ಣ ಮಂತ್ರಗಳು (ಮಂತ್ರ ಮಹೋದಧಿ)",
+          "font": "brhknd",
+          "source": "MantraMahodadhi",
+          "unicode": true,
+          "type": "mantra",
           "deityId": "krishna",
           "has_svara": false
         },
@@ -34597,7 +35357,7 @@
       "icon": "🙏",
       "imageAsset": "assets/images/hanuman.png",
       "color": "#FFD84315",
-      "count": 178,
+      "count": 181,
       "shlokaCount": 88,
       "mantraCount": 21,
       "bhajanaCount": 68,
@@ -35140,6 +35900,16 @@
           "source": "MBActivity",
           "unicode": true,
           "type": "bhajana",
+          "deityId": "hanumanta",
+          "has_svara": false
+        },
+        {
+          "id": "mantra_sv_s33_hanuman",
+          "title": "ನವಗ್ರಹಪೂಜಾ, ಮೃತ್ಯುಂಜಯ-ಪಾರ್ಥಿವಪೂಜಾ ಮತ್ತು ಹನುಮನ್ಮಂತ್ರಗಳು (ಶ್ರೀವಿದ್ಯಾರ್ಣವ ತಂತ್ರ)",
+          "font": "brhknd",
+          "source": "Vidyarnava",
+          "unicode": true,
+          "type": "mantra",
           "deityId": "hanumanta",
           "has_svara": false
         },
@@ -36204,6 +36974,16 @@
           "has_svara": false
         },
         {
+          "id": "mantra_sv_s34_hanumatyantra",
+          "title": "ಹನುಮತ್ಪೂಜಾಯಂತ್ರ, ಗುರುಕ್ರಮ ಮತ್ತು ಸಪ್ತಶತೀ-ಚಂಡೀಪಾಠ ವಿಧಿ (ಶ್ರೀವಿದ್ಯಾರ್ಣವ ತಂತ್ರ)",
+          "font": "brhknd",
+          "source": "Vidyarnava",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "hanumanta",
+          "has_svara": false
+        },
+        {
           "id": "hanumanta_HanumanActivity_8",
           "title": "ಹನುಮತ್‍ಸ್ತೋತ್ರಂ",
           "font": "brhknd",
@@ -36260,6 +37040,16 @@
           "source": "BMActivity",
           "unicode": true,
           "type": "bhajana",
+          "deityId": "hanumanta",
+          "has_svara": false
+        },
+        {
+          "id": "mantra_mm_t13_hanuman",
+          "title": "ಹನುಮನ್ಮಂತ್ರ ಮತ್ತು ಪ್ರಯೋಗಗಳು (ಮಂತ್ರ ಮಹೋದಧಿ)",
+          "font": "brhknd",
+          "source": "MantraMahodadhi",
+          "unicode": true,
+          "type": "mantra",
           "deityId": "hanumanta",
           "has_svara": false
         },
@@ -36392,7 +37182,7 @@
       "icon": "🦁",
       "imageAsset": "assets/images/narasimha.png",
       "color": "#FFEF6C00",
-      "count": 103,
+      "count": 106,
       "shlokaCount": 69,
       "mantraCount": 7,
       "bhajanaCount": 26,
@@ -36889,6 +37679,16 @@
           "has_svara": false
         },
         {
+          "id": "mantra_st_p16_narasimha",
+          "title": "ನೃಸಿಂಹಾನುಷ್ಟುಪ್ ಮಂತ್ರರಾಜ (ಶಾರದಾತಿಲಕ)",
+          "font": "brhknd",
+          "source": "SharadaTilaka",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "narasimha",
+          "has_svara": false
+        },
+        {
           "id": "narasimha_NarasimhaActivity_67",
           "title": "ನೃಸಿಂಹಾವತಾರ ಚೂರ್ಣಿಕಾ/ ನೃಸಿಂಹ ಗದ್ಯಂ",
           "font": "brhknd",
@@ -37059,6 +37859,16 @@
           "has_svara": false
         },
         {
+          "id": "mantra_ps_p24_lakshminarasimha",
+          "title": "ಲಕ್ಷ್ಮೀನೃಸಿಂಹ, ಸುದರ್ಶನನೃಸಿಂಹ ಮತ್ತು ಜ್ವಾಲಾನೃಸಿಂಹ ಮಂತ್ರಗಳು (ಪ್ರಪಂಚಸಾರ ಸಾರಸಂಗ್ರಹ)",
+          "font": "brhknd",
+          "source": "Prapanchasara",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "narasimha",
+          "has_svara": false
+        },
+        {
           "id": "bhajana_BMActivity_914",
           "title": "ವೀರನ ನೋಡಿರೈ",
           "font": "brhknd",
@@ -37185,6 +37995,16 @@
           "source": "NarasimhaActivity",
           "unicode": true,
           "type": "shloka",
+          "deityId": "narasimha",
+          "has_svara": false
+        },
+        {
+          "id": "mantra_ps_p23_narasimha",
+          "title": "ಶ್ರೀ ನೃಸಿಂಹಾನುಷ್ಟುಪ್ ಮಂತ್ರಯಂತ್ರ ವಿಧಾನ (ಪ್ರಪಂಚಸಾರ ಸಾರಸಂಗ್ರಹ)",
+          "font": "brhknd",
+          "source": "Prapanchasara",
+          "unicode": true,
+          "type": "mantra",
           "deityId": "narasimha",
           "has_svara": false
         },
@@ -40757,7 +41577,7 @@
       "icon": "🙏",
       "imageAsset": "",
       "color": "#FF4E342E",
-      "count": 12,
+      "count": 13,
       "shlokaCount": 10,
       "mantraCount": 2,
       "bhajanaCount": 0,
@@ -40844,6 +41664,16 @@
           "has_svara": false
         },
         {
+          "id": "mantra_mm_t19_shasta",
+          "title": "ಮಹಾಶಾಸ್ತಾ, ಪಾರ್ಥಿವಲಿಂಗ ಮತ್ತು ಆಸುರೀ ದುರ್ಗಾ ಮಂತ್ರಗಳು (ಮಂತ್ರ ಮಹೋದಧಿ)",
+          "font": "brhknd",
+          "source": "MantraMahodadhi",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "ayyappa",
+          "has_svara": false
+        },
+        {
           "id": "ayyappa_AyyappaActivity_6",
           "title": "ಮಾಲ ಧಾರಣ/ ವಿಸರ್ಜನ ಮಂತ್ರ, ನಿಯಮ",
           "font": "brhknd",
@@ -40892,7 +41722,7 @@
       "icon": "☀️",
       "imageAsset": "assets/images/surya.png",
       "color": "#FFF57F17",
-      "count": 170,
+      "count": 177,
       "shlokaCount": 128,
       "mantraCount": 37,
       "bhajanaCount": 6,
@@ -41483,6 +42313,26 @@
           "title": "ನವಗ್ರಹ ಮಂತ್ರ",
           "font": "brhknd",
           "source": "NavagrahaActivity",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "surya",
+          "has_svara": false
+        },
+        {
+          "id": "mantra_mt_p13_navagraha",
+          "title": "ನವಗ್ರಹ ಮಂತ್ರಕಥನ (ಮೇರುತಂತ್ರ — ಪ್ರಕಾಶ ೧೩)",
+          "font": "brhknd",
+          "source": "MeruTantra",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "surya",
+          "has_svara": false
+        },
+        {
+          "id": "mantra_mt_p22_navagraha",
+          "title": "ನವಗ್ರಹ ಮಂತ್ರಕಥನ (ಮೇರುತಂತ್ರ — ಪ್ರಕಾಶ ೨೨)",
+          "font": "brhknd",
+          "source": "MeruTantra",
           "unicode": true,
           "type": "mantra",
           "deityId": "surya",
@@ -42309,6 +43159,16 @@
           "has_svara": false
         },
         {
+          "id": "mantra_sv_s29_navagraha_agni",
+          "title": "ಶ್ರೀಕಾಂತ-ಗೋಪಾಲ, ಕಾರ್ತವೀರ್ಯಾರ್ಜುನ, ನವಗ್ರಹ ಮತ್ತು ಅಗ್ನಿ ಮಂತ್ರಗಳು (ಶ್ರೀವಿದ್ಯಾರ್ಣವ ತಂತ್ರ)",
+          "font": "brhknd",
+          "source": "Vidyarnava",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "surya",
+          "has_svara": false
+        },
+        {
           "id": "surya_SuryaActivity_18",
           "title": "ಶ್ರೀಮದಥರ್ವಣರಹಸ್ಯೇ ಶ್ರೀಸೂರ್ಯ ಅಷ್ಟೋತ್ತರ ಶತನಾಮ ಸ್ತೋತ್ರಮ್",
           "font": "brhknd",
@@ -42439,6 +43299,16 @@
           "has_svara": false
         },
         {
+          "id": "mantra_mt_p21_surya",
+          "title": "ಸೂರ್ಯ ಮಂತ್ರಕಥನ (ಮೇರುತಂತ್ರ)",
+          "font": "brhknd",
+          "source": "MeruTantra",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "surya",
+          "has_svara": false
+        },
+        {
           "id": "surya_SuryaActivity_29",
           "title": "ಸೂರ್ಯ ಸಂತುಷ್ಟಿ ಸ್ತೋತ್ರಮ್",
           "font": "brhknd",
@@ -42549,6 +43419,16 @@
           "has_svara": true
         },
         {
+          "id": "mantra_st_p14_surya",
+          "title": "ಸೋಮ-ಸೂರ್ಯ-ಅಗ್ನಿ ಮತ್ತು ಸೌರಾಷ್ಟಾಕ್ಷರೀ ಮಂತ್ರಗಳು (ಶಾರದಾತಿಲಕ)",
+          "font": "brhknd",
+          "source": "SharadaTilaka",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "surya",
+          "has_svara": false
+        },
+        {
           "id": "navagraha_NavagrahaActivity_10",
           "title": "ಸೋಮಸ್ತೋತ್ರಂ",
           "font": "brhknd",
@@ -42567,6 +43447,26 @@
           "type": "mantra",
           "deityId": "surya",
           "has_svara": true
+        },
+        {
+          "id": "mantra_ps_p14_surya",
+          "title": "ಸೌರಮಂತ್ರ ಮತ್ತು ಆದಿತ್ಯಾರ್ಘ್ಯ ವಿಧಾನ (ಪ್ರಪಂಚಸಾರ ಸಾರಸಂಗ್ರಹ)",
+          "font": "brhknd",
+          "source": "Prapanchasara",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "surya",
+          "has_svara": false
+        },
+        {
+          "id": "mantra_ps_p15_chandra_agni",
+          "title": "ಸೌರಾಷ್ಟಾಕ್ಷರ ಯಂತ್ರ ಮತ್ತು ಚಂದ್ರ-ಅಗ್ನಿ ಮಂತ್ರಗಳು (ಪ್ರಪಂಚಸಾರ ಸಾರಸಂಗ್ರಹ)",
+          "font": "brhknd",
+          "source": "Prapanchasara",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "surya",
+          "has_svara": false
         },
         {
           "id": "vrata_ASActivity_2",
@@ -50062,7 +50962,7 @@
       "icon": "🪔",
       "imageAsset": "",
       "color": "#FF546E7A",
-      "count": 453,
+      "count": 456,
       "shlokaCount": 195,
       "mantraCount": 134,
       "bhajanaCount": 128,
@@ -51129,6 +52029,16 @@
           "has_svara": false
         },
         {
+          "id": "mantra_mm_t17_kartavirya",
+          "title": "ಕಾರ್ತವೀರ್ಯಾರ್ಜುನ ಮಂತ್ರ ಮತ್ತು ಪ್ರಯೋಗಗಳು (ಮಂತ್ರ ಮಹೋದಧಿ)",
+          "font": "brhknd",
+          "source": "MantraMahodadhi",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "other",
+          "has_svara": false
+        },
+        {
           "id": "sanskrit_conversation_SanKanActivity_21",
           "title": "ಕಾರ್ಯಾಲಯಃ",
           "font": "brhknd",
@@ -51769,6 +52679,16 @@
           "has_svara": false
         },
         {
+          "id": "mantra_ps_p29_agni",
+          "title": "ತ್ರಿಷ್ಟುಪ್-ಜಾತವೇದೋ ಮತ್ತು ಆಗ್ನೇಯಾಸ್ತ್ರ ಮಂತ್ರಗಳು (ಪ್ರಪಂಚಸಾರ ಸಾರಸಂಗ್ರಹ)",
+          "font": "brhknd",
+          "source": "Prapanchasara",
+          "unicode": true,
+          "type": "mantra",
+          "deityId": "other",
+          "has_svara": false
+        },
+        {
           "id": "mantra_MantraActivity_150",
           "title": "ತ್ವಗ್‍ಂ ಸೋಮ ಪಿತೃಭಿಃ",
           "font": "brhknd",
@@ -51785,6 +52705,16 @@
           "source": "MBActivity",
           "unicode": true,
           "type": "bhajana",
+          "deityId": "other",
+          "has_svara": false
+        },
+        {
+          "id": "mantra_mt_p24_digisha",
+          "title": "ದಶದಿಗೀಶ ಮಂತ್ರ ನಿರೂಪಣ (ಮೇರುತಂತ್ರ)",
+          "font": "brhknd",
+          "source": "MeruTantra",
+          "unicode": true,
+          "type": "mantra",
           "deityId": "other",
           "has_svara": false
         },
