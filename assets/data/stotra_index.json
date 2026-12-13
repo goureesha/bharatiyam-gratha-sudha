@@ -5904,7 +5904,7 @@
           "font": "brhknd",
           "source": "NamasteActivity",
           "unicode": true,
-          "type": "mantra",
+          "type": "shloka",
           "deityId": "shiva",
           "has_svara": false
         },
@@ -7454,7 +7454,7 @@
           "font": "brhknd",
           "source": "NamasteActivity",
           "unicode": true,
-          "type": "mantra",
+          "type": "shloka",
           "deityId": "shiva",
           "has_svara": false
         },
@@ -15469,7 +15469,7 @@
           "font": "brhknd",
           "source": "LakshmiActivity",
           "unicode": true,
-          "type": "mantra",
+          "type": "shloka",
           "deityId": "devi",
           "has_svara": false
         },
@@ -23194,7 +23194,7 @@
           "font": "brhknd",
           "source": "VishnuActivity",
           "unicode": true,
-          "type": "mantra",
+          "type": "shloka",
           "deityId": "vishnu",
           "has_svara": false
         },
@@ -28194,7 +28194,7 @@
           "font": "brhknd",
           "source": "VishnuActivity",
           "unicode": true,
-          "type": "mantra",
+          "type": "shloka",
           "deityId": "vishnu",
           "has_svara": false
         },
@@ -32669,7 +32669,7 @@
           "font": "brhknd",
           "source": "KrishnaActivity",
           "unicode": true,
-          "type": "mantra",
+          "type": "shloka",
           "deityId": "krishna",
           "has_svara": false
         },
@@ -41044,7 +41044,7 @@
           "font": "brhknd",
           "source": "SuryaActivity",
           "unicode": true,
-          "type": "mantra",
+          "type": "shloka",
           "deityId": "surya",
           "has_svara": false
         },
@@ -42164,7 +42164,7 @@
           "font": "brhknd",
           "source": "NavagrahaActivity",
           "unicode": true,
-          "type": "mantra",
+          "type": "shloka",
           "deityId": "surya",
           "has_svara": false
         },
@@ -43729,7 +43729,7 @@
           "font": "brhknd",
           "source": "GuruActivity",
           "unicode": true,
-          "type": "mantra",
+          "type": "shloka",
           "deityId": "guru",
           "has_svara": false
         },
@@ -48579,7 +48579,7 @@
           "font": "brhknd",
           "source": "GuruActivity",
           "unicode": true,
-          "type": "mantra",
+          "type": "shloka",
           "deityId": "guru",
           "has_svara": false
         },
