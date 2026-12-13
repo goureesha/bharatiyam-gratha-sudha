@@ -104,7 +104,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
     // Keep Shabdartha, Bhavartha, Vyakhyana, and Kannada Anuvada attached to their preceding Shloka/Sutra
     normalized = normalized.replaceAllMapped(
       RegExp(
-        r'\n\s*\n(?=[ \t]*(?:ಶಬ್ದಾರ್ಥ|ಭಾವಾರ್ಥ|ಅರ್ಥ\s*\(ಭಾವಾರ್ಥ\)|ಅರ್ಥ:|ಪ್ರತಿಪದಾರ್ಥ:|ತಾತ್ಪರ್ಯ:|ವಿಶೇಷ ವಿವರಣೆ|ವ್ಯಾಖ್ಯಾನ|ವಿವರಣೆ:|ನೌಕಾ ವ್ಯಾಖ್ಯಾನ|ಮಹೀಧರರ|ಕನ್ನಡ ಅನುವಾದ:|•))',
+        r'\n\s*\n(?=[ \t]*(?:ಶಬ್ದಾರ್ಥ|ಭಾವಾರ್ಥ|ಅರ್ಥ\s*\(ಭಾವಾರ್ಥ\)|ಅರ್ಥ:|ಪ್ರತಿಪದಾರ್ಥ:|ತಾತ್ಪರ್ಯ:|ವಿಶೇಷ ವಿವರಣೆ|ವ್ಯಾಖ್ಯಾನ|ವಿವರಣೆ:|ನೌಕಾ ವ್ಯಾಖ್ಯಾನ|ಮಹೀಧರರ|ಕನ್ನಡ ಅನುವಾದ:))',
       ),
       (_) => '\n',
     );
@@ -233,7 +233,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
         continue;
       }
 
-      final hasShabdartha = block.contains('ಶಬ್ದಾರ್ಥ:') || block.contains('•');
+      final hasShabdartha = block.contains('ಶಬ್ದಾರ್ಥ:');
       final hasBhavartha = block.contains('ಭಾವಾರ್ಥ:') ||
           block.contains('ಅರ್ಥ (ಭಾವಾರ್ಥ):') ||
           block.contains('ಅರ್ಥ:') ||
