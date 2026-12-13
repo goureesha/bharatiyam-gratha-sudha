@@ -89,6 +89,8 @@ class _ReaderScreenState extends State<ReaderScreen> {
         content.contains('ವಿವರಣೆ:') ||
         content.contains('ಅರ್ಥ:') ||
         content.contains('ಪ್ರತಿಪದಾರ್ಥ:') ||
+        content.contains('ಕನ್ನಡ ಅನುವಾದ:') ||
+        content.contains('ಮೂಲ ಪಠ್ಯ:') ||
         content.contains('\n•');
   }
 
@@ -99,14 +101,49 @@ class _ReaderScreenState extends State<ReaderScreen> {
       RegExp(r'\n?[ \t]*-{3,}[ \t]*\n?'),
       '\n\n',
     );
-    // Keep Shabdartha, Bhavartha, and Vyakhyana attached to their preceding Shloka/Sutra
+    // Keep Shabdartha, Bhavartha, Vyakhyana, and Kannada Anuvada attached to their preceding Shloka/Sutra
     normalized = normalized.replaceAllMapped(
       RegExp(
-        r'\n\s*\n(?=[ \t]*(?:ಶಬ್ದಾರ್ಥ|ಭಾವಾರ್ಥ|ಅರ್ಥ\s*\(ಭಾವಾರ್ಥ\)|ಅರ್ಥ:|ಪ್ರತಿಪದಾರ್ಥ:|ತಾತ್ಪರ್ಯ:|ವಿಶೇಷ ವಿವರಣೆ|ವ್ಯಾಖ್ಯಾನ|ವಿವರಣೆ:|ನೌಕಾ ವ್ಯಾಖ್ಯಾನ|ಮಹೀಧರರ|•))',
+        r'\n\s*\n(?=[ \t]*(?:ಶಬ್ದಾರ್ಥ|ಭಾವಾರ್ಥ|ಅರ್ಥ\s*\(ಭಾವಾರ್ಥ\)|ಅರ್ಥ:|ಪ್ರತಿಪದಾರ್ಥ:|ತಾತ್ಪರ್ಯ:|ವಿಶೇಷ ವಿವರಣೆ|ವ್ಯಾಖ್ಯಾನ|ವಿವರಣೆ:|ನೌಕಾ ವ್ಯಾಖ್ಯಾನ|ಮಹೀಧರರ|ಕನ್ನಡ ಅನುವಾದ:|•))',
       ),
       (_) => '\n',
     );
     return normalized;
+  }
+
+  Widget _buildShlokaFavoriteButton(
+    BookmarkService bookmarks,
+    String favId,
+    String moolaText,
+    String meaningText,
+    Color primaryAccent,
+    bool isDark,
+  ) {
+    final isFav = bookmarks.isShlokaFavorite(favId);
+    return IconButton(
+      padding: EdgeInsets.zero,
+      constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
+      iconSize: 20,
+      tooltip: isFav ? 'ಮೆಚ್ಚಿನವುಗಳಿಂದ ತೆಗೆಯಿರಿ' : 'ಮೆಚ್ಚಿನ ಶ್ಲೋಕಕ್ಕೆ ಸೇರಿಸಿ',
+      icon: Icon(
+        isFav ? Icons.favorite_rounded : Icons.favorite_border_rounded,
+        color: isFav
+            ? Colors.red.shade400
+            : (isDark ? Colors.white38 : primaryAccent.withOpacity(0.5)),
+      ),
+      onPressed: () {
+        bookmarks.toggleShlokaFavorite(
+          FavoriteShloka(
+            id: favId,
+            stotraId: widget.stotra.id,
+            stotraTitle: widget.stotra.title,
+            categoryTitle: widget.stotra.categoryTitle,
+            moolaText: moolaText,
+            meaningText: meaningText,
+          ),
+        );
+      },
+    );
   }
 
   List<Widget> _buildContentBlocks(
@@ -114,6 +151,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
     double fontSize,
     bool isDark,
     bool shlokaOnly,
+    BookmarkService bookmarks,
   ) {
     final normalizedContent = _normalizeBlocks(content);
     final blocks = normalizedContent.split(RegExp(r'\n\s*\n'));
@@ -199,12 +237,14 @@ class _ReaderScreenState extends State<ReaderScreen> {
       final hasBhavartha = block.contains('ಭಾವಾರ್ಥ:') ||
           block.contains('ಅರ್ಥ (ಭಾವಾರ್ಥ):') ||
           block.contains('ಅರ್ಥ:') ||
-          block.contains('ತಾತ್ಪರ್ಯ:');
+          block.contains('ತಾತ್ಪರ್ಯ:') ||
+          block.contains('ಕನ್ನಡ ಅನುವಾದ:');
       final hasVyakhyana = block.contains('ವ್ಯಾಖ್ಯಾನ') ||
           block.contains('ವಿಶೇಷ ವಿವರಣೆ') ||
           block.contains('ವಿವರಣೆ:');
+      final hasMoolaPatya = block.contains('ಮೂಲ ಪಠ್ಯ:');
 
-      if (hasShabdartha || hasBhavartha || hasVyakhyana) {
+      if (hasShabdartha || hasBhavartha || hasVyakhyana || hasMoolaPatya) {
         // Structured Puranic / Sutra Shloka Block
         final lines = block.split('\n').map((l) => l.trim()).where((l) => l.isNotEmpty).toList();
         final List<String> shlokaLines = [];
@@ -212,10 +252,15 @@ class _ReaderScreenState extends State<ReaderScreen> {
         final List<String> bhavarthaLines = [];
         final List<String> vyakhyanaLines = [];
         String vyakhyanaHeader = 'ವ್ಯಾಖ್ಯಾನ:';
+        String bhavarthaLabel = 'ಭಾವಾರ್ಥ: ';
 
         String state = 'SHLOKA';
         for (final l in lines) {
-          if (l.startsWith('ಶಬ್ದಾರ್ಥ:')) {
+          if (l.startsWith('ಮೂಲ ಪಠ್ಯ:')) {
+            state = 'SHLOKA';
+            final clean = l.replaceFirst('ಮೂಲ ಪಠ್ಯ:', '').trim();
+            if (clean.isNotEmpty) shlokaLines.add(clean);
+          } else if (l.startsWith('ಶಬ್ದಾರ್ಥ:')) {
             state = 'SHABDARTHA';
             final clean = l.replaceFirst('ಶಬ್ದಾರ್ಥ:', '').trim();
             if (clean.isNotEmpty) {
@@ -230,6 +275,11 @@ class _ReaderScreenState extends State<ReaderScreen> {
                 shabdarthaLines.add(clean.startsWith('•') ? clean : '• $clean');
               }
             }
+          } else if (l.startsWith('ಕನ್ನಡ ಅನುವಾದ:')) {
+            state = 'BHAVARTHA';
+            bhavarthaLabel = 'ಕನ್ನಡ ಅನುವಾದ: ';
+            final clean = l.replaceFirst('ಕನ್ನಡ ಅನುವಾದ:', '').trim();
+            if (clean.isNotEmpty) bhavarthaLines.add(clean);
           } else if (l.startsWith('ಭಾವಾರ್ಥ:') ||
                      l.startsWith('ಅರ್ಥ (ಭಾವಾರ್ಥ):') ||
                      l.startsWith('ಅರ್ಥ:') ||
@@ -270,19 +320,50 @@ class _ReaderScreenState extends State<ReaderScreen> {
 
         final List<Widget> blockChildren = [];
 
-        // 1. Shloka Text (Centered)
+        // 1. Shloka Text (Centered & Bold, with Favorite toggle)
         if (shlokaLines.isNotEmpty) {
+          final moolaText = shlokaLines.join('\n');
+          final meaningParts = <String>[];
+          if (shabdarthaLines.isNotEmpty) {
+            meaningParts.add('ಶಬ್ದಾರ್ಥ:\n${shabdarthaLines.join('\n')}');
+          }
+          if (bhavarthaLines.isNotEmpty) {
+            meaningParts.add('$bhavarthaLabel${bhavarthaLines.join(' ').trim()}');
+          }
+          if (vyakhyanaLines.isNotEmpty) {
+            meaningParts.add('$vyakhyanaHeader\n${vyakhyanaLines.join('\n')}');
+          }
+          final favId = '${widget.stotra.id}::$i';
           blockChildren.add(
-            Text(
-              shlokaLines.join('\n'),
-              textAlign: TextAlign.center,
-              style: GoogleFonts.notoSansKannada(
-                fontSize: fontSize,
-                height: 1.85,
-                letterSpacing: 0.3,
-                color: shlokaColor,
-                fontWeight: FontWeight.w500,
-              ),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const SizedBox(width: 32),
+                Expanded(
+                  child: Text(
+                    moolaText,
+                    textAlign: TextAlign.center,
+                    style: GoogleFonts.notoSansKannada(
+                      fontSize: fontSize,
+                      height: 1.85,
+                      letterSpacing: 0.3,
+                      color: shlokaColor,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+                SizedBox(
+                  width: 32,
+                  child: _buildShlokaFavoriteButton(
+                    bookmarks,
+                    favId,
+                    moolaText,
+                    meaningParts.join('\n\n'),
+                    primaryAccent,
+                    isDark,
+                  ),
+                ),
+              ],
             ),
           );
         }
@@ -385,7 +466,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
                   ),
                   children: [
                     TextSpan(
-                      text: 'ಭಾವಾರ್ಥ: ',
+                      text: bhavarthaLabel,
                       style: GoogleFonts.notoSansKannada(
                         fontWeight: FontWeight.bold,
                         color: primaryAccent,
@@ -483,22 +564,46 @@ class _ReaderScreenState extends State<ReaderScreen> {
           continue;
         }
 
+        final isMetadataLine =
+            block.startsWith('[ಪುಟ:') || block.startsWith('(ಮುದ್ರಿತ ಪತ್ರ:');
+        final canFavorite = !alignLeft && !isMetadataLine;
+        final textWidget = Text(
+          block,
+          textAlign: alignLeft ? TextAlign.left : TextAlign.center,
+          style: GoogleFonts.notoSansKannada(
+            fontSize: fontSize,
+            height: 1.9,
+            letterSpacing: 0.3,
+            color: isDark
+                ? (alignLeft ? const Color(0xFFDCD6CD) : const Color(0xFFE8D5B5))
+                : (alignLeft ? const Color(0xFF4A3C2A) : const Color(0xFF2D1B00)),
+            fontWeight: alignLeft ? FontWeight.normal : FontWeight.bold,
+          ),
+        );
+
         widgets.add(
           Padding(
             padding: EdgeInsets.only(bottom: i == blocks.length - 1 ? 0 : 16),
-            child: Text(
-              block,
-              textAlign: alignLeft ? TextAlign.left : TextAlign.center,
-              style: GoogleFonts.notoSansKannada(
-                fontSize: fontSize,
-                height: 1.9,
-                letterSpacing: 0.3,
-                color: isDark
-                    ? (alignLeft ? const Color(0xFFDCD6CD) : const Color(0xFFE8D5B5))
-                    : (alignLeft ? const Color(0xFF4A3C2A) : const Color(0xFF2D1B00)),
-                fontWeight: alignLeft ? FontWeight.normal : FontWeight.w500,
-              ),
-            ),
+            child: canFavorite
+                ? Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const SizedBox(width: 32),
+                      Expanded(child: textWidget),
+                      SizedBox(
+                        width: 32,
+                        child: _buildShlokaFavoriteButton(
+                          bookmarks,
+                          '${widget.stotra.id}::$i',
+                          block,
+                          '',
+                          primaryAccent,
+                          isDark,
+                        ),
+                      ),
+                    ],
+                  )
+                : textWidget,
           ),
         );
       }
@@ -679,6 +784,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
                                       bookmarks.fontSize,
                                       isDark,
                                       bookmarks.isShlokaOnlyMode,
+                                      bookmarks,
                                     ),
                                   ),
                                 ),
