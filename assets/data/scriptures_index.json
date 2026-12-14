@@ -15900,5 +15900,17 @@
         "file": "assets/data/chapters/grantha_bodhayana_brahmakarma_p11.txt"
       }
     ]
+  },
+  {
+    "id": "grantha_bhagavanta_bhaskara",
+    "title": "ಶ್ರೀಭಗವಂತಭಾಸ್ಕರಃ (ಭಗವಂತ ಭಾಸ್ಕರ)",
+    "category": "grantha",
+    "chapters": [
+      {
+        "id": "grantha_bhagavanta_bhaskara_samskara_p01",
+        "title": "ಸಂಸ್ಕಾರಮಯೂಖಃ — ಭಾಗ ೧ (ಮಂಗಳಾಚರಣ, ಧರ್ಮಪ್ರಮಾಣ, ವಿನಾಯಕಪೂಜನ, ನಾಂದೀಶ್ರಾದ್ಧ, ಗರ್ಭಾಧಾನ, ಪುಂಸವನ — ಪುಟಗಳು ೧-೨೦)",
+        "file": "assets/data/chapters/grantha_bhagavanta_bhaskara_samskara_p01.txt"
+      }
+    ]
   }
 ]
