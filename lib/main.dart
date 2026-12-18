@@ -8,6 +8,7 @@ import 'services/scripture_service.dart';
 import 'services/auth_service.dart';
 import 'theme/app_theme.dart';
 import 'screens/home_screen.dart';
+import 'screens/login_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -72,15 +73,17 @@ class BharatiyamGranthaSudhaApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Consumer<BookmarkService>(
-      builder: (context, bookmarks, _) {
+    return Consumer2<BookmarkService, AuthService>(
+      builder: (context, bookmarks, auth, _) {
         return MaterialApp(
           title: 'ಭಾರತೀಯಂ ಗ್ರಂಥ ಸುಧಾ',
           debugShowCheckedModeBanner: false,
           theme: AppTheme.lightTheme(bookmarks.themeColorIndex),
           darkTheme: AppTheme.darkTheme(bookmarks.themeColorIndex),
           themeMode: bookmarks.isDarkMode ? ThemeMode.dark : ThemeMode.light,
-          home: const HomeScreen(),
+          home: auth.isProfileComplete
+              ? const HomeScreen()
+              : const LoginScreen(),
         );
       },
     );

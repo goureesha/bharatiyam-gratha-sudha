@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bharatiyam Grantha Sudha — Admin User Monitor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0f0a1a;
+      --surface: #18112b;
+      --surface-2: #22193b;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f5f2fa;
+      --muted: #a79ec0;
+      --primary: #e8722a;
+      --gold: #f5b041;
+      --green: #22c55e;
+      --blue: #38bdf8;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', 'Noto Sans Kannada', sans-serif;
+      background: radial-gradient(circle at top right, #23143d 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .hidden { display: none !important; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(15, 10, 26, 0.85);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), #8b1a2b);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+    }
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: 0.15s ease;
+    }
+    .btn:hover { border-color: var(--gold); transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #c94e16);
+      border: none;
+      color: #fff;
+    }
+    .btn-danger {
+      border-color: rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+    }
+    .center-gate {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+    .gate-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+    }
+    .gate-card .om {
+      width: 70px;
+      height: 70px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), #8b1a2b);
+      display: grid;
+      place-items: center;
+      font-size: 34px;
+      color: #fff;
+    }
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 22px 24px 48px;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+    }
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .stat-value {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+    .stat-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .search-input {
+      flex: 1;
+      min-width: 240px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--primary); }
+    select.filter-select {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+    }
+    .alert {
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fecaca;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 13px;
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+    }
+    th {
+      background: rgba(255,255,255,0.03);
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    td {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(255,255,255,0.02); }
+    .user-cell {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      color: var(--gold);
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .badge-green { background: rgba(34, 197, 94, 0.14); color: #86efac; }
+    .badge-amber { background: rgba(245, 176, 65, 0.16); color: #fcd34d; }
+    .badge-blue { background: rgba(56, 189, 248, 0.15); color: #7dd3fc; }
+    .badge-gray { background: rgba(255, 255, 255, 0.08); color: var(--muted); }
+    .phone-link {
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .copy-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 2px 6px;
+      font-size: 12px;
+    }
+    .copy-btn:hover { color: #fff; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 3, 12, 0.78);
+      backdrop-filter: blur(4px);
+      display: grid;
+      place-items: center;
+      z-index: 50;
+      padding: 20px;
+    }
+    .modal {
+      width: 100%;
+      max-width: 720px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .kv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .kv-box {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 10px 14px;
+    }
+    .kv-box small { color: var(--muted); display: block; margin-bottom: 4px; font-size: 11px; }
+    .shloka-box {
+      background: var(--surface-2);
+      border-left: 3px solid var(--primary);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Login Gate -->
+  <section id="loginGate" class="center-gate">
+    <div class="gate-card">
+      <div class="om">ॐ</div>
+      <h2 style="margin:0 0 6px;">ಭಾರತೀಯಂ ಗ್ರಂಥ ಸುಧಾ</h2>
+      <p style="margin:0 0 22px; color:var(--muted); font-size:13.5px;">
+        Admin Dashboard — User Monitoring &amp; Cloud Backups
+      </p>
+      <button id="loginBtn" class="btn btn-primary" style="width:100%; justify-content:center; padding:12px;">
+        Sign in with Admin Google Account
+      </button>
+      <div id="gateAlert" class="alert hidden" style="margin-top:16px; text-align:left;"></div>
+      <button id="gateSignOutBtn" class="btn btn-danger hidden" style="margin-top:10px; width:100%; justify-content:center;">
+        Sign Out &amp; Switch Account
+      </button>
+      <p style="margin:18px 0 0; font-size:11.5px; color:var(--muted);">
+        Note: Serve over <code>http://localhost</code> (e.g. <code>python -m http.server 8085</code>) or an authorized Firebase domain. Do not open via <code>file://</code>.
+      </p>
+    </div>
+  </section>
+
+  <!-- Main Admin App -->
+  <section id="adminApp" class="hidden">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">ॐ</div>
+        <div>
+          <h1>ಭಾರತೀಯಂ ಗ್ರಂಥ ಸುಧಾ — Admin Monitor</h1>
+          <p id="adminEmailLine">Live Firestore Users &amp; Backups</p>
+        </div>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button id="exportCsvBtn" class="btn">Export CSV</button>
+        <button id="signOutBtn" class="btn btn-danger">Sign Out</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <div id="appAlert" class="alert hidden"></div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Total Registered Users</div>
+          <div class="stat-value" id="statTotalUsers">0</div>
+          <div class="stat-sub" id="statProfileSub">0 completed profiles</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Active Last 24h / 7d</div>
+          <div class="stat-value" id="statActiveUsers">0</div>
+          <div class="stat-sub" id="statActiveSub">0 active today</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Mobile Numbers Collected</div>
+          <div class="stat-value" id="statPhones">0</div>
+          <div class="stat-sub" id="statPlatforms">Android: 0 · Web: 0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Cloud Saved Items</div>
+          <div class="stat-value" id="statSavedTotal">0</div>
+          <div class="stat-sub" id="statSavedBreakdown">0 stotras · 0 moola shlokas</div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <input id="searchInput" class="search-input" type="search" placeholder="Search by name, email, mobile number, or UID..." />
+        <select id="filterSelect" class="filter-select">
+          <option value="all">All Users</option>
+          <option value="complete">Profile Complete (Name + Mobile)</option>
+          <option value="incomplete">Profile Incomplete</option>
+          <option value="android">Android Only</option>
+          <option value="web">Web Only</option>
+          <option value="has_saved">Has Cloud Backups</option>
+        </select>
+        <select id="sortSelect" class="filter-select">
+          <option value="lastLogin">Sort: Latest Active</option>
+          <option value="created">Sort: Newly Joined</option>
+          <option value="saved">Sort: Most Saved</option>
+          <option value="name">Sort: Name A–Z</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>User</th>
+              <th>Mobile Number</th>
+              <th>Platform</th>
+              <th>Saved Backups</th>
+              <th>Last Active</th>
+              <th>Joined</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="usersTbody">
+            <tr><td colspan="7" style="text-align:center; color:var(--muted); padding:32px;">Loading users...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </section>
+
+  <!-- User Detail Modal -->
+  <div id="userModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h3 id="modalName" style="margin:0 0 4px;">User Details</h3>
+          <div id="modalEmail" style="font-size:13px; color:var(--muted);"></div>
+        </div>
+        <button id="closeModalBtn" class="btn">Close</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js';
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signOut,
+      onAuthStateChanged
+    } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js';
+    import {
+      getFirestore,
+      collection,
+      onSnapshot
+    } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js';
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyC-Xqs_9z5hWQObGqPVUvo0jmWzQjUuo0k",
+      authDomain: "bharatiyam-grantha-sudha.firebaseapp.com",
+      projectId: "bharatiyam-grantha-sudha",
+      storageBucket: "bharatiyam-grantha-sudha.firebasestorage.app",
+      messagingSenderId: "396596689592",
+      appId: "1:396596689592:web:e24a32f238b6546432924d",
+      measurementId: "G-LS7BG9X2P6"
+    };
+
+    // Must match isAdmin() in firestore.rules
+    const ADMIN_EMAILS = new Set([
+      'goureesha@gmail.com',
+      'goureesh3690@gmail.com'
+    ]);
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let allUsers = [];
+    let unsubUsers = null;
+
+    const $ = (id) => document.getElementById(id);
+
+    function esc(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function toMillis(ts) {
+      if (!ts) return 0;
+      if (typeof ts.toMillis === 'function') return ts.toMillis();
+      if (ts.seconds) return ts.seconds * 1000;
+      const d = new Date(ts).getTime();
+      return Number.isNaN(d) ? 0 : d;
+    }
+
+    function fmtDate(ts) {
+      const ms = toMillis(ts);
+      if (!ms) return '—';
+      return new Date(ms).toLocaleString('en-IN', {
+        dateStyle: 'medium',
+        timeStyle: 'short'
+      });
+    }
+
+    function showGateError(msg, showSignOut = false) {
+      $('gateAlert').textContent = msg;
+      $('gateAlert').classList.remove('hidden');
+      $('gateSignOutBtn').classList.toggle('hidden', !showSignOut);
+    }
+
+    $('loginBtn').addEventListener('click', async () => {
+      $('gateAlert').classList.add('hidden');
+      try {
+        const provider = new GoogleAuthProvider();
+        provider.setCustomParameters({ prompt: 'select_account' });
+        await signInWithPopup(auth, provider);
+      } catch (e) {
+        showGateError('Login error: ' + (e.message || e));
+      }
+    });
+
+    const handleSignOut = async () => {
+      if (unsubUsers) { unsubUsers(); unsubUsers = null; }
+      allUsers = [];
+      await signOut(auth);
+    };
+    $('signOutBtn').addEventListener('click', handleSignOut);
+    $('gateSignOutBtn').addEventListener('click', handleSignOut);
+
+    onAuthStateChanged(auth, (user) => {
+      if (!user) {
+        $('loginGate').classList.remove('hidden');
+        $('adminApp').classList.add('hidden');
+        $('gateSignOutBtn').classList.add('hidden');
+        return;
+      }
+
+      const email = (user.email || '').toLowerCase();
+      if (!ADMIN_EMAILS.has(email)) {
+        $('loginGate').classList.remove('hidden');
+        $('adminApp').classList.add('hidden');
+        showGateError(
+          `Access Denied: "${user.email}" is not in the authorized admin list.`,
+          true
+        );
+        return;
+      }
+
+      $('loginGate').classList.add('hidden');
+      $('adminApp').classList.remove('hidden');
+      $('adminEmailLine').textContent = `Signed in as ${user.email} · Live Firestore Sync`;
+      startListeningUsers();
+    });
+
+    function startListeningUsers() {
+      if (unsubUsers) unsubUsers();
+      $('appAlert').classList.add('hidden');
+
+      unsubUsers = onSnapshot(
+        collection(db, 'users'),
+        (snap) => {
+          allUsers = snap.docs.map((doc) => {
+            const d = doc.data() || {};
+            const bookmarkedIds = Array.isArray(d.bookmarkedIds) ? d.bookmarkedIds : [];
+            const favoriteShlokas = Array.isArray(d.favoriteShlokas) ? d.favoriteShlokas : [];
+            const fullName = (d.fullName || d.displayName || '').trim();
+            const phone = (d.phone || '').trim();
+            return {
+              id: doc.id,
+              ...d,
+              fullName,
+              phone,
+              email: d.email || '',
+              platform: (d.platform || 'unknown').toLowerCase(),
+              bookmarkedIds,
+              favoriteShlokas,
+              savedCount: bookmarkedIds.length + favoriteShlokas.length,
+              lastActiveMs: Math.max(toMillis(d.lastLoginAt), toMillis(d.updatedAt)),
+              createdMs: toMillis(d.createdAt),
+            };
+          });
+          renderStats();
+          renderTable();
+        },
+        (err) => {
+          console.error(err);
+          $('appAlert').innerHTML =
+            `<strong>Firestore Read Error:</strong> ${esc(err.message)}<br>` +
+            `Make sure you published the updated <code>firestore.rules</code> (allowing <code>isAdmin()</code> to read <code>/users/{userId}</code>).`;
+          $('appAlert').classList.remove('hidden');
+        }
+      );
+    }
+
+    function renderStats() {
+      const now = Date.now();
+      const dayMs = 24 * 60 * 60 * 1000;
+      let complete = 0, phones = 0, active24 = 0, active7d = 0;
+      let androidCount = 0, webCount = 0, totalStotras = 0, totalShlokas = 0;
+
+      for (const u of allUsers) {
+        if (u.fullName && u.phone) complete++;
+        if (u.phone) phones++;
+        if (u.lastActiveMs && now - u.lastActiveMs <= dayMs) active24++;
+        if (u.lastActiveMs && now - u.lastActiveMs <= 7 * dayMs) active7d++;
+        if (u.platform === 'android') androidCount++;
+        else if (u.platform === 'web') webCount++;
+        totalStotras += u.bookmarkedIds.length;
+        totalShlokas += u.favoriteShlokas.length;
+      }
+
+      $('statTotalUsers').textContent = allUsers.length;
+      $('statProfileSub').textContent = `${complete} completed profiles`;
+      $('statActiveUsers').textContent = active7d;
+      $('statActiveSub').textContent = `${active24} active in last 24h`;
+      $('statPhones').textContent = phones;
+      $('statPlatforms').textContent = `Android: ${androidCount} · Web: ${webCount}`;
+      $('statSavedTotal').textContent = totalStotras + totalShlokas;
+      $('statSavedBreakdown').textContent = `${totalStotras} stotras · ${totalShlokas} moola shlokas`;
+    }
+
+    function getFilteredUsers() {
+      const q = $('searchInput').value.trim().toLowerCase();
+      const filter = $('filterSelect').value;
+      const sort = $('sortSelect').value;
+
+      let list = allUsers.filter((u) => {
+        if (q) {
+          const hay = `${u.fullName} ${u.email} ${u.phone} ${u.id}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        if (filter === 'complete' && !(u.fullName && u.phone)) return false;
+        if (filter === 'incomplete' && (u.fullName && u.phone)) return false;
+        if (filter === 'android' && u.platform !== 'android') return false;
+        if (filter === 'web' && u.platform !== 'web') return false;
+        if (filter === 'has_saved' && u.savedCount === 0) return false;
+        return true;
+      });
+
+      list.sort((a, b) => {
+        if (sort === 'created') return b.createdMs - a.createdMs;
+        if (sort === 'saved') return b.savedCount - a.savedCount;
+        if (sort === 'name') return (a.fullName || a.email).localeCompare(b.fullName || b.email);
+        return b.lastActiveMs - a.lastActiveMs;
+      });
+      return list;
+    }
+
+    function renderTable() {
+      const list = getFilteredUsers();
+      const tbody = $('usersTbody');
+      if (list.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:var(--muted); padding:28px;">No matching users found.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = list.map((u) => {
+        const initials = (u.fullName || u.email || 'U').slice(0, 1).toUpperCase();
+        const avatarHtml = u.photoUrl
+          ? `<img class="avatar" src="${esc(u.photoUrl)}" alt="" referrerpolicy="no-referrer" />`
+          : `<div class="avatar">${esc(initials)}</div>`;
+
+        const platBadge = u.platform === 'android'
+          ? '<span class="badge badge-green">Android</span>'
+          : u.platform === 'web'
+            ? '<span class="badge badge-blue">Web</span>'
+            : `<span class="badge badge-gray">${esc(u.platform)}</span>`;
+
+        const phoneHtml = u.phone
+          ? `<a class="phone-link" href="tel:${esc(u.phone)}">${esc(u.phone)}</a>
+             <button class="copy-btn" data-copy="${esc(u.phone)}" title="Copy mobile">Copy</button>`
+          : '<span class="badge badge-amber">Not set</span>';
+
+        return `
+          <tr>
+            <td>
+              <div class="user-cell">
+                ${avatarHtml}
+                <div>
+                  <div style="font-weight:600;">${esc(u.fullName || 'Unnamed User')}</div>
+                  <div style="font-size:12px; color:var(--muted);">${esc(u.email || u.id)}</div>
+                </div>
+              </div>
+            </td>
+            <td>${phoneHtml}</td>
+            <td>${platBadge}</td>
+            <td>
+              <span class="badge badge-amber">${u.bookmarkedIds.length} Stotras</span>
+              <span class="badge badge-gray">${u.favoriteShlokas.length} Shlokas</span>
+            </td>
+            <td style="font-size:12.5px; color:var(--muted);">${esc(fmtDate(u.lastActiveMs))}</td>
+            <td style="font-size:12.5px; color:var(--muted);">${esc(fmtDate(u.createdMs))}</td>
+            <td>
+              <button class="btn" data-view="${esc(u.id)}" style="padding:6px 10px; font-size:12px;">View</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    $('usersTbody').addEventListener('click', (e) => {
+      const copyBtn = e.target.closest('[data-copy]');
+      if (copyBtn) {
+        navigator.clipboard?.writeText(copyBtn.dataset.copy);
+        copyBtn.textContent = 'Copied!';
+        setTimeout(() => (copyBtn.textContent = 'Copy'), 1200);
+        return;
+      }
+      const viewBtn = e.target.closest('[data-view]');
+      if (viewBtn) {
+        const user = allUsers.find((u) => u.id === viewBtn.dataset.view);
+        if (user) openUserModal(user);
+      }
+    });
+
+    function openUserModal(u) {
+      $('modalName').textContent = u.fullName || 'Unnamed User';
+      $('modalEmail').textContent = `${u.email || '—'} · UID: ${u.id}`;
+
+      const settings = u.settings || {};
+      const shlokaHtml = u.favoriteShlokas.length
+        ? u.favoriteShlokas.map((s) => `
+            <div class="shloka-box">
+              <div style="font-size:11.5px; color:var(--gold); margin-bottom:4px;">${esc(s.stotraTitle)}</div>
+              <div style="font-weight:600; white-space:pre-line;">${esc(s.moolaText)}</div>
+              ${s.meaningText ? `<div style="color:var(--muted); margin-top:6px; font-size:12.5px;">${esc(s.meaningText)}</div>` : ''}
+            </div>
+          `).join('')
+        : '<p style="color:var(--muted); font-size:13px;">No saved moola shlokas yet.</p>';
+
+      const stotraChips = u.bookmarkedIds.length
+        ? `<div class="chip-list">${u.bookmarkedIds.map((id) => `<span class="chip">${esc(id)}</span>`).join('')}</div>`
+        : '<p style="color:var(--muted); font-size:13px;">No bookmarked stotras yet.</p>';
+
+      $('modalBody').innerHTML = `
+        <div class="kv-grid">
+          <div class="kv-box"><small>Mobile Number</small><strong>${esc(u.phone || 'Not provided')}</strong></div>
+          <div class="kv-box"><small>Platform</small><strong>${esc(u.platform)}</strong></div>
+          <div class="kv-box"><small>Joined</small><strong>${esc(fmtDate(u.createdMs))}</strong></div>
+          <div class="kv-box"><small>Last Active / Synced</small><strong>${esc(fmtDate(u.lastActiveMs))}</strong></div>
+          <div class="kv-box"><small>Reader Settings</small><strong>Font ${esc(settings.fontSize || 20)} · ${settings.isDarkMode ? 'Dark' : 'Light'}</strong></div>
+          <div class="kv-box"><small>Totals</small><strong>${u.bookmarkedIds.length} Stotras · ${u.favoriteShlokas.length} Shlokas</strong></div>
+        </div>
+        <h4 style="margin:14px 0 8px;">Saved Stotra / Chapter IDs (${u.bookmarkedIds.length})</h4>
+        ${stotraChips}
+        <h4 style="margin:18px 0 8px;">Favorite Moola Shlokas (${u.favoriteShlokas.length})</h4>
+        ${shlokaHtml}
+      `;
+      $('userModal').classList.remove('hidden');
+    }
+
+    $('closeModalBtn').addEventListener('click', () => $('userModal').classList.add('hidden'));
+    $('userModal').addEventListener('click', (e) => {
+      if (e.target === $('userModal')) $('userModal').classList.add('hidden');
+    });
+
+    $('searchInput').addEventListener('input', renderTable);
+    $('filterSelect').addEventListener('change', renderTable);
+    $('sortSelect').addEventListener('change', renderTable);
+
+    $('exportCsvBtn').addEventListener('click', () => {
+      const list = getFilteredUsers();
+      const rows = [
+        ['UID', 'Full Name', 'Email', 'Mobile Number', 'Platform', 'Bookmarked Stotras', 'Favorite Shlokas', 'Last Active', 'Joined']
+      ];
+      for (const u of list) {
+        rows.push([
+          u.id,
+          u.fullName,
+          u.email,
+          u.phone,
+          u.platform,
+          u.bookmarkedIds.length,
+          u.favoriteShlokas.length,
+          fmtDate(u.lastActiveMs),
+          fmtDate(u.createdMs)
+        ]);
+      }
+      const csv = '\uFEFF' + rows.map((r) =>
+        r.map((v) => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(',')
+      ).join('\r\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `bharatiyam-users-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+    });
+  </script>
+</body>
+</html>

@@ -109,7 +109,13 @@ class BookmarkService extends ChangeNotifier {
   }
 
   void attachUser({String? uid, String? email, String? displayName}) {
-    if (_uid == uid) return;
+    if (_uid == uid) {
+      _userEmail = email ?? _userEmail;
+      _userName = (displayName != null && displayName.isNotEmpty)
+          ? displayName
+          : _userName;
+      return;
+    }
     _debounceTimer?.cancel();
     _uid = uid;
     _userEmail = email;
@@ -288,10 +294,13 @@ class BookmarkService extends ChangeNotifier {
   }
 
   Map<String, dynamic> _buildPayload() => {
+        if (_uid != null) 'uid': _uid,
         if (_userEmail != null) 'email': _userEmail,
-        if (_userName != null) 'displayName': _userName,
+        if (_userName != null && _userName!.isNotEmpty) 'displayName': _userName,
         'bookmarkedIds': _bookmarkedIds.toList(),
         'favoriteShlokas': _favoriteShlokas.map((s) => s.toJson()).toList(),
+        'bookmarkCount': _bookmarkedIds.length,
+        'shlokaFavoriteCount': _favoriteShlokas.length,
         'settings': {
           'isDarkMode': _isDarkMode,
           'fontSize': _fontSize,

@@ -15,6 +15,82 @@ class SettingsScreen extends StatelessWidget {
     return 'ಇಂದು $h:$m:$s';
   }
 
+  Future<void> _showEditProfileDialog(
+    BuildContext context,
+    AuthService auth,
+  ) async {
+    final nameCtrl = TextEditingController(text: auth.fullName);
+    final phoneCtrl = TextEditingController(text: auth.phone);
+    final formKey = GlobalKey<FormState>();
+
+    final saved = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('ಪ್ರೊಫೈಲ್ ವಿವರ ತಿದ್ದುಪಡಿ'),
+        content: Form(
+          key: formKey,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextFormField(
+                controller: nameCtrl,
+                decoration: const InputDecoration(labelText: 'ಪೂರ್ಣ ಹೆಸರು'),
+                validator: (v) =>
+                    (v?.trim().length ?? 0) < 2 ? 'ಹೆಸರು ನಮೂದಿಸಿ' : null,
+              ),
+              const SizedBox(height: 12),
+              TextFormField(
+                controller: phoneCtrl,
+                keyboardType: TextInputType.phone,
+                decoration: const InputDecoration(labelText: 'ಮೊಬೈಲ್ ಸಂಖ್ಯೆ'),
+                validator: (v) {
+                  final digits =
+                      (v ?? '').replaceAll(RegExp(r'[^0-9]'), '');
+                  return (digits.length < 10 || digits.length > 15)
+                      ? 'ಸರಿಯಾದ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ'
+                      : null;
+                },
+              ),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('ರದ್ದು'),
+          ),
+          ElevatedButton(
+            onPressed: () {
+              if (formKey.currentState?.validate() ?? false) {
+                Navigator.pop(ctx, true);
+              }
+            },
+            child: const Text('ಉಳಿಸಿ'),
+          ),
+        ],
+      ),
+    );
+    if (saved == true && context.mounted) {
+      final ok = await auth.saveUserProfile(
+        fullName: nameCtrl.text.trim(),
+        phone: phoneCtrl.text.trim(),
+      );
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              ok
+                  ? 'ವಿವರಗಳನ್ನು ಉಳಿಸಲಾಗಿದೆ'
+                  : (auth.error ?? 'ಉಳಿಸಲು ವಿಫಲವಾಗಿದೆ'),
+            ),
+          ),
+        );
+      }
+    }
+    nameCtrl.dispose();
+    phoneCtrl.dispose();
+  }
+
   Future<void> _showRestoreDialog(
     BuildContext context,
     BookmarkService bookmarks,
@@ -160,8 +236,24 @@ class SettingsScreen extends StatelessWidget {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                           ),
+                        if (auth.phone.isNotEmpty)
+                          Text(
+                            '📱 ${auth.phone}',
+                            style: TextStyle(
+                              fontSize: 12.5,
+                              color: Theme.of(context)
+                                  .colorScheme
+                                  .onSurface
+                                  .withOpacity(0.75),
+                            ),
+                          ),
                       ],
                     ),
+                  ),
+                  IconButton(
+                    icon: const Icon(Icons.edit_outlined, size: 20),
+                    tooltip: 'ಹೆಸರು / ಮೊಬೈಲ್ ತಿದ್ದುಪಡಿ',
+                    onPressed: () => _showEditProfileDialog(context, auth),
                   ),
                 ],
               ),
@@ -215,7 +307,15 @@ class SettingsScreen extends StatelessWidget {
               SizedBox(
                 width: double.infinity,
                 child: TextButton.icon(
-                  onPressed: auth.isBusy ? null : () => auth.signOut(),
+                  onPressed: auth.isBusy
+                      ? null
+                      : () async {
+                          await auth.signOut();
+                          if (context.mounted) {
+                            Navigator.of(context)
+                                .popUntil((route) => route.isFirst);
+                          }
+                        },
                   icon: const Icon(Icons.logout_rounded,
                       size: 18, color: Colors.red),
                   label: const Text(
