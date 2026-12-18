@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -14,16 +15,24 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   try {
+    const webOptions = FirebaseOptions(
+      apiKey: "AIzaSyC-Xqs_9z5hWQObGqPVUvo0jmWzQjUuo0k",
+      authDomain: "bharatiyam-grantha-sudha.firebaseapp.com",
+      projectId: "bharatiyam-grantha-sudha",
+      storageBucket: "bharatiyam-grantha-sudha.firebasestorage.app",
+      messagingSenderId: "396596689592",
+      appId: "1:396596689592:web:e24a32f238b6546432924d",
+      measurementId: "G-LS7BG9X2P6",
+    );
+    const androidOptions = FirebaseOptions(
+      apiKey: "AIzaSyCagy7GSd1j1qu4q6UqbGDUM4wpXN-ItTI",
+      appId: "1:396596689592:android:1ec30ea7f8110cd632924d",
+      messagingSenderId: "396596689592",
+      projectId: "bharatiyam-grantha-sudha",
+      storageBucket: "bharatiyam-grantha-sudha.firebasestorage.app",
+    );
     await Firebase.initializeApp(
-      options: const FirebaseOptions(
-        apiKey: "AIzaSyC-Xqs_9z5hWQObGqPVUvo0jmWzQjUuo0k",
-        authDomain: "bharatiyam-grantha-sudha.firebaseapp.com",
-        projectId: "bharatiyam-grantha-sudha",
-        storageBucket: "bharatiyam-grantha-sudha.firebasestorage.app",
-        messagingSenderId: "396596689592",
-        appId: "1:396596689592:web:e24a32f238b6546432924d",
-        measurementId: "G-LS7BG9X2P6",
-      ),
+      options: kIsWeb ? webOptions : androidOptions,
     );
     debugPrint('🔥 Firebase initialized successfully');
   } catch (e) {

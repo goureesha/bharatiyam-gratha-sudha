@@ -167,23 +167,31 @@ class AuthService extends ChangeNotifier {
         final cred = await _auth!.signInWithPopup(provider);
         _user = cred.user;
       } else {
-        _googleSignIn ??= GoogleSignIn(
-          scopes: ['email', 'profile'],
-          serverClientId: _webClientId,
-        );
-        final googleUser = await _googleSignIn!.signIn();
-        if (googleUser == null) {
-          _isBusy = false;
-          notifyListeners();
-          return false; // User cancelled
+        try {
+          _googleSignIn ??= GoogleSignIn(
+            scopes: ['email', 'profile'],
+            serverClientId: _webClientId,
+          );
+          final googleUser = await _googleSignIn!.signIn();
+          if (googleUser == null) {
+            _isBusy = false;
+            notifyListeners();
+            return false; // User cancelled
+          }
+          final googleAuth = await googleUser.authentication;
+          final credential = GoogleAuthProvider.credential(
+            accessToken: googleAuth.accessToken,
+            idToken: googleAuth.idToken,
+          );
+          final cred = await _auth!.signInWithCredential(credential);
+          _user = cred.user;
+        } catch (nativeErr) {
+          debugPrint('⚠️ Native GoogleSignIn failed ($nativeErr), trying Firebase OAuth flow...');
+          final provider = GoogleAuthProvider()
+            ..setCustomParameters({'prompt': 'select_account'});
+          final cred = await _auth!.signInWithProvider(provider);
+          _user = cred.user;
         }
-        final googleAuth = await googleUser.authentication;
-        final credential = GoogleAuthProvider.credential(
-          accessToken: googleAuth.accessToken,
-          idToken: googleAuth.idToken,
-        );
-        final cred = await _auth!.signInWithCredential(credential);
-        _user = cred.user;
       }
 
       if (_user != null) {
