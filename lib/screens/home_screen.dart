@@ -13,6 +13,7 @@ import 'search_screen.dart';
 import 'veda_browser_screen.dart';
 import 'scriptures_list_screen.dart';
 import 'svara_category_screen.dart';
+import 'collection_browser_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -384,8 +385,143 @@ class _HomeBody extends StatelessWidget {
           ),
         ),
 
+        // Section 5: Kathas & Special Collections
+        const SliverToBoxAdapter(
+          child: Padding(
+            padding: EdgeInsets.fromLTRB(16, 24, 16, 8),
+            child: Text(
+              'ಕಥೆಗಳು ಮತ್ತು ವಿಶೇಷ ಸಂಗ್ರಹ — Stories & Specials',
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            ),
+          ),
+        ),
+
+        SliverPadding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          sliver: SliverGrid.count(
+            crossAxisCount: 2,
+            mainAxisSpacing: 10,
+            crossAxisSpacing: 10,
+            childAspectRatio: 1.45,
+            children: [
+              _CollectionShortcutCard(
+                icon: '🪷',
+                title: 'ಕಥೆಗಳು ಮತ್ತು ಚರಿತ್ರೆಗಳು',
+                subtitle: '${stotraService.totalKathas} ವ್ರತ ಕಥೆ · ಚರಿತ್ರೆ',
+                accentColor: const Color(0xFFB45309),
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => CollectionBrowserScreen(
+                      title: 'ಕಥೆಗಳು ಮತ್ತು ಚರಿತ್ರೆಗಳು',
+                      subtitle:
+                          'ಒಟ್ಟು ${stotraService.totalKathas} ಕಥೆಗಳು, ವ್ರತಕಥೆಗಳು ಹಾಗೂ ಚರಿತ್ರೆಗಳು',
+                      categories: stotraService.kathaCategories,
+                    ),
+                  ),
+                ),
+              ),
+              _CollectionShortcutCard(
+                icon: '📜',
+                title: 'ವಿಶೇಷ ಸಂಗ್ರಹ',
+                subtitle: '${stotraService.totalSpecials} ಸುಭಾಷಿತ · ಸಂಸ್ಕೃತ · ಗೀತೆ',
+                accentColor: const Color(0xFF0F766E),
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => CollectionBrowserScreen(
+                      title: 'ವಿಶೇಷ ಸಂಗ್ರಹ',
+                      subtitle:
+                          'ಒಟ್ಟು ${stotraService.totalSpecials} ನೀತಿ, ದೇಶಭಕ್ತಿ ಗೀತೆ ಹಾಗೂ ಸಂಸ್ಕೃತ',
+                      categories: stotraService.specialCategories,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+
         const SliverToBoxAdapter(child: SizedBox(height: 30)),
       ],
+    );
+  }
+}
+
+class _CollectionShortcutCard extends StatelessWidget {
+  final String icon;
+  final String title;
+  final String subtitle;
+  final Color accentColor;
+  final VoidCallback onTap;
+
+  const _CollectionShortcutCard({
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.accentColor,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    return Material(
+      borderRadius: BorderRadius.circular(16),
+      color: isDark ? const Color(0xFF1A1130) : Colors.white,
+      elevation: 2,
+      shadowColor: Colors.black.withOpacity(isDark ? 0.35 : 0.06),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(16),
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(
+              color: isDark
+                  ? Colors.white.withOpacity(0.08)
+                  : accentColor.withOpacity(0.22),
+            ),
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Container(
+                padding: const EdgeInsets.all(6),
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: accentColor.withOpacity(0.12),
+                ),
+                child: Text(icon, style: const TextStyle(fontSize: 20)),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                title,
+                style: GoogleFonts.notoSansKannada(
+                  fontSize: 13,
+                  fontWeight: FontWeight.bold,
+                ),
+                textAlign: TextAlign.center,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
+              const SizedBox(height: 2),
+              Text(
+                subtitle,
+                style: TextStyle(
+                  fontSize: 10.5,
+                  fontWeight: FontWeight.w600,
+                  color: accentColor,
+                ),
+                textAlign: TextAlign.center,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

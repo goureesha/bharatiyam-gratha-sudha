@@ -6,19 +6,33 @@ import '../models/svara_mantra.dart';
 
 class StotraService extends ChangeNotifier {
   List<StotraCategory> _mainCategories = [];
+  List<StotraCategory> _kathaCategories = [];
+  List<StotraCategory> _specialCategories = [];
   List<StotraCategory> _extrasCategories = [];
   SvaraCatalog? _svaraCatalog;
   bool _isLoaded = false;
 
   List<StotraCategory> get mainCategories => _mainCategories;
+  List<StotraCategory> get kathaCategories => _kathaCategories;
+  List<StotraCategory> get specialCategories => _specialCategories;
   List<StotraCategory> get extrasCategories => _extrasCategories;
-  List<StotraCategory> get allCategories =>
-      [..._mainCategories, ..._extrasCategories];
+  List<StotraCategory> get allCategories => [
+        ..._mainCategories,
+        ..._kathaCategories,
+        ..._specialCategories,
+        ..._extrasCategories,
+      ];
   SvaraCatalog? get svaraCatalog => _svaraCatalog;
   bool get isLoaded => _isLoaded;
 
   int get totalStotras =>
       allCategories.fold(0, (sum, cat) => sum + cat.stotras.length);
+
+  int get totalKathas =>
+      _kathaCategories.fold(0, (sum, cat) => sum + cat.stotras.length);
+
+  int get totalSpecials =>
+      _specialCategories.fold(0, (sum, cat) => sum + cat.stotras.length);
 
   int get totalShlokas =>
       _mainCategories.fold(0, (sum, cat) => sum + cat.shlokas.length);
@@ -54,6 +68,16 @@ class StotraService extends ChangeNotifier {
       final data = json.decode(jsonStr) as Map<String, dynamic>;
 
       _mainCategories = (data['mainCategories'] as List<dynamic>?)
+              ?.map((c) => StotraCategory.fromJson(Map<String, dynamic>.from(c)))
+              .toList() ??
+          [];
+
+      _kathaCategories = (data['kathaCategories'] as List<dynamic>?)
+              ?.map((c) => StotraCategory.fromJson(Map<String, dynamic>.from(c)))
+              .toList() ??
+          [];
+
+      _specialCategories = (data['specialCategories'] as List<dynamic>?)
               ?.map((c) => StotraCategory.fromJson(Map<String, dynamic>.from(c)))
               .toList() ??
           [];

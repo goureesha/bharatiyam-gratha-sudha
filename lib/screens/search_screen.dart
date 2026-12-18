@@ -35,6 +35,10 @@ class _SearchScreenState extends State<SearchScreen> {
         return 'ಮಂತ್ರ / ಪೂಜೆ';
       case 'bhajana':
         return 'ಭಜನೆ';
+      case 'katha':
+        return 'ಕಥೆ / ಚರಿತ್ರೆ';
+      case 'special':
+        return 'ವಿಶೇಷ ಸಂಗ್ರಹ';
       default:
         return 'ಶ್ಲೋಕ / ಸ್ತೋತ್ರ';
     }
