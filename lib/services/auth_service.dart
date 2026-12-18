@@ -5,6 +5,9 @@ import 'package:flutter/foundation.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
 class AuthService extends ChangeNotifier {
+  static const _webClientId =
+      '396596689592-m7cbdco2c6nomltrs5r42a7bdhatkala.apps.googleusercontent.com';
+
   FirebaseAuth? _auth;
   GoogleSignIn? _googleSignIn;
   StreamSubscription<User?>? _authSub;
@@ -29,7 +32,10 @@ class AuthService extends ChangeNotifier {
     }
     _auth = FirebaseAuth.instance;
     if (!kIsWeb) {
-      _googleSignIn = GoogleSignIn(scopes: ['email', 'profile']);
+      _googleSignIn = GoogleSignIn(
+        scopes: ['email', 'profile'],
+        serverClientId: _webClientId,
+      );
     }
     _user = _auth!.currentUser;
     _authSub = _auth!.authStateChanges().listen((u) {
@@ -56,7 +62,10 @@ class AuthService extends ChangeNotifier {
         final cred = await _auth!.signInWithPopup(provider);
         _user = cred.user;
       } else {
-        _googleSignIn ??= GoogleSignIn(scopes: ['email', 'profile']);
+        _googleSignIn ??= GoogleSignIn(
+          scopes: ['email', 'profile'],
+          serverClientId: _webClientId,
+        );
         final googleUser = await _googleSignIn!.signIn();
         if (googleUser == null) {
           _isBusy = false;
