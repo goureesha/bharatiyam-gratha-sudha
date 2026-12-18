@@ -4,6 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '../services/stotra_service.dart';
 import '../services/bookmark_service.dart';
 import '../services/scripture_service.dart';
+import '../services/auth_service.dart';
 import '../models/stotra.dart';
 import '../models/svara_mantra.dart';
 import 'category_screen.dart';
@@ -140,6 +141,25 @@ class _HomeBody extends StatelessWidget {
               icon: const Icon(Icons.search_rounded),
               onPressed: () => Navigator.push(context,
                   MaterialPageRoute(builder: (_) => const SearchScreen())),
+            ),
+            Consumer<AuthService>(
+              builder: (context, auth, _) => IconButton(
+                tooltip: auth.isSignedIn
+                    ? '${auth.displayName ?? auth.email ?? 'Google ಖಾತೆ'}'
+                    : 'Google ಸೈನ್ ಇನ್ / ಬ್ಯಾಕಪ್',
+                icon: auth.isSignedIn && auth.photoUrl != null
+                    ? CircleAvatar(
+                        radius: 13,
+                        backgroundImage: NetworkImage(auth.photoUrl!),
+                      )
+                    : Icon(auth.isSignedIn
+                        ? Icons.cloud_done_rounded
+                        : Icons.account_circle_outlined),
+                onPressed: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const SettingsScreen()),
+                ),
+              ),
             ),
             IconButton(
               icon: const Icon(Icons.settings_rounded),

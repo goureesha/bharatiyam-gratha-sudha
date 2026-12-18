@@ -1,4 +1,7 @@
+import 'dart:async';
 import 'dart:convert';
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -56,6 +59,15 @@ class BookmarkService extends ChangeNotifier {
   bool _isSwahakaraMode = false;
   bool _isShlokaOnlyMode = false;
 
+  // Cloud backup/sync state
+  String? _uid;
+  String? _userEmail;
+  String? _userName;
+  bool _isSyncing = false;
+  DateTime? _lastSyncedAt;
+  String? _syncError;
+  Timer? _debounceTimer;
+
   Set<String> get bookmarkedIds => _bookmarkedIds;
   List<FavoriteShloka> get favoriteShlokas => List.unmodifiable(_favoriteShlokas);
   bool get isDarkMode => _isDarkMode;
@@ -64,6 +76,11 @@ class BookmarkService extends ChangeNotifier {
   bool get isSwahakaraMode => _isSwahakaraMode;
   bool get isShlokaOnlyMode => _isShlokaOnlyMode;
   int get count => _bookmarkedIds.length + _favoriteShlokas.length;
+
+  bool get isSyncing => _isSyncing;
+  DateTime? get lastSyncedAt => _lastSyncedAt;
+  String? get syncError => _syncError;
+  bool get hasCloudAccount => _uid != null;
 
   Future<void> init() async {
     _prefs = await SharedPreferences.getInstance();
@@ -91,6 +108,208 @@ class BookmarkService extends ChangeNotifier {
     notifyListeners();
   }
 
+  void attachUser({String? uid, String? email, String? displayName}) {
+    if (_uid == uid) return;
+    _debounceTimer?.cancel();
+    _uid = uid;
+    _userEmail = email;
+    _userName = displayName;
+    _syncError = null;
+
+    if (uid == null) {
+      _lastSyncedAt = null;
+      _isSyncing = false;
+      notifyListeners();
+      return;
+    }
+
+    syncOnSignIn();
+  }
+
+  Future<void> syncOnSignIn() async {
+    if (_uid == null || Firebase.apps.isEmpty) return;
+    _isSyncing = true;
+    _syncError = null;
+    notifyListeners();
+
+    try {
+      final docRef = FirebaseFirestore.instance.collection('users').doc(_uid);
+      final snap = await docRef.get();
+
+      if (snap.exists && snap.data() != null) {
+        final data = snap.data()!;
+        final cloudIds = (data['bookmarkedIds'] as List<dynamic>? ?? [])
+            .map((e) => e.toString())
+            .where((e) => e.isNotEmpty)
+            .toSet();
+
+        final cloudShlokasRaw =
+            data['favoriteShlokas'] as List<dynamic>? ?? [];
+        final cloudShlokas = cloudShlokasRaw
+            .whereType<Map>()
+            .map((e) => FavoriteShloka.fromJson(Map<String, dynamic>.from(e)))
+            .where((s) => s.id.isNotEmpty && s.moolaText.isNotEmpty)
+            .toList();
+
+        // Union merge so neither local nor cloud saves are lost on login
+        final mergedIds = <String>{..._bookmarkedIds, ...cloudIds};
+        final seenShlokaIds = <String>{};
+        final mergedShlokas = <FavoriteShloka>[];
+        for (final s in [..._favoriteShlokas, ...cloudShlokas]) {
+          if (seenShlokaIds.add(s.id)) {
+            mergedShlokas.add(s);
+          }
+        }
+
+        final bool localChanged = mergedIds.length != _bookmarkedIds.length ||
+            mergedShlokas.length != _favoriteShlokas.length;
+
+        _bookmarkedIds = mergedIds;
+        _favoriteShlokas = mergedShlokas;
+        if (localChanged) {
+          _save();
+          _saveShlokas();
+        }
+      }
+
+      // Push merged backup to Firestore so cloud reflects current state
+      await docRef.set(_buildPayload(), SetOptions(merge: true));
+      _lastSyncedAt = DateTime.now();
+    } catch (e) {
+      debugPrint('⚠️ Cloud sync on sign-in failed: $e');
+      _syncError = 'ಸಿಂಕ್ ವಿಫಲವಾಗಿದೆ: $e';
+    } finally {
+      _isSyncing = false;
+      notifyListeners();
+    }
+  }
+
+  Future<bool> backupNow({bool silent = false}) async {
+    if (_uid == null || Firebase.apps.isEmpty) return false;
+    if (!silent) {
+      _isSyncing = true;
+      _syncError = null;
+      notifyListeners();
+    }
+
+    try {
+      await FirebaseFirestore.instance
+          .collection('users')
+          .doc(_uid)
+          .set(_buildPayload(), SetOptions(merge: true));
+      _lastSyncedAt = DateTime.now();
+      _syncError = null;
+      return true;
+    } catch (e) {
+      debugPrint('⚠️ Cloud backup failed: $e');
+      _syncError = 'ಬ್ಯಾಕಪ್ ವಿಫಲವಾಗಿದೆ: $e';
+      return false;
+    } finally {
+      if (!silent) {
+        _isSyncing = false;
+      }
+      notifyListeners();
+    }
+  }
+
+  Future<bool> restoreFromCloud({bool replaceLocal = false}) async {
+    if (_uid == null || Firebase.apps.isEmpty) return false;
+    _isSyncing = true;
+    _syncError = null;
+    notifyListeners();
+
+    try {
+      final snap =
+          await FirebaseFirestore.instance.collection('users').doc(_uid).get();
+      if (!snap.exists || snap.data() == null) {
+        _syncError = 'ಕ್ಲೌಡ್‌ನಲ್ಲಿ ಯಾವುದೇ ಬ್ಯಾಕಪ್ ಕಂಡುಬಂದಿಲ್ಲ';
+        return false;
+      }
+      final data = snap.data()!;
+      final cloudIds = (data['bookmarkedIds'] as List<dynamic>? ?? [])
+          .map((e) => e.toString())
+          .where((e) => e.isNotEmpty)
+          .toSet();
+      final cloudShlokas = (data['favoriteShlokas'] as List<dynamic>? ?? [])
+          .whereType<Map>()
+          .map((e) => FavoriteShloka.fromJson(Map<String, dynamic>.from(e)))
+          .where((s) => s.id.isNotEmpty && s.moolaText.isNotEmpty)
+          .toList();
+
+      if (replaceLocal) {
+        _bookmarkedIds = cloudIds;
+        _favoriteShlokas = cloudShlokas;
+      } else {
+        _bookmarkedIds = <String>{..._bookmarkedIds, ...cloudIds};
+        final seen = <String>{};
+        final merged = <FavoriteShloka>[];
+        for (final s in [...cloudShlokas, ..._favoriteShlokas]) {
+          if (seen.add(s.id)) merged.add(s);
+        }
+        _favoriteShlokas = merged;
+      }
+
+      if (data['settings'] is Map) {
+        final st = Map<String, dynamic>.from(data['settings'] as Map);
+        if (st['isDarkMode'] is bool) {
+          _isDarkMode = st['isDarkMode'] as bool;
+          _prefs?.setBool(_kDarkMode, _isDarkMode);
+        }
+        if (st['fontSize'] is num) {
+          _fontSize = (st['fontSize'] as num).toDouble().clamp(14.0, 36.0);
+          _prefs?.setDouble(_kFontSize, _fontSize);
+        }
+        if (st['themeColorIndex'] is int) {
+          _themeColorIndex = st['themeColorIndex'] as int;
+          _prefs?.setInt(_kThemeColorIndex, _themeColorIndex);
+        }
+        if (st['isSwahakaraMode'] is bool) {
+          _isSwahakaraMode = st['isSwahakaraMode'] as bool;
+          _prefs?.setBool(_kSwahakaraMode, _isSwahakaraMode);
+        }
+        if (st['isShlokaOnlyMode'] is bool) {
+          _isShlokaOnlyMode = st['isShlokaOnlyMode'] as bool;
+          _prefs?.setBool(_kShlokaOnlyMode, _isShlokaOnlyMode);
+        }
+      }
+
+      _save();
+      _saveShlokas();
+      _lastSyncedAt = DateTime.now();
+      return true;
+    } catch (e) {
+      debugPrint('⚠️ Cloud restore failed: $e');
+      _syncError = 'ಮರಳಿ ಪಡೆಯಲು ವಿಫಲವಾಗಿದೆ: $e';
+      return false;
+    } finally {
+      _isSyncing = false;
+      notifyListeners();
+    }
+  }
+
+  Map<String, dynamic> _buildPayload() => {
+        if (_userEmail != null) 'email': _userEmail,
+        if (_userName != null) 'displayName': _userName,
+        'bookmarkedIds': _bookmarkedIds.toList(),
+        'favoriteShlokas': _favoriteShlokas.map((s) => s.toJson()).toList(),
+        'settings': {
+          'isDarkMode': _isDarkMode,
+          'fontSize': _fontSize,
+          'themeColorIndex': _themeColorIndex,
+          'isSwahakaraMode': _isSwahakaraMode,
+          'isShlokaOnlyMode': _isShlokaOnlyMode,
+        },
+        'updatedAt': FieldValue.serverTimestamp(),
+      };
+
+  void _scheduleBackup() {
+    if (_uid == null || Firebase.apps.isEmpty) return;
+    _debounceTimer?.cancel();
+    _debounceTimer = Timer(const Duration(milliseconds: 900), () {
+      backupNow(silent: true);
+    });
+  }
+
   void toggle(String stotraId) {
     if (_bookmarkedIds.contains(stotraId)) {
       _bookmarkedIds.remove(stotraId);
@@ -98,6 +317,7 @@ class BookmarkService extends ChangeNotifier {
       _bookmarkedIds.add(stotraId);
     }
     _save();
+    _scheduleBackup();
     notifyListeners();
   }
 
@@ -113,42 +333,49 @@ class BookmarkService extends ChangeNotifier {
       _favoriteShlokas.insert(0, shloka);
     }
     _saveShlokas();
+    _scheduleBackup();
     notifyListeners();
   }
 
   void removeShlokaFavorite(String id) {
     _favoriteShlokas.removeWhere((s) => s.id == id);
     _saveShlokas();
+    _scheduleBackup();
     notifyListeners();
   }
 
   set isDarkMode(bool value) {
     _isDarkMode = value;
     _prefs?.setBool(_kDarkMode, value);
+    _scheduleBackup();
     notifyListeners();
   }
 
   set fontSize(double value) {
     _fontSize = value.clamp(14.0, 36.0);
     _prefs?.setDouble(_kFontSize, _fontSize);
+    _scheduleBackup();
     notifyListeners();
   }
 
   set themeColorIndex(int value) {
     _themeColorIndex = value;
     _prefs?.setInt(_kThemeColorIndex, value);
+    _scheduleBackup();
     notifyListeners();
   }
 
   set isSwahakaraMode(bool value) {
     _isSwahakaraMode = value;
     _prefs?.setBool(_kSwahakaraMode, value);
+    _scheduleBackup();
     notifyListeners();
   }
 
   set isShlokaOnlyMode(bool value) {
     _isShlokaOnlyMode = value;
     _prefs?.setBool(_kShlokaOnlyMode, value);
+    _scheduleBackup();
     notifyListeners();
   }
 
@@ -157,6 +384,7 @@ class BookmarkService extends ChangeNotifier {
     _favoriteShlokas.clear();
     _save();
     _saveShlokas();
+    _scheduleBackup();
     notifyListeners();
   }
 
@@ -169,5 +397,11 @@ class BookmarkService extends ChangeNotifier {
       _kFavoriteShlokas,
       json.encode(_favoriteShlokas.map((s) => s.toJson()).toList()),
     );
+  }
+
+  @override
+  void dispose() {
+    _debounceTimer?.cancel();
+    super.dispose();
   }
 }

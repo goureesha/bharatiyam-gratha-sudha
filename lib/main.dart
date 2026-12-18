@@ -5,6 +5,7 @@ import 'services/stotra_service.dart';
 import 'services/bookmark_service.dart';
 import 'services/veda_service.dart';
 import 'services/scripture_service.dart';
+import 'services/auth_service.dart';
 import 'theme/app_theme.dart';
 import 'screens/home_screen.dart';
 
@@ -32,8 +33,23 @@ void main() async {
   final bookmarkService = BookmarkService();
   final vedaService = VedaService();
   final scriptureService = ScriptureService();
+  final authService = AuthService();
 
   await bookmarkService.init();
+  await authService.init();
+  bookmarkService.attachUser(
+    uid: authService.uid,
+    email: authService.email,
+    displayName: authService.displayName,
+  );
+  authService.addListener(() {
+    bookmarkService.attachUser(
+      uid: authService.uid,
+      email: authService.email,
+      displayName: authService.displayName,
+    );
+  });
+
   stotraService.init(); // Load async, show loading state
   scriptureService.init(); // Load async
 
@@ -44,6 +60,7 @@ void main() async {
         ChangeNotifierProvider.value(value: bookmarkService),
         ChangeNotifierProvider.value(value: vedaService),
         ChangeNotifierProvider.value(value: scriptureService),
+        ChangeNotifierProvider.value(value: authService),
       ],
       child: const BharatiyamGranthaSudhaApp(),
     ),

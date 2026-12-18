@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../services/auth_service.dart';
 import '../services/stotra_service.dart';
 import '../services/bookmark_service.dart';
 import '../services/scripture_service.dart';
@@ -7,12 +8,126 @@ import '../models/stotra.dart';
 import '../widgets/nudi_text.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'reader_screen.dart';
+import 'settings_screen.dart';
 
 class BookmarksScreen extends StatelessWidget {
   const BookmarksScreen({super.key});
 
+  Widget _buildSyncBanner(
+    BuildContext context,
+    AuthService auth,
+    BookmarkService bookmarks,
+  ) {
+    final primary = Theme.of(context).colorScheme.primary;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
+    if (!auth.isSignedIn) {
+      return Container(
+        margin: const EdgeInsets.fromLTRB(12, 10, 12, 4),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+        decoration: BoxDecoration(
+          color: isDark ? const Color(0xFF1D1336) : primary.withOpacity(0.08),
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: primary.withOpacity(0.25)),
+        ),
+        child: Row(
+          children: [
+            Icon(Icons.cloud_off_rounded, size: 20, color: primary),
+            const SizedBox(width: 10),
+            const Expanded(
+              child: Text(
+                'ಉಳಿಸಿದ ಶ್ಲೋಕಗಳನ್ನು ಬ್ಯಾಕಪ್ ಮಾಡಲು Google ಸೈನ್ ಇನ್ ಮಾಡಿ',
+                style: TextStyle(fontSize: 12.5),
+              ),
+            ),
+            const SizedBox(width: 8),
+            ElevatedButton(
+              onPressed: auth.isBusy ? null : () => auth.signInWithGoogle(),
+              style: ElevatedButton.styleFrom(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                minimumSize: Size.zero,
+                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              ),
+              child: Text(
+                auth.isBusy ? '...' : 'ಲಾಗಿನ್',
+                style: const TextStyle(fontSize: 12),
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+
+    return Container(
+      margin: const EdgeInsets.fromLTRB(12, 10, 12, 4),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      decoration: BoxDecoration(
+        color: isDark ? const Color(0xFF16241B) : Colors.green.withOpacity(0.08),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: Colors.green.withOpacity(0.3)),
+      ),
+      child: Row(
+        children: [
+          Icon(
+            bookmarks.syncError != null
+                ? Icons.cloud_off_rounded
+                : Icons.cloud_done_rounded,
+            size: 18,
+            color: bookmarks.syncError != null ? Colors.red : Colors.green,
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              bookmarks.isSyncing
+                  ? 'Google ಖಾತೆಯೊಂದಿಗೆ ಸಿಂಕ್ ಆಗುತ್ತಿದೆ...'
+                  : (bookmarks.syncError ??
+                      'Google ಬ್ಯಾಕಪ್ ಸಕ್ರಿಯ (${auth.email ?? auth.displayName ?? ''})'),
+              style: const TextStyle(fontSize: 12),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+          IconButton(
+            icon: const Icon(Icons.sync_rounded, size: 18),
+            tooltip: 'ಈಗ ಬ್ಯಾಕಪ್ ಮಾಡಿ',
+            padding: EdgeInsets.zero,
+            constraints: const BoxConstraints(),
+            onPressed: bookmarks.isSyncing
+                ? null
+                : () async {
+                    final ok = await bookmarks.backupNow();
+                    if (!context.mounted) return;
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                        content: Text(
+                          ok
+                              ? 'Google ಬ್ಯಾಕಪ್ ಪೂರ್ಣಗೊಂಡಿದೆ'
+                              : (bookmarks.syncError ?? 'ಬ್ಯಾಕಪ್ ವಿಫಲವಾಗಿದೆ'),
+                        ),
+                      ),
+                    );
+                  },
+          ),
+          const SizedBox(width: 8),
+          IconButton(
+            icon: const Icon(Icons.manage_accounts_rounded, size: 18),
+            tooltip: 'ಖಾತೆ ಸೆಟ್ಟಿಂಗ್ಸ್',
+            padding: EdgeInsets.zero,
+            constraints: const BoxConstraints(),
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const SettingsScreen()),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    final auth = context.watch<AuthService>();
     final stotraService = context.watch<StotraService>();
     final scriptureService = context.watch<ScriptureService>();
     final bookmarks = context.watch<BookmarkService>();
@@ -66,10 +181,14 @@ class BookmarksScreen extends StatelessWidget {
             ],
           ),
         ),
-        body: TabBarView(
+        body: Column(
           children: [
-            bookmarkedStotras.isEmpty
-                ? Center(
+            _buildSyncBanner(context, auth, bookmarks),
+            Expanded(
+              child: TabBarView(
+                children: [
+                  bookmarkedStotras.isEmpty
+                      ? Center(
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
@@ -290,6 +409,9 @@ class BookmarksScreen extends StatelessWidget {
                       );
                     },
                   ),
+                ],
+              ),
+            ),
           ],
         ),
       ),

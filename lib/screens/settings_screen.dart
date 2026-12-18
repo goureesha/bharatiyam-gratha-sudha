@@ -1,13 +1,246 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../services/auth_service.dart';
 import '../services/bookmark_service.dart';
 import '../services/stotra_service.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
 
+  String _formatSyncTime(DateTime? dt) {
+    if (dt == null) return 'ಇನ್ನೂ ಬ್ಯಾಕಪ್ ಆಗಿಲ್ಲ';
+    final h = dt.hour.toString().padLeft(2, '0');
+    final m = dt.minute.toString().padLeft(2, '0');
+    final s = dt.second.toString().padLeft(2, '0');
+    return 'ಇಂದು $h:$m:$s';
+  }
+
+  Future<void> _showRestoreDialog(
+    BuildContext context,
+    BookmarkService bookmarks,
+  ) async {
+    final choice = await showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('ಬ್ಯಾಕಪ್ ಮರಳಿ ಪಡೆಯಿರಿ'),
+        content: const Text(
+          'ಕ್ಲೌಡ್‌ನಲ್ಲಿ ಉಳಿಸಿರುವ ಸ್ತೋತ್ರ ಮತ್ತು ಶ್ಲೋಕಗಳನ್ನು ಹೇಗೆ ಮರಳಿ ಪಡೆಯಬೇಕು?\n\n'
+          '• ಸೇರಿಸಿ (Merge): ಈಗಿರುವವುಗಳೊಂದಿಗೆ ಕ್ಲೌಡ್ ಬ್ಯಾಕಪ್ ಸೇರಿಸುತ್ತದೆ.\n'
+          '• ಬದಲಿಸಿ (Replace): ಈ ಸಾಧನದ ಪಟ್ಟಿಯನ್ನು ತೆಗೆದು ಕ್ಲೌಡ್ ಪಟ್ಟಿಯನ್ನು ಇಡುತ್ತದೆ.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('ರದ್ದು'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, 'replace'),
+            child: const Text('ಬದಲಿಸಿ', style: TextStyle(color: Colors.orange)),
+          ),
+          ElevatedButton(
+            onPressed: () => Navigator.pop(ctx, 'merge'),
+            child: const Text('ಸೇರಿಸಿ'),
+          ),
+        ],
+      ),
+    );
+    if (choice == null || !context.mounted) return;
+    final ok = await bookmarks.restoreFromCloud(
+      replaceLocal: choice == 'replace',
+    );
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          ok
+              ? 'ಬ್ಯಾಕಪ್ ಯಶಸ್ವಿಯಾಗಿ ಮರಳಿ ಪಡೆಯಲಾಗಿದೆ'
+              : (bookmarks.syncError ?? 'ಬ್ಯಾಕಪ್ ಮರಳಿ ಪಡೆಯಲು ವಿಫಲವಾಗಿದೆ'),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildGoogleAccountCard(
+    BuildContext context,
+    AuthService auth,
+    BookmarkService bookmarks,
+  ) {
+    final primary = Theme.of(context).colorScheme.primary;
+    return Card(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(Icons.cloud_done_rounded, color: primary),
+                const SizedBox(width: 10),
+                const Expanded(
+                  child: Text(
+                    'Google ಖಾತೆ ಮತ್ತು ಬ್ಯಾಕಪ್',
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                  ),
+                ),
+                if (bookmarks.isSyncing || auth.isBusy)
+                  const SizedBox(
+                    width: 18,
+                    height: 18,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            if (!auth.isSignedIn) ...[
+              Text(
+                'ನಿಮ್ಮ ಉಳಿಸಿದ ಸ್ತೋತ್ರಗಳು ಮತ್ತು ಮೂಲ ಶ್ಲೋಕಗಳನ್ನು Google ಖಾತೆಯಲ್ಲಿ ಸುರಕ್ಷಿತವಾಗಿ ಬ್ಯಾಕಪ್ ಮಾಡಿ ಮತ್ತು ಇತರ ಸಾಧನಗಳಲ್ಲಿಯೂ ಬಳಸಿ.',
+                style: TextStyle(
+                  fontSize: 13,
+                  color:
+                      Theme.of(context).colorScheme.onSurface.withOpacity(0.75),
+                ),
+              ),
+              const SizedBox(height: 14),
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton.icon(
+                  onPressed: auth.isBusy
+                      ? null
+                      : () async {
+                          await auth.signInWithGoogle();
+                        },
+                  icon: const Icon(Icons.login_rounded),
+                  label: Text(
+                    auth.isBusy
+                        ? 'ಲಾಗಿನ್ ಆಗುತ್ತಿದೆ...'
+                        : 'Google ಮೂಲಕ ಸೈನ್ ಇನ್ ಮಾಡಿ',
+                  ),
+                ),
+              ),
+            ] else ...[
+              Row(
+                children: [
+                  CircleAvatar(
+                    radius: 22,
+                    backgroundColor: primary.withOpacity(0.12),
+                    backgroundImage: auth.photoUrl != null
+                        ? NetworkImage(auth.photoUrl!)
+                        : null,
+                    child: auth.photoUrl == null
+                        ? Icon(Icons.person_rounded, color: primary)
+                        : null,
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          auth.displayName?.isNotEmpty == true
+                              ? auth.displayName!
+                              : 'Google ಬಳಕೆದಾರ',
+                          style: const TextStyle(
+                            fontSize: 15,
+                            fontWeight: FontWeight.bold,
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                        if (auth.email != null)
+                          Text(
+                            auth.email!,
+                            style: TextStyle(
+                              fontSize: 12.5,
+                              color: Theme.of(context)
+                                  .colorScheme
+                                  .onSurface
+                                  .withOpacity(0.65),
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 10),
+              Text(
+                'ಕೊನೆಯ ಬ್ಯಾಕಪ್: ${_formatSyncTime(bookmarks.lastSyncedAt)} · ಉಳಿಸಿದವು: ${bookmarks.count}',
+                style: TextStyle(
+                  fontSize: 12,
+                  color:
+                      Theme.of(context).colorScheme.onSurface.withOpacity(0.65),
+                ),
+              ),
+              const SizedBox(height: 12),
+              Row(
+                children: [
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      onPressed: bookmarks.isSyncing
+                          ? null
+                          : () async {
+                              final ok = await bookmarks.backupNow();
+                              if (!context.mounted) return;
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  content: Text(
+                                    ok
+                                        ? 'Google ಖಾತೆಗೆ ಬ್ಯಾಕಪ್ ಪೂರ್ಣಗೊಂಡಿದೆ'
+                                        : (bookmarks.syncError ??
+                                            'ಬ್ಯಾಕಪ್ ವಿಫಲವಾಗಿದೆ'),
+                                  ),
+                                ),
+                              );
+                            },
+                      icon: const Icon(Icons.backup_rounded, size: 18),
+                      label: const Text('ಬ್ಯಾಕಪ್'),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      onPressed: bookmarks.isSyncing
+                          ? null
+                          : () => _showRestoreDialog(context, bookmarks),
+                      icon: const Icon(Icons.cloud_download_rounded, size: 18),
+                      label: const Text('ಮರಳಿ ಪಡೆಯಿರಿ'),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 8),
+              SizedBox(
+                width: double.infinity,
+                child: TextButton.icon(
+                  onPressed: auth.isBusy ? null : () => auth.signOut(),
+                  icon: const Icon(Icons.logout_rounded,
+                      size: 18, color: Colors.red),
+                  label: const Text(
+                    'ಸೈನ್ ಔಟ್ (Sign Out)',
+                    style: TextStyle(color: Colors.red),
+                  ),
+                ),
+              ),
+            ],
+            if (auth.error != null || bookmarks.syncError != null) ...[
+              const SizedBox(height: 8),
+              Text(
+                auth.error ?? bookmarks.syncError!,
+                style: const TextStyle(color: Colors.red, fontSize: 12),
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    final auth = context.watch<AuthService>();
     final bookmarks = context.watch<BookmarkService>();
     final stotraService = context.watch<StotraService>();
 
@@ -16,6 +249,8 @@ class SettingsScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          _buildGoogleAccountCard(context, auth, bookmarks),
+          const SizedBox(height: 8),
           // Dark mode
           Card(
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
