@@ -16387,5 +16387,18 @@
         "file": "assets/data/chapters/grantha_bhagavanta_bhaskara_shanti_p10.txt"
       }
     ]
+  },
+  {
+    "id": "grantha_prashna_sangraha_part1",
+    "category": "grantha",
+    "title": "ಪ್ರಶ್ನಸಂಗ್ರಹಃ — ಪೂರ್ವಾರ್ಧಮ್ (ಭಾವಬೋಧಿನೀ ವ್ಯಾಖ್ಯಾನ ಸಹಿತ)",
+    "subtitle": "ಜಾತಕಫಲಕಥನ ಹಾಗೂ ಅಷ್ಟಮಂಗಲ ಪ್ರಶ್ನೋಪಯೋಗಿ — ಕೆ. ವಿ. ಗೋಪಾಲ ಭಟ್ / ಕೆ. ಜಿ. ಅಶೋಕ",
+    "chapters": [
+      {
+        "id": "grantha_prashna_sangraha_part1_a01",
+        "title": "ಪ್ರಥಮೋಽಧ್ಯಾಯಃ — ವಿಷಯಪ್ರವೇಶಾಧ್ಯಾಯಃ (ಶ್ಲೋಕಗಳು ೧-೧೩೨, ಪುಟಗಳು ೧-೩೫ ಸಂಪೂರ್ಣ)",
+        "file": "assets/data/chapters/grantha_prashna_sangraha_part1_a01.txt"
+      }
+    ]
   }
 ]
