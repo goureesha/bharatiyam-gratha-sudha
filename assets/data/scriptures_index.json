@@ -16475,5 +16475,38 @@
         "file": "assets/data/chapters/grantha_prashna_sangraha_part1_a16.txt"
       }
     ]
+  },
+  {
+    "id": "grantha_prashna_sangraha_part2",
+    "category": "grantha",
+    "title": "ಪ್ರಶ್ನಸಂಗ್ರಹಃ — ಉತ್ತರಾರ್ಧಮ್ (ಮೂಲ ಶ್ಲೋಕಗಳು)",
+    "subtitle": "ಜಾತಕ ಹಾಗೂ ಅಷ್ಟಮಂಗಲ ಪ್ರಶ್ನೋಪಯೋಗಿ — ಸಂ. ಕೆ. ವಿ. ಗೋಪಾಲ ಭಟ್",
+    "chapters": [
+      {
+        "id": "grantha_prashna_sangraha_part2_a17",
+        "title": "ಸಪ್ತದಶೋಽಧ್ಯಾಯಃ — ಪೂರ್ವಾರ್ಧೇ ಅನುಕ್ತ ಸಂಜ್ಞಾದಿ ವಿಷಯನಿರೂಪಣಾಧ್ಯಾಯಃ (ಶ್ಲೋಕಗಳು ೧-೬೬, ಪುಟಗಳು ೧-೭ ಸಂಪೂರ್ಣ)",
+        "file": "assets/data/chapters/grantha_prashna_sangraha_part2_a17.txt"
+      },
+      {
+        "id": "grantha_prashna_sangraha_part2_a18",
+        "title": "ಅಷ್ಟಾದಶೋಽಧ್ಯಾಯಃ — ರಾಶಿಸ್ವರೂಪಾಧ್ಯಾಯಃ (ಶ್ಲೋಕಗಳು ೧-೧೩, ಪುಟಗಳು ೮-೯ ಸಂಪೂರ್ಣ)",
+        "file": "assets/data/chapters/grantha_prashna_sangraha_part2_a18.txt"
+      },
+      {
+        "id": "grantha_prashna_sangraha_part2_a19",
+        "title": "ಏಕೋನವಿಂಶೋಽಧ್ಯಾಯಃ — ನಕ್ಷತ್ರಾಣಾಂ ಕಾರಕಧರ್ಮನಿರೂಪಣಾಧ್ಯಾಯಃ (ಶ್ಲೋಕಗಳು ೧-೩೨, ಪುಟಗಳು ೧೦-೧೨ ಸಂಪೂರ್ಣ)",
+        "file": "assets/data/chapters/grantha_prashna_sangraha_part2_a19.txt"
+      },
+      {
+        "id": "grantha_prashna_sangraha_part2_a20",
+        "title": "ವಿಂಶೋಽಧ್ಯಾಯಃ — ಗ್ರಹಾಣಾಂ ಕಾರಕಧರ್ಮಾದಿ ನಿರೂಪಣಾಧ್ಯಾಯಃ (ಶ್ಲೋಕಗಳು ೧-೧೦೬, ಪುಟಗಳು ೧೩-೨೬ ಸಂಪೂರ್ಣ)",
+        "file": "assets/data/chapters/grantha_prashna_sangraha_part2_a20.txt"
+      },
+      {
+        "id": "grantha_prashna_sangraha_part2_a21",
+        "title": "ಏಕವಿಂಶೋಽಧ್ಯಾಯಃ — ಲಗ್ನಾದಿ ದ್ವಾದಶಭಾವಕಾರಕಧರ್ಮನಿರೂಪಣಮ್ (ಶ್ಲೋಕಗಳು ೧-೨೭, ಪುಟಗಳು ೨೭-೩೧ ಸಂಪೂರ್ಣ)",
+        "file": "assets/data/chapters/grantha_prashna_sangraha_part2_a21.txt"
+      }
+    ]
   }
 ]
