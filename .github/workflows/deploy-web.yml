@@ -41,6 +41,11 @@ jobs:
       - name: Build Web
         run: flutter build web --release --base-href "/bharatiyam-gratha-sudha/" --web-renderer html --no-tree-shake-icons --dart-define=Dart2jsOptimization=O2
 
+      - name: Copy Admin Dashboard
+        run: |
+          mkdir -p ./build/web/admin
+          cp ./admin_dashboard/index.html ./build/web/admin/index.html
+
       - name: Deploy to gh-pages branch
         uses: peaceiris/actions-gh-pages@v4
         with:
