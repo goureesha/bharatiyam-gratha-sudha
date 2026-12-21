@@ -16603,5 +16603,68 @@
         "file": "assets/data/chapters/grantha_prashna_sangraha_part2_a40.txt"
       }
     ]
+  },
+  {
+    "id": "grantha_madanamaharnava_karmavipaka",
+    "category": "grantha",
+    "title": "ಶ್ರೀ ಮದನಮಹಾರ್ಣವ ಕರ್ಮವಿಪಾಕಃ (ಮೂಲ, ಭಾವಾರ್ಥ ಮತ್ತು ಭಾಷಾಟೀಕಾ ವ್ಯಾಖ್ಯಾನ)",
+    "subtitle": "ಶ್ರೀ ವಿಶ್ವೇಶ್ವರ ಭಟ್ಟ ವಿರಚಿತ — ಸಂ. ವಿದ್ವಾನ್ ಸೂರಿ ರಾಮಚಂದ್ರಶಾಸ್ತ್ರಿ",
+    "chapters": [
+      {
+        "id": "grantha_madanamaharnava_karmavipaka_c00",
+        "title": "ಪೀಠಿಕೆ, ಆಶೀರ್ವಾದ ಹಾಗೂ ಸಂಪೂರ್ಣ ವಿಷಯಾನುಕ್ರಮಣಿಕೆ (ರೋಮನ್ ಪುಟಗಳು ೧-೩೮)",
+        "file": "assets/data/chapters/grantha_madanamaharnava_karmavipaka_c00.txt"
+      },
+      {
+        "id": "grantha_madanamaharnava_karmavipaka_t01",
+        "title": "ಪ್ರಥಮ ತರಂಗಃ — ಮಂಗಳಾಚರಣ, ಗ್ರಂಥಕರ್ತೃ ಪರಿಚಯ, ಪ್ರತಿಜ್ಞಾ, ಪೂರ್ವಪಕ್ಷ ಮತ್ತು ಸಿದ್ಧಾಂತ (ಪುಟಗಳು ೧-೯)",
+        "file": "assets/data/chapters/grantha_madanamaharnava_karmavipaka_t01.txt"
+      },
+      {
+        "id": "grantha_madanamaharnava_karmavipaka_t02",
+        "title": "ದ್ವಿತೀಯ ತರಂಗಃ — ಕರ್ಮವಿಪಾಕ ಪರಿಭಾಷಾ ಮತ್ತು ಕೂಶ್ಮಾಂಡ ಹೋಮ ವಿಧಿ-ಮಂತ್ರಗಳು (ಪುಟಗಳು ೧೦-೩೮)",
+        "file": "assets/data/chapters/grantha_madanamaharnava_karmavipaka_t02.txt"
+      },
+      {
+        "id": "grantha_madanamaharnava_karmavipaka_t03",
+        "title": "ತೃತೀಯ ತರಂಗಃ — ಗಣಹೋಮ ವಿಧಿ ಮತ್ತು ಗಣಮಂತ್ರಪಾಠಃ (ಪುಟಗಳು ೩೯-೫೩)",
+        "file": "assets/data/chapters/grantha_madanamaharnava_karmavipaka_t03.txt"
+      },
+      {
+        "id": "grantha_madanamaharnava_karmavipaka_t04",
+        "title": "ಚತುರ್ಥ ತರಂಗಃ — ಕೃಚ್ಛ್ರ-ಪ್ರತಿಮಾ ಲಕ್ಷಣ, ಆಶ್ವಲಾಯನ-ತೈತ್ತಿರೀಯ ಘೋಷಶಾಂತಿ, ಗ್ರಹಮಂತ್ರ ಮತ್ತು ಪ್ರತಿಮಾದಾನ (ಪುಟಗಳು ೫೩-೭೬)",
+        "file": "assets/data/chapters/grantha_madanamaharnava_karmavipaka_t04.txt"
+      },
+      {
+        "id": "grantha_madanamaharnava_karmavipaka_t05",
+        "title": "ಪಂಚಮ ತರಂಗಃ — ರೋಗತ್ರೈವಿಧ್ಯ, ವೇದಪಾರಾಯಣ ವಿಧಿ ಮತ್ತು ಮಹಾಸೌರ ಮಂತ್ರಗಳು (ಪುಟಗಳು ೭೭-೮೮)",
+        "file": "assets/data/chapters/grantha_madanamaharnava_karmavipaka_t05.txt"
+      },
+      {
+        "id": "grantha_madanamaharnava_karmavipaka_t06",
+        "title": "ಷಷ್ಠ ತರಂಗಃ — ಶ್ರೀ ರುದ್ರವಿಧಿ, ನಮಕ-ಚಮಕ ಮಂತ್ರವಿಭಾಗ, ಕುಂಡ-ವಸೋರ್ಧಾರಾ, ನ್ಯಾಸ ಮತ್ತು ಪುರಶ್ಚರಣ ಪ್ರಯೋಗ (ಪುಟಗಳು ೮೯-೧೨೨)",
+        "file": "assets/data/chapters/grantha_madanamaharnava_karmavipaka_t06.txt"
+      },
+      {
+        "id": "grantha_madanamaharnava_karmavipaka_t07a",
+        "title": "ಸಪ್ತಮ ತರಂಗಃ (ಭಾಗ ೧) — ಪುರುಷಸೂಕ್ತ ವಿಧಾನ, ಸ್ತೋತ್ರಗಳು ಮತ್ತು ವಿನಾಯಕ ಶಾಂತಿ (ಪುಟಗಳು ೧೨೩-೧೪೬)",
+        "file": "assets/data/chapters/grantha_madanamaharnava_karmavipaka_t07a.txt"
+      },
+      {
+        "id": "grantha_madanamaharnava_karmavipaka_t07b",
+        "title": "ಸಪ್ತಮ ತರಂಗಃ (ಭಾಗ ೨) — ನವಗ್ರಹ ಯಜ್ಞ ವಿಧಾನ (ಪುಟಗಳು ೧೪೭-೧೭೩)",
+        "file": "assets/data/chapters/grantha_madanamaharnava_karmavipaka_t07b.txt"
+      },
+      {
+        "id": "grantha_madanamaharnava_karmavipaka_t07c",
+        "title": "ಸಪ್ತಮ ತರಂಗಃ (ಭಾಗ ೩) — ಪರಿಮಾಣ-ಕೃಚ್ಛ್ರ ಪ್ರಕರಣ, ದಶವಿಧ ಸ್ನಾನ, ವಿಷ್ಣುಶ್ರಾದ್ಧ ಮತ್ತು ಪ್ರಥಮ ಕಾಂಡ ಸಮಾಪ್ತಿ (ಪುಟಗಳು ೧೭೪-೨೦೩)",
+        "file": "assets/data/chapters/grantha_madanamaharnava_karmavipaka_t07c.txt"
+      },
+      {
+        "id": "grantha_madanamaharnava_karmavipaka_t08",
+        "title": "ಅಷ್ಟಮ ತರಂಗಃ (ದ್ವಿತೀಯ ಕಾಂಡಾರಂಭ) — ಕ್ಷಯರೋಗಹರ ಪ್ರಕರಣ ಮತ್ತು ದಶವಿಧ ಧೇನುದಾನ (ಪುಟಗಳು ೨೦೪-೨೧೨)",
+        "file": "assets/data/chapters/grantha_madanamaharnava_karmavipaka_t08.txt"
+      }
+    ]
   }
 ]
