@@ -16841,5 +16841,95 @@
         "file": "assets/data/chapters/grantha_madanamaharnava_karmavipaka_p03.txt"
       }
     ]
+  },
+  {
+    "id": "grantha_prayoga_pradeepa",
+    "title": "ಪ್ರಯೋಗಪ್ರದೀಪಃ (ಪುರಾಣೋಕ್ತ ಸ್ಮೃತ್ಯನುಸಾರೀ ಪ್ರಯೋಗಃ)",
+    "author": "ವೇದಮೂರ್ತಿ ಚಿತ್ರಾಪುರ ಗೋಪಾಲಕೃಷ್ಣಾಚಾರ್ಯ (ಸಂಪಾದಕರು)",
+    "category": "grantha",
+    "language": "ಕನ್ನಡ",
+    "description": "ಪುರಾಣೋಕ್ತ (ಸ್ಮೃತ್ಯನುಸಾರೀ) ಪ್ರಯೋಗ ಗ್ರಂಥ — ಪೂರ್ವಷೋಡಶಸಂಸ್ಕಾರಗಳು, ನವಗ್ರಹಾರಾಧನೆ, ವಿವಾಹಪ್ರಯೋಗ, ಅರ್ಕವಿವಾಹ, ಶ್ರೀಶಾಂತಿ, ದತ್ತಪುತ್ರಪ್ರತಿಗ್ರಹ, ವರ್ಧಾಪನ, ಗೋಮುಖಪ್ರಸವಾದಿ ಜನನಶಾಂತಿಗಳು, ವ್ರತೋದ್ಯಾಪನ, ಗೃಹವಾಸ್ತು, ಅಶ್ವತ್ಥೋದ್ಯಾಪನ, ಶ್ರಾದ್ಧ ಹಾಗೂ ಅಪರಪ್ರಯೋಗಗಳು ಮತ್ತು ಮಂತ್ರಾನುಕ್ರಮಣಿಕಾ.",
+    "chapters": [
+      {
+        "id": "grantha_prayoga_pradeepa_c00",
+        "title": "ಮುನ್ನುಡಿ, ಪ್ರಕಾಶಕರ ಮಾತು ಮತ್ತು ವಿಷಯಾನುಕ್ರಮಣಿಕಾ (ಪುಟಗಳು ೧-೧೦)",
+        "file": "assets/data/chapters/grantha_prayoga_pradeepa_c00.txt"
+      },
+      {
+        "id": "grantha_prayoga_pradeepa_c01",
+        "title": "ಅಧ್ಯಾಯ ೧ — ದೇವತಾಪ್ರಾರ್ಥನಾ, ಪುಣ್ಯಾಹವಾಚನ, ಮಾತೃಕಾಪೂಜನ, ನಾಂದೀ ಮತ್ತು ಅಗ್ನಿಮುಖಪ್ರಯೋಗ (ಪುಟಗಳು ೧-೨೩)",
+        "file": "assets/data/chapters/grantha_prayoga_pradeepa_c01.txt"
+      },
+      {
+        "id": "grantha_prayoga_pradeepa_c02",
+        "title": "ಅಧ್ಯಾಯ ೨ — ನವಗ್ರಹಾರಾಧನಮ್ ಮತ್ತು ನವಗ್ರಹಹೋಮವಿಧಿಃ (ಪುಟಗಳು ೨೪-೪೬)",
+        "file": "assets/data/chapters/grantha_prayoga_pradeepa_c02.txt"
+      },
+      {
+        "id": "grantha_prayoga_pradeepa_c03",
+        "title": "ಅಧ್ಯಾಯ ೩ — ಸಂಸ್ಕಾರ ವಿಭಾಗಃ: ಗರ್ಭಾಧಾನದಿಂದ ಛುರಿಕಾಬಂಧನದವರೆಗೆ (ಪುಟಗಳು ೪೭-೬೨)",
+        "file": "assets/data/chapters/grantha_prayoga_pradeepa_c03.txt"
+      },
+      {
+        "id": "grantha_prayoga_pradeepa_c04",
+        "title": "ಅಧ್ಯಾಯ ೪ — ಉಪನಯನ ಮತ್ತು ಸಮಾವರ್ತನ ಪ್ರಯೋಗಗಳು (ಪುಟಗಳು ೬೩-೭೧)",
+        "file": "assets/data/chapters/grantha_prayoga_pradeepa_c04.txt"
+      },
+      {
+        "id": "grantha_prayoga_pradeepa_c05",
+        "title": "ಅಧ್ಯಾಯ ೫ — ವಿವಾಹಪ್ರಯೋಗಃ (ಪುಟಗಳು ೭೧-೯೭)",
+        "file": "assets/data/chapters/grantha_prayoga_pradeepa_c05.txt"
+      },
+      {
+        "id": "grantha_prayoga_pradeepa_c06",
+        "title": "ಅಧ್ಯಾಯ ೬ — ಅರ್ಕವಿವಾಹಃ, ಶ್ರೀಶಾಂತಿಃ ಮತ್ತು ದತ್ತಪುತ್ರಪ್ರತಿಗ್ರಹಪ್ರಯೋಗಃ (ಪುಟಗಳು ೯೭-೧೦೬)",
+        "file": "assets/data/chapters/grantha_prayoga_pradeepa_c06.txt"
+      },
+      {
+        "id": "grantha_prayoga_pradeepa_c07",
+        "title": "ಅಧ್ಯಾಯ ೭ — ಶಾಂತಿವಿಭಾಗಃ ೧: ವರ್ಧಾಪನ, ಗೋಮುಖಪ್ರಸವ, ಪಂಚಮಾರಿಷ್ಟ ಮತ್ತು ಕೃಷ್ಣಚತುರ್ದಶೀ ಶಾಂತಿ (ಪುಟಗಳು ೧೦೭-೧೨೪)",
+        "file": "assets/data/chapters/grantha_prayoga_pradeepa_c07.txt"
+      },
+      {
+        "id": "grantha_prayoga_pradeepa_c08",
+        "title": "ಅಧ್ಯಾಯ ೮ — ಶಾಂತಿವಿಭಾಗಃ ೨: ಸಿನೀವಾಲೀಕುಹೂ, ದರ್ಶ, ಆಶ್ಲೇಷಾ, ಜ್ಯೇಷ್ಠಾ ಮತ್ತು ಮೂಲನಕ್ಷತ್ರ ಶಾಂತಿ (ಪುಟಗಳು ೧೨೫-೧೫೧)",
+        "file": "assets/data/chapters/grantha_prayoga_pradeepa_c08.txt"
+      },
+      {
+        "id": "grantha_prayoga_pradeepa_c09",
+        "title": "ಅಧ್ಯಾಯ ೯ — ಶಾಂತಿವಿಭಾಗಃ ೩: ಯಮಲ, ತ್ರಿಕಪ್ರಸವ, ಪಿತ್ರಾದ್ಯೇಕನಕ್ಷತ್ರ, ಚಿತ್ರಾದಿ ಮತ್ತು ಜ್ವರಶಾಂತಿಗಳು (ಪುಟಗಳು ೧೫೨-೧೬೪)",
+        "file": "assets/data/chapters/grantha_prayoga_pradeepa_c09.txt"
+      },
+      {
+        "id": "grantha_prayoga_pradeepa_c10",
+        "title": "ಅಧ್ಯಾಯ ೧೦ — ವ್ರತೋದ್ಯಾಪನವಿಧಿಃ ಮತ್ತು ಮಂಡಲದೇವತಾಸ್ಥಾಪನಮ್ (ಪುಟಗಳು ೧೬೪-೧೭೬)",
+        "file": "assets/data/chapters/grantha_prayoga_pradeepa_c10.txt"
+      },
+      {
+        "id": "grantha_prayoga_pradeepa_c11",
+        "title": "ಅಧ್ಯಾಯ ೧೧ — ಗೃಹವಾಸ್ತುವಿಭಾಗಃ ಮತ್ತು ಅಶ್ವತ್ಥೋದ್ಯಾಪನವಿಧಿಃ (ಪುಟಗಳು ೧೭೬-೨೦೨)",
+        "file": "assets/data/chapters/grantha_prayoga_pradeepa_c11.txt"
+      },
+      {
+        "id": "grantha_prayoga_pradeepa_c12",
+        "title": "ಅಧ್ಯಾಯ ೧೨ — ಶ್ರಾದ್ಧವಿಭಾಗಃ: ಆಬ್ದಿಕಪ್ರಯೋಗಃ ಮತ್ತು ಕೇವಲಾಮಾನ್ನದಾನಶ್ರಾದ್ಧಪ್ರಯೋಗಃ (ಪುಟಗಳು ೨೦೩-೨೧೬)",
+        "file": "assets/data/chapters/grantha_prayoga_pradeepa_c12.txt"
+      },
+      {
+        "id": "grantha_prayoga_pradeepa_c13",
+        "title": "ಅಧ್ಯಾಯ ೧೩ — ಅಪರಪ್ರಯೋಗವಿಭಾಗಃ ೧: ಅಂತ್ಯೇಷ್ಟಿಯಿಂದ ಸಪಿಂಡೀಕರಣದವರೆಗೆ (ಪುಟಗಳು ೨೧೬-೨೩೬)",
+        "file": "assets/data/chapters/grantha_prayoga_pradeepa_c13.txt"
+      },
+      {
+        "id": "grantha_prayoga_pradeepa_c14",
+        "title": "ಅಧ್ಯಾಯ ೧೪ — ಅಪರಪ್ರಯೋಗವಿಭಾಗಃ ೨: ಪಾಥೇಯಶ್ರಾದ್ಧದಿಂದ ಗೋದಾನವಿಧಿಯವರೆಗೆ (ಪುಟಗಳು ೨೩೭-೨೪೭)",
+        "file": "assets/data/chapters/grantha_prayoga_pradeepa_c14.txt"
+      },
+      {
+        "id": "grantha_prayoga_pradeepa_c15",
+        "title": "ಅಧ್ಯಾಯ ೧೫ — ಮಂತ್ರಾನುಕ್ರಮಣಿಕಾ (ಪುಟಗಳು ೨೪೮-೨೬೪)",
+        "file": "assets/data/chapters/grantha_prayoga_pradeepa_c15.txt"
+      }
+    ]
   }
 ]
