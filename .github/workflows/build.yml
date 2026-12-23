@@ -42,11 +42,38 @@ jobs:
         run: flutter build apk --release
 
       - name: Print APK Signing SHA-1 / SHA-256 (for Firebase Console)
-        run: keytool -printcert -jarfile build/app/outputs/flutter-apk/app-release.apk | grep -E "SHA1:|SHA256:" || true
+        id: cert
+        run: |
+          CERT_INFO=$(keytool -printcert -jarfile build/app/outputs/flutter-apk/app-release.apk | grep -E "SHA1:|SHA256:" || true)
+          echo "$CERT_INFO"
+          {
+            echo "info<<CERT_EOF_9a3f"
+            echo "$CERT_INFO"
+            echo "CERT_EOF_9a3f"
+          } >> "$GITHUB_OUTPUT"
 
-      - name: Upload APK artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: bharatiyam-gratha-sudha-apk
-          path: build/app/outputs/flutter-apk/app-release.apk
-          retention-days: 90
+      - name: Create Draft Release with APK
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CERT_INFO: ${{ steps.cert.outputs.info }}
+          COMMIT_SHA: ${{ github.sha }}
+          RUN_NUMBER: ${{ github.run_number }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+        run: |
+          RAW_VER=$(grep '^version:' pubspec.yaml | head -n 1 | awk '{print $2}' | tr -d '\r')
+          VER_NAME="${RAW_VER%%+*}"
+          VER_CODE="${RAW_VER#*+}"
+          if [ "$VER_CODE" = "$RAW_VER" ]; then VER_CODE="0"; fi
+
+          TAG="v${VER_NAME}-b${VER_CODE}-r${RUN_NUMBER}.${RUN_ATTEMPT}"
+          APK_NAME="bharatiyam-gratha-sudha-v${VER_NAME}-r${RUN_NUMBER}.apk"
+          cp build/app/outputs/flutter-apk/app-release.apk "$APK_NAME"
+
+          printf 'Automated APK build for commit `%s` (Workflow Run #%s.%s).\n\n**App Version:** `%s`\n\n**Signing Fingerprints:**\n```\n%s\n```\n' \
+            "$COMMIT_SHA" "$RUN_NUMBER" "$RUN_ATTEMPT" "$RAW_VER" "$CERT_INFO" > release_notes.md
+
+          gh release create "$TAG" "$APK_NAME" \
+            --draft \
+            --target "$COMMIT_SHA" \
+            --title "Bharatiyam Grantha Sudha v${VER_NAME} (Build #${RUN_NUMBER})" \
+            --notes-file release_notes.md
