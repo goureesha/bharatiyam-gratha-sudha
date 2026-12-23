@@ -1285,14 +1285,26 @@ class _GranthaReaderScreenState extends State<GranthaReaderScreen>
         final bool showVerseTag = block.label.isNotEmpty &&
             block.label.startsWith('ಶ್ಲೋಕ');
 
-        return Padding(
-          padding: const EdgeInsets.only(top: 14, bottom: 10),
+        return Container(
+          width: double.infinity,
+          margin: const EdgeInsets.only(top: 12, bottom: 10),
+          decoration: BoxDecoration(
+            color: theme.accent.withOpacity(theme.isDark ? 0.11 : 0.065),
+            border: Border(
+              top: BorderSide(
+                  color: theme.accent.withOpacity(theme.isDark ? 0.28 : 0.22),
+                  width: 0.8),
+              bottom: BorderSide(
+                  color: theme.accent.withOpacity(theme.isDark ? 0.28 : 0.22),
+                  width: 0.8),
+            ),
+          ),
           child: Stack(
             children: [
               Container(
                 width: double.infinity,
-                // Symmetrical side padding leaves centered shloka visually dead-center
-                padding: const EdgeInsets.symmetric(horizontal: 28),
+                // Symmetrical side padding leaves centered shloka/sutra visually dead-center
+                padding: const EdgeInsets.fromLTRB(32, 12, 32, 12),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
@@ -1302,7 +1314,7 @@ class _GranthaReaderScreenState extends State<GranthaReaderScreen>
                         padding: const EdgeInsets.symmetric(
                             horizontal: 10, vertical: 2),
                         decoration: BoxDecoration(
-                          color: theme.accent.withOpacity(0.12),
+                          color: theme.accent.withOpacity(0.14),
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Text(
@@ -1314,23 +1326,25 @@ class _GranthaReaderScreenState extends State<GranthaReaderScreen>
                           ),
                         ),
                       ),
-                    Text(
-                      block.text,
-                      textAlign: TextAlign.center,
-                      style: GoogleFonts.notoSansKannada(
-                        fontSize: baseSize * 1.06,
-                        fontWeight: FontWeight.w700,
-                        color: theme.moolaInk,
-                        height: 1.75,
-                        letterSpacing: 0.15,
+                    Center(
+                      child: Text(
+                        block.text,
+                        textAlign: TextAlign.center,
+                        style: GoogleFonts.notoSansKannada(
+                          fontSize: baseSize * 1.08,
+                          fontWeight: FontWeight.w700,
+                          color: theme.moolaInk,
+                          height: 1.75,
+                          letterSpacing: 0.2,
+                        ),
                       ),
                     ),
                   ],
                 ),
               ),
               Positioned(
-                top: 0,
-                right: 0,
+                top: 4,
+                right: 2,
                 child: IconButton(
                   icon: Icon(
                     isFav

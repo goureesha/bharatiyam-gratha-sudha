@@ -80,7 +80,12 @@ class GranthaContentParser {
   );
   static final RegExp _dividerRegex = RegExp(r'^[-_=~•*]{4,}$');
   static final RegExp _tableDividerRowRegex = RegExp(r'^[\|\s:\-]+$');
-  static final RegExp _headingBoundaryRegex = RegExp(r'^॥\s*[^0-9೦-೯\n].*॥$');
+  static final RegExp _headingBoundaryRegex =
+      RegExp(r'^॥\s*[^0-9೦-೯\n।॥]{2,72}॥$');
+  static final RegExp _sutraStartRegex =
+      RegExp(r'^[॥\|]{1,2}\s*[0-9೦-೯]+\s*[॥\|]{1,2}');
+  static final RegExp _sutraEndRegex =
+      RegExp(r'(?:॥|\|\|)\s*[0-9೦-೯]+\s*(?:॥|\|\|)\s*$');
   static final RegExp _endsWithVerseDandaRegex =
       RegExp(r'(?:॥|\|\||[।|]\s*[0-9೦-೯]*\s*॥?)\s*$');
 
@@ -99,6 +104,8 @@ class GranthaContentParser {
   static const List<String> _shabdarthaPrefixes = [
     'ಶಬ್ದಾರ್ಥಃ',
     'ಶಬ್ದಾರ್ಥ',
+    'ಪ್ರತಿಪದಾರ್ಥಃ',
+    'ಪ್ರತಿಪದಾರ್ಥ',
   ];
 
   static const List<String> _bhavarthaPrefixes = [
@@ -106,6 +113,7 @@ class GranthaContentParser {
     'ಟಿಪ್ಪಣಿಯ ಭಾವಾರ್ಥ',
     'ಮೂಲ ಗ್ರಂಥ ಭಾಗದ ಕನ್ನಡ ಅನುವಾದ',
     'ಮೂಲ ಭೂಮಿಕಾ ಭಾಗದ ಕನ್ನಡ ಅನುವಾದ',
+    'ಕನ್ನಡ ಅನುವಾದ',
     'ಅರ್ಥ ವಿವರಣೆ',
     'ಭಾವಾರ್ಥಃ',
     'ಭಾವಾರ್ಥ',
@@ -128,13 +136,16 @@ class GranthaContentParser {
     'ವ್ಯಾಖ್ಯಾನಮ್',
     'ವ್ಯಾಖ್ಯಾನ',
     'ವಿವರಣೆ',
+    'ಅಡಿಟಿಪ್ಪಣಿಯ ಅನುವಾದ',
+    'ಅಡಿಟಿಪ್ಪಣಿಗಳು',
+    'ಅಡಿಟಿಪ್ಪಣಿ',
+    'ಟಿಪ್ಪಣಿಯ ಅನುವಾದ',
     'ಟಿಪ್ಪಣಿ',
     'ಪ್ರಯೋಗಾನ್ತರಮ್',
     'ಪ್ರಯೋಗಾಂತರಮ್',
     'ಪ್ರಯೋಗಾಂತರಂ',
     'ಪ್ರಯೋಗಪಾರಿಜಾತೇ',
     'ಪ್ರಯೋಗಸಾರೇ',
-    'ಅಡಿಟಿಪ್ಪಣಿ',
     'ಪಾದಟಿಪ್ಪಣಿ',
   ];
 
@@ -264,12 +275,12 @@ class GranthaContentParser {
 
   static bool _looksLikeHeading(String line, {bool surroundedByBlanks = false}) {
     final t = line.trim();
-    if (t.isEmpty || t.length > 95) return false;
+    if (t.isEmpty || t.length > 140) return false;
     if (t.startsWith('•') || t.startsWith('-') && t.startsWith('- ')) return false;
     if (_headingBoundaryRegex.hasMatch(t)) return true;
     if (t.startsWith('ಅಥ ') && !t.contains('॥')) return true;
     if (surroundedByBlanks &&
-        t.length <= 70 &&
+        t.length <= 125 &&
         !t.endsWith('।') &&
         !t.endsWith('॥') &&
         !t.endsWith('.')) {
@@ -278,26 +289,63 @@ class GranthaContentParser {
     return false;
   }
 
+  static ({List<String> lines, _SectionHeaderMatch? nextHeader}) _peekParagraph(
+    List<String> rawLines,
+    int startIndex,
+  ) {
+    final lines = <String>[];
+    int j = startIndex;
+    while (j < rawLines.length) {
+      final s = rawLines[j].trim();
+      if (s.isEmpty ||
+          _dividerRegex.hasMatch(s) ||
+          _pageMarkerRegex.hasMatch(s) ||
+          _isTableLine(s) ||
+          _matchHeader(s) != null) {
+        break;
+      }
+      lines.add(s);
+      j++;
+    }
+    int k = j;
+    while (k < rawLines.length && rawLines[k].trim().isEmpty) {
+      k++;
+    }
+    final nextHdr = k < rawLines.length ? _matchHeader(rawLines[k]) : null;
+    return (lines: lines, nextHeader: nextHdr);
+  }
+
   static bool _looksLikeUnlabeledVerseParagraph(
     List<String> lines,
     bool nextLineIsSectionCommentary,
   ) {
     if (lines.isEmpty) return false;
-    final totalLen = lines.fold<int>(0, (sum, l) => sum + l.length);
-    final avgLen = totalLen / lines.length;
+    // Bullet lists or long pure-commentary notes without dandas are not moola verses
+    if (lines.any((l) => l.startsWith('•'))) return false;
+
     final joined = lines.join('\n');
 
-    // Bullet lists or long narrative prose paragraphs are not moola verses
-    if (lines.any((l) => l.startsWith('•'))) return false;
+    // Numbered Bodhayana sutras / shlokas ("॥ 1 ॥ ...", "॥ ೧ ॥ ...", "... ॥ ೨ ॥")
+    // can be long single lines and are always centered moola text regardless of length.
+    if (_sutraStartRegex.hasMatch(lines.first) ||
+        _sutraEndRegex.hasMatch(lines.last)) {
+      return true;
+    }
+
+    final hasAnyDanda = joined.contains('॥') ||
+        joined.contains('।') ||
+        _endsWithVerseDandaRegex.hasMatch(lines.last);
+    if (nextLineIsSectionCommentary && hasAnyDanda) {
+      return true;
+    }
+
+    final totalLen = lines.fold<int>(0, (sum, l) => sum + l.length);
+    final avgLen = totalLen / lines.length;
     if (avgLen > 125) return false;
 
     if (nextLineIsSectionCommentary && avgLen <= 115) return true;
 
-    final hasVerseDanda =
-        _endsWithVerseDandaRegex.hasMatch(lines.last) ||
-        joined.contains('॥') ||
-        (lines.length >= 2 && joined.contains('।'));
-    return hasVerseDanda && avgLen <= 100;
+    return hasAnyDanda && avgLen <= 100;
   }
 
   static List<GranthaBlock> parse(String rawContent) {
@@ -309,16 +357,24 @@ class GranthaContentParser {
     String activeLabel = '';
     List<String> buffer = [];
 
-    void flushBuffer({bool nextIsCommentary = false}) {
-      if (buffer.isEmpty && activeLabel.isEmpty) return;
+    void flushBuffer({
+      bool nextIsCommentary = false,
+      bool keepMoolaActive = false,
+    }) {
+      if (buffer.isEmpty && activeLabel.isEmpty) {
+        if (!keepMoolaActive) {
+          activeKind = null;
+          activeLabel = '';
+        }
+        return;
+      }
 
       final lines = buffer.map((l) => l.trimRight()).where((l) => l.isNotEmpty).toList();
       final String combined = buffer.map((l) => l.trimRight()).join('\n').trim();
 
       if (activeKind != null) {
         if (activeKind == GranthaBlockKind.moola && lines.isNotEmpty) {
-          // If a moola block opens with purely non-verse title lines before the verse lines,
-          // keep headings gracefully separated only if there are both header and verse lines.
+          // Separate leading title lines if mixed before actual verse/sutra lines.
           final splitMoola = _splitLeadingHeadingsFromMoola(activeLabel, lines);
           rawBlocks.addAll(splitMoola);
         } else if (combined.isNotEmpty || activeLabel.isNotEmpty) {
@@ -337,7 +393,8 @@ class GranthaContentParser {
           ));
         } else if (lines.length <= 3 &&
             lines.every((l) => _looksLikeHeading(l, surroundedByBlanks: true)) &&
-            !lines.any((l) => _endsWithVerseDandaRegex.hasMatch(l))) {
+            !lines.any((l) => _endsWithVerseDandaRegex.hasMatch(l)) &&
+            !lines.any((l) => _sutraStartRegex.hasMatch(l))) {
           rawBlocks.add(GranthaBlock(
             kind: GranthaBlockKind.heading,
             text: lines.join('\n'),
@@ -352,9 +409,14 @@ class GranthaContentParser {
         }
       }
 
-      activeKind = null;
-      activeLabel = '';
-      buffer = [];
+      if (keepMoolaActive && activeKind == GranthaBlockKind.moola) {
+        activeLabel = '';
+        buffer = [];
+      } else {
+        activeKind = null;
+        activeLabel = '';
+        buffer = [];
+      }
     }
 
     int i = 0;
@@ -379,15 +441,55 @@ class GranthaContentParser {
           }
           flushBuffer(nextIsCommentary: nextIsCommentary);
         } else if (activeKind == GranthaBlockKind.moola && buffer.isNotEmpty) {
-          // Inside explicit moola section, flush individual shlokas at blank lines
-          // so each shloka can be favorited independently.
-          final hasVerseEnd = _endsWithVerseDandaRegex.hasMatch(buffer.last.trim());
+          // Inside explicit moola section, split each completed sutra/shloka on blank lines
+          // so each one can be highlighted and favorited independently while staying in moola mode.
+          final lastLine = buffer.last.trim();
+          final hasVerseEnd = _endsWithVerseDandaRegex.hasMatch(lastLine) ||
+              _sutraStartRegex.hasMatch(buffer.first.trim());
           if (hasVerseEnd) {
-            flushBuffer();
+            flushBuffer(keepMoolaActive: true);
           }
         } else if (activeKind != null &&
             activeKind != GranthaBlockKind.moola &&
             buffer.isNotEmpty) {
+          // Check after blank line whether commentary ended and a fresh Sutra/Shloka begins.
+          int k = i + 1;
+          while (k < rawLines.length && rawLines[k].trim().isEmpty) {
+            k++;
+          }
+          if (k < rawLines.length) {
+            final nextTrimmed = rawLines[k].trim();
+            if (_matchHeader(nextTrimmed) == null &&
+                !_dividerRegex.hasMatch(nextTrimmed) &&
+                !_pageMarkerRegex.hasMatch(nextTrimmed) &&
+                !_isTableLine(nextTrimmed)) {
+              final peek = _peekParagraph(rawLines, k);
+              final paraLines = peek.lines;
+              final nextHdr = peek.nextHeader;
+              bool isNewSutra = false;
+              if (paraLines.isNotEmpty) {
+                if (_sutraStartRegex.hasMatch(paraLines.first) ||
+                    _sutraEndRegex.hasMatch(paraLines.last)) {
+                  isNewSutra = true;
+                } else if (nextHdr != null &&
+                    (nextHdr.kind == GranthaBlockKind.shabdartha ||
+                        nextHdr.kind == GranthaBlockKind.bhavartha)) {
+                  if (activeKind == GranthaBlockKind.shabdartha &&
+                      !paraLines.first.startsWith('•')) {
+                    isNewSutra = _looksLikeUnlabeledVerseParagraph(paraLines, true);
+                  } else if (activeKind == GranthaBlockKind.vyakhyana ||
+                      activeKind == GranthaBlockKind.bhavartha) {
+                    isNewSutra = _looksLikeUnlabeledVerseParagraph(paraLines, true);
+                  }
+                }
+              }
+              if (isNewSutra) {
+                flushBuffer();
+                i = k;
+                continue;
+              }
+            }
+          }
           // Preserve paragraph spacing inside long prose commentary
           if (buffer.last.isNotEmpty) {
             buffer.add('');
@@ -468,9 +570,26 @@ class GranthaContentParser {
         continue;
       }
 
+      // If chapter title lines directly precede a numbered sutra without a blank line
+      // (e.g. "ಅಧ್ಯಾಯ ೨: ...\n॥ ೧ ॥ ಅಥ ವೈ ..."), flush the headings first.
+      if (activeKind == null &&
+          buffer.isNotEmpty &&
+          _sutraStartRegex.hasMatch(trimmed) &&
+          buffer.every((l) =>
+              !_sutraStartRegex.hasMatch(l) &&
+              !_endsWithVerseDandaRegex.hasMatch(l) &&
+              l.length <= 120)) {
+        rawBlocks.add(GranthaBlock(
+          kind: GranthaBlockKind.heading,
+          text: buffer.join('\n'),
+        ));
+        buffer = [];
+      }
+
       // Centered standalone heading inside/before content
       if (activeKind == null &&
           buffer.isEmpty &&
+          !_sutraStartRegex.hasMatch(trimmed) &&
           _headingBoundaryRegex.hasMatch(trimmed)) {
         rawBlocks.add(GranthaBlock(
           kind: GranthaBlockKind.heading,
@@ -532,6 +651,7 @@ class GranthaContentParser {
     int splitAt = 0;
     while (splitAt < lines.length - 1) {
       final cur = lines[splitAt];
+      if (_sutraStartRegex.hasMatch(cur)) break;
       if (_headingBoundaryRegex.hasMatch(cur) ||
           (cur.startsWith('ಅಥ ') && cur.endsWith('।')) ||
           (cur.length <= 48 &&
