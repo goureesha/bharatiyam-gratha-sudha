@@ -73,9 +73,10 @@ class _ReaderScreenState extends State<ReaderScreen> {
       RegExp(r'[ \t]+(\|\|?)'),
       (match) => '\u00A0${match.group(1)}',
     );
-    // Remove numbers inside single/double bars (e.g. || 1 || or || ೧ || becomes ||)
+    // Remove verse numbers inside double bars (e.g. || 1 || or || ೧ || becomes ||)
+    // while preserving single-bar table cells such as | ೧ | or | ೨೧ |
     formatted = formatted.replaceAllMapped(
-      RegExp(r'(\|\|?)\s*([0-9\u0ce6-\u0cef]+)\s*(\|\|?)'),
+      RegExp(r'(\|\|)\s*([0-9\u0ce6-\u0cef]+)\s*(\|\|)'),
       (match) => '${match.group(1)}',
     );
     return formatted;

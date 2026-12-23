@@ -16931,5 +16931,110 @@
         "file": "assets/data/chapters/grantha_prayoga_pradeepa_c15.txt"
       }
     ]
+  },
+  {
+    "id": "grantha_jataka_parijata",
+    "category": "grantha",
+    "title": "ಜಾತಕಪಾರಿಜಾತಃ (ಸುಧಾಶಾಲಿನೀ ವ್ಯಾಖ್ಯಾನ ಮತ್ತು ಭಾವಾರ್ಥ ಸಹಿತ)",
+    "titleEn": "Jataka Parijata with Sudhashalini Commentary",
+    "subtitle": "ಶ್ರೀ ವೈದ್ಯನಾಥ ದೈವಜ್ಞ ವಿರಚಿತ — ಪಂ. ಕಪಿಲೇಶ್ವರ ಶಾಸ್ತ್ರೀ ಕೃತ ‘ಸುಧಾಶಾಲಿನೀ’ ಸಂಸ್ಕೃತ ಟೀಕಾ ಸಹಿತ",
+    "icon": "🌟",
+    "chapters": [
+      {
+        "id": "grantha_jataka_parijata_c00",
+        "title": "ಪೀಠಿಕೆ, ನಿವೇದನ, ಭೂಮಿಕಾ, ಸಮರ್ಪಣ ಮತ್ತು ವಿಷಯಸೂಚಿ (ಮುನ್ನುಡಿ ಪುಟಗಳು ೧-೨೬)",
+        "file": "assets/data/chapters/grantha_jataka_parijata_c00.txt"
+      },
+      {
+        "id": "grantha_jataka_parijata_c01",
+        "title": "ಅಧ್ಯಾಯ ೧ — ರಾಶಿಶೀಲಾಧ್ಯಾಯಃ (ಪುಟಗಳು ೧-೨೯)",
+        "file": "assets/data/chapters/grantha_jataka_parijata_c01.txt"
+      },
+      {
+        "id": "grantha_jataka_parijata_c02",
+        "title": "ಅಧ್ಯಾಯ ೨ — ಗ್ರಹನಾಮಸ್ವರೂಪಗುಣಭೇದಾಧ್ಯಾಯಃ (ಪುಟಗಳು ೩೦-೫೯)",
+        "file": "assets/data/chapters/grantha_jataka_parijata_c02.txt"
+      },
+      {
+        "id": "grantha_jataka_parijata_c03",
+        "title": "ಅಧ್ಯಾಯ ೩ — ವಿಯೋನಿಜನ್ಮಾಧ್ಯಾಯಃ / ಆಧಾನಜನ್ಮಾಧ್ಯಾಯಃ (ಪುಟಗಳು ೬೦-೮೯)",
+        "file": "assets/data/chapters/grantha_jataka_parijata_c03.txt"
+      },
+      {
+        "id": "grantha_jataka_parijata_c04",
+        "title": "ಅಧ್ಯಾಯ ೪ — ಅರಿಷ್ಟಾಧ್ಯಾಯಃ / ಬಾಲಾರಿಷ್ಟಾಧ್ಯಾಯಃ (ಪುಟಗಳು ೯೦-೧೨೩)",
+        "file": "assets/data/chapters/grantha_jataka_parijata_c04.txt"
+      },
+      {
+        "id": "grantha_jataka_parijata_c05",
+        "title": "ಅಧ್ಯಾಯ ೫ — ಆಯುರ್ದಾಯಾಧ್ಯಾಯಃ (ಪುಟಗಳು ೧೨೪-೧೬೩)",
+        "file": "assets/data/chapters/grantha_jataka_parijata_c05.txt"
+      },
+      {
+        "id": "grantha_jataka_parijata_c06",
+        "title": "ಅಧ್ಯಾಯ ೬ — ಜಾತಕಭಂಗಾಧ್ಯಾಯಃ (ಪುಟಗಳು ೧೬೪-೨೦೦)",
+        "file": "assets/data/chapters/grantha_jataka_parijata_c06.txt"
+      },
+      {
+        "id": "grantha_jataka_parijata_c07",
+        "title": "ಅಧ್ಯಾಯ ೭ — ರಾಜಯೋಗಾಧ್ಯಾಯಃ (ಪುಟಗಳು ೨೦೦-೨೬೩)",
+        "file": "assets/data/chapters/grantha_jataka_parijata_c07.txt"
+      },
+      {
+        "id": "grantha_jataka_parijata_c08",
+        "title": "ಅಧ್ಯಾಯ ೮ — ದ್ವ್ಯಾದಿಗ್ರಹಯೋಗಾಧ್ಯಾಯಃ (ಪುಟಗಳು ೨೬೩-೨೮೪)",
+        "file": "assets/data/chapters/grantha_jataka_parijata_c08.txt"
+      },
+      {
+        "id": "grantha_jataka_parijata_c09",
+        "title": "ಅಧ್ಯಾಯ ೯ — ಮಾಂದ್ಯಬ್ದಾದಿಫಲಾಧ್ಯಾಯಃ (ಪುಟಗಳು ೨೮೫-೩೧೫)",
+        "file": "assets/data/chapters/grantha_jataka_parijata_c09.txt"
+      },
+      {
+        "id": "grantha_jataka_parijata_c10",
+        "title": "ಅಧ್ಯಾಯ ೧೦ — ಅಷ್ಟಕವರ್ಗಾಧ್ಯಾಯಃ (ಪುಟಗಳು ೩೧೫-೩೪೧)",
+        "file": "assets/data/chapters/grantha_jataka_parijata_c10.txt"
+      },
+      {
+        "id": "grantha_jataka_parijata_c11",
+        "title": "ಅಧ್ಯಾಯ ೧೧ — ಪ್ರಥಮದ್ವಿತೀಯಭಾವಫಲಾಧ್ಯಾಯಃ (ಪುಟಗಳು ೩೪೨-೩೬೫)",
+        "file": "assets/data/chapters/grantha_jataka_parijata_c11.txt"
+      },
+      {
+        "id": "grantha_jataka_parijata_c12",
+        "title": "ಅಧ್ಯಾಯ ೧೨ — ತೃತೀಯಚತುರ್ಥಭಾವಫಲಾಧ್ಯಾಯಃ (ಪುಟಗಳು ೩೬೫-೩೯೪)",
+        "file": "assets/data/chapters/grantha_jataka_parijata_c12.txt"
+      },
+      {
+        "id": "grantha_jataka_parijata_c13",
+        "title": "ಅಧ್ಯಾಯ ೧೩ — ಪಂಚಮಷಷ್ಠಭಾವಫಲಾಧ್ಯಾಯಃ (ಪುಟಗಳು ೩೯೪-೪೧೮)",
+        "file": "assets/data/chapters/grantha_jataka_parijata_c13.txt"
+      },
+      {
+        "id": "grantha_jataka_parijata_c14",
+        "title": "ಅಧ್ಯಾಯ ೧೪ — ಸಪ್ತಮಾಷ್ಟಮನವಮಭಾವಫಲಾಧ್ಯಾಯಃ (ಪುಟಗಳು ೪೧೯-೪೫೩)",
+        "file": "assets/data/chapters/grantha_jataka_parijata_c14.txt"
+      },
+      {
+        "id": "grantha_jataka_parijata_c15",
+        "title": "ಅಧ್ಯಾಯ ೧೫ — ದಶಮೈಕಾದಶದ್ವಾದಶಭಾವಫಲಾಧ್ಯಾಯಃ (ಪುಟಗಳು ೪೫೪-೪೮೧)",
+        "file": "assets/data/chapters/grantha_jataka_parijata_c15.txt"
+      },
+      {
+        "id": "grantha_jataka_parijata_c16",
+        "title": "ಅಧ್ಯಾಯ ೧೬ — ಸ್ತ್ರೀಜಾತಕಾಧ್ಯಾಯಃ (ಪುಟಗಳು ೪೮೧-೪೯೭)",
+        "file": "assets/data/chapters/grantha_jataka_parijata_c16.txt"
+      },
+      {
+        "id": "grantha_jataka_parijata_c17",
+        "title": "ಅಧ್ಯಾಯ ೧೭ — ಕಾಲಚಕ್ರದಶಾಧ್ಯಾಯಃ (ಪುಟಗಳು ೪೯೮-೫೨೧)",
+        "file": "assets/data/chapters/grantha_jataka_parijata_c17.txt"
+      },
+      {
+        "id": "grantha_jataka_parijata_c18",
+        "title": "ಅಧ್ಯಾಯ ೧೮ — ದಶಾಫಲಾಧ್ಯಾಯಃ ಮತ್ತು ಗ್ರಂಥೋಪಸಂಹಾರಃ (ಪುಟಗಳು ೫೨೨-೫೫೪)",
+        "file": "assets/data/chapters/grantha_jataka_parijata_c18.txt"
+      }
+    ]
   }
 ]
