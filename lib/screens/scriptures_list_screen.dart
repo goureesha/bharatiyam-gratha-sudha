@@ -5,6 +5,8 @@ import '../services/scripture_service.dart';
 import '../services/stotra_service.dart';
 import '../models/scripture.dart';
 import '../models/stotra.dart';
+import '../utils/grantha_content_parser.dart';
+import 'grantha_reader_screen.dart';
 import 'reader_screen.dart';
 import 'scripture_chapters_screen.dart';
 import 'category_screen.dart';
@@ -214,6 +216,19 @@ class ScripturesListScreen extends StatelessWidget {
                         // Single chapter book (like short Upanishad) - navigate directly to reader
                         final scriptureBook = book.originalObject as ScriptureBook;
                         final chapter = scriptureBook.chapters[0];
+                        if (scriptureBook.category == 'grantha' ||
+                            isGranthaChapterId(chapter.id)) {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => GranthaReaderScreen(
+                                book: scriptureBook,
+                                initialChapterIndex: 0,
+                              ),
+                            ),
+                          );
+                          return;
+                        }
                         // Map ScriptureChapter to Stotra
                         final stotra = Stotra(
                           id: chapter.id,

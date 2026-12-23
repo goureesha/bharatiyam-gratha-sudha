@@ -6,7 +6,9 @@ import '../services/bookmark_service.dart';
 import '../services/scripture_service.dart';
 import '../models/stotra.dart';
 import '../widgets/nudi_text.dart';
+import '../utils/grantha_content_parser.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'grantha_reader_screen.dart';
 import 'reader_screen.dart';
 import 'settings_screen.dart';
 
@@ -246,7 +248,15 @@ class BookmarksScreen extends StatelessWidget {
                           onTap: () => Navigator.push(
                             context,
                             MaterialPageRoute(
-                                builder: (_) => ReaderScreen(stotra: stotra)),
+                              builder: (_) => isGranthaChapterId(stotra.id)
+                                  ? GranthaReaderScreen.fromChapterId(
+                                      chapterId: stotra.id,
+                                      fallbackTitle: stotra.title,
+                                      fallbackCategoryTitle:
+                                          stotra.categoryTitle,
+                                    )
+                                  : ReaderScreen(stotra: stotra),
+                            ),
                           ),
                         ),
                       );
@@ -381,12 +391,29 @@ class BookmarksScreen extends StatelessWidget {
                                         const SizedBox(height: 20),
                                         ElevatedButton.icon(
                                           onPressed: () {
+                                            final resolvedTarget = target!;
                                             Navigator.pop(ctx);
                                             Navigator.push(
                                               context,
                                               MaterialPageRoute(
-                                                builder: (_) => ReaderScreen(
-                                                    stotra: target!),
+                                                builder: (_) =>
+                                                    isGranthaChapterId(
+                                                            resolvedTarget.id)
+                                                        ? GranthaReaderScreen
+                                                            .fromChapterId(
+                                                            chapterId:
+                                                                resolvedTarget
+                                                                    .id,
+                                                            fallbackTitle:
+                                                                resolvedTarget
+                                                                    .title,
+                                                            fallbackCategoryTitle:
+                                                                resolvedTarget
+                                                                    .categoryTitle,
+                                                          )
+                                                        : ReaderScreen(
+                                                            stotra:
+                                                                resolvedTarget),
                                               ),
                                             );
                                           },

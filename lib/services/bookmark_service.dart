@@ -49,6 +49,8 @@ class BookmarkService extends ChangeNotifier {
   static const _kThemeColorIndex = 'theme_color_index';
   static const _kSwahakaraMode = 'swahakara_mode';
   static const _kShlokaOnlyMode = 'shloka_only_mode';
+  static const _kGranthaBgId = 'grantha_bg_id';
+  static const _kGranthaZoom = 'grantha_zoom';
 
   SharedPreferences? _prefs;
   Set<String> _bookmarkedIds = {};
@@ -58,6 +60,8 @@ class BookmarkService extends ChangeNotifier {
   int _themeColorIndex = 0;
   bool _isSwahakaraMode = false;
   bool _isShlokaOnlyMode = false;
+  String _granthaBgId = 'paper';
+  double _granthaZoom = 1.0;
 
   // Cloud backup/sync state
   String? _uid;
@@ -75,6 +79,8 @@ class BookmarkService extends ChangeNotifier {
   int get themeColorIndex => _themeColorIndex;
   bool get isSwahakaraMode => _isSwahakaraMode;
   bool get isShlokaOnlyMode => _isShlokaOnlyMode;
+  String get granthaBgId => _granthaBgId;
+  double get granthaZoom => _granthaZoom;
   int get count => _bookmarkedIds.length + _favoriteShlokas.length;
 
   bool get isSyncing => _isSyncing;
@@ -105,6 +111,9 @@ class BookmarkService extends ChangeNotifier {
     _themeColorIndex = _prefs?.getInt(_kThemeColorIndex) ?? 0;
     _isSwahakaraMode = _prefs?.getBool(_kSwahakaraMode) ?? false;
     _isShlokaOnlyMode = _prefs?.getBool(_kShlokaOnlyMode) ?? false;
+    _granthaBgId = _prefs?.getString(_kGranthaBgId) ?? 'paper';
+    _granthaZoom =
+        (_prefs?.getDouble(_kGranthaZoom) ?? 1.0).clamp(0.75, 2.0);
     notifyListeners();
   }
 
@@ -277,6 +286,16 @@ class BookmarkService extends ChangeNotifier {
           _isShlokaOnlyMode = st['isShlokaOnlyMode'] as bool;
           _prefs?.setBool(_kShlokaOnlyMode, _isShlokaOnlyMode);
         }
+        if (st['granthaBgId'] is String &&
+            (st['granthaBgId'] as String).isNotEmpty) {
+          _granthaBgId = st['granthaBgId'] as String;
+          _prefs?.setString(_kGranthaBgId, _granthaBgId);
+        }
+        if (st['granthaZoom'] is num) {
+          _granthaZoom =
+              (st['granthaZoom'] as num).toDouble().clamp(0.75, 2.0);
+          _prefs?.setDouble(_kGranthaZoom, _granthaZoom);
+        }
       }
 
       _save();
@@ -307,6 +326,8 @@ class BookmarkService extends ChangeNotifier {
           'themeColorIndex': _themeColorIndex,
           'isSwahakaraMode': _isSwahakaraMode,
           'isShlokaOnlyMode': _isShlokaOnlyMode,
+          'granthaBgId': _granthaBgId,
+          'granthaZoom': _granthaZoom,
         },
         'updatedAt': FieldValue.serverTimestamp(),
       };
@@ -384,6 +405,20 @@ class BookmarkService extends ChangeNotifier {
   set isShlokaOnlyMode(bool value) {
     _isShlokaOnlyMode = value;
     _prefs?.setBool(_kShlokaOnlyMode, value);
+    _scheduleBackup();
+    notifyListeners();
+  }
+
+  set granthaBgId(String value) {
+    _granthaBgId = value;
+    _prefs?.setString(_kGranthaBgId, value);
+    _scheduleBackup();
+    notifyListeners();
+  }
+
+  set granthaZoom(double value) {
+    _granthaZoom = value.clamp(0.75, 2.0);
+    _prefs?.setDouble(_kGranthaZoom, _granthaZoom);
     _scheduleBackup();
     notifyListeners();
   }

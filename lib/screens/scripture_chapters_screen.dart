@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../models/scripture.dart';
 import '../models/stotra.dart';
+import '../utils/grantha_content_parser.dart';
+import 'grantha_reader_screen.dart';
 import 'reader_screen.dart';
 
 class ScriptureChaptersScreen extends StatelessWidget {
@@ -77,6 +79,19 @@ class ScriptureChaptersScreen extends StatelessWidget {
                 color: Theme.of(context).colorScheme.primary.withOpacity(0.7),
               ),
               onTap: () {
+                if (book.category == 'grantha' ||
+                    isGranthaChapterId(chapter.id)) {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => GranthaReaderScreen(
+                        book: book,
+                        initialChapterIndex: index,
+                      ),
+                    ),
+                  );
+                  return;
+                }
                 // Map ScriptureChapter to Stotra so we can use the existing ReaderScreen!
                 final stotra = Stotra(
                   id: chapter.id,
