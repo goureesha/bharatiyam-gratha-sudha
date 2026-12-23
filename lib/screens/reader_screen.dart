@@ -5,6 +5,7 @@ import '../models/stotra.dart';
 import '../services/bookmark_service.dart';
 import '../services/stotra_service.dart';
 import '../services/scripture_service.dart';
+import '../widgets/auto_scroll_controls.dart';
 
 class ReaderScreen extends StatefulWidget {
   final Stotra stotra;
@@ -14,7 +15,11 @@ class ReaderScreen extends StatefulWidget {
   State<ReaderScreen> createState() => _ReaderScreenState();
 }
 
-class _ReaderScreenState extends State<ReaderScreen> {
+class _ReaderScreenState extends State<ReaderScreen>
+    with SingleTickerProviderStateMixin {
+  final ScrollController _scrollController = ScrollController();
+  late final ReaderAutoScrollDriver _autoScroll;
+  bool _showAutoScrollBar = false;
   String? _loadedContent;
   bool _isLoading = false;
   String? _error;
@@ -22,11 +27,23 @@ class _ReaderScreenState extends State<ReaderScreen> {
   @override
   void initState() {
     super.initState();
+    _autoScroll = ReaderAutoScrollDriver(
+      scrollController: _scrollController,
+      vsync: this,
+      initialSpeed: context.read<BookmarkService>().autoScrollSpeed,
+    );
     if (widget.stotra.content.isNotEmpty) {
       _loadedContent = widget.stotra.content;
     } else {
       _loadContent();
     }
+  }
+
+  @override
+  void dispose() {
+    _autoScroll.dispose();
+    _scrollController.dispose();
+    super.dispose();
   }
 
   Future<void> _loadContent() async {
@@ -162,6 +179,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
     double fontSize,
     bool isDark,
     bool shlokaOnly,
+    bool hideShabdartha,
     BookmarkService bookmarks,
   ) {
     final normalizedContent = _normalizeBlocks(content);
@@ -379,8 +397,8 @@ class _ReaderScreenState extends State<ReaderScreen> {
           );
         }
 
-        // 2. Shabdartha Box (Left Aligned) - Hidden in Shloka Only Mode
-        if (!shlokaOnly && shabdarthaLines.isNotEmpty) {
+        // 2. Shabdartha Box (Left Aligned) - Hidden in Shloka Only Mode or No-Shabdartha Mode
+        if (!shlokaOnly && !hideShabdartha && shabdarthaLines.isNotEmpty) {
           blockChildren.add(const SizedBox(height: 12));
           blockChildren.add(
             Container(
@@ -571,7 +589,12 @@ class _ReaderScreenState extends State<ReaderScreen> {
           }
         }
 
-        if (shlokaOnly && isMeaningNote) {
+        final bool isShabdarthaOnly = blockLower.startsWith('ಶಬ್ದಾರ್ಥ:') ||
+            blockLower.startsWith('ಪ್ರತಿಪದಾರ್ಥ:') ||
+            (block.isNotEmpty && block[0] == '•');
+
+        if ((shlokaOnly && isMeaningNote) ||
+            (hideShabdartha && isShabdarthaOnly)) {
           continue;
         }
 
@@ -624,57 +647,36 @@ class _ReaderScreenState extends State<ReaderScreen> {
   }
 
   Widget _buildViewModeControls(BookmarkService bookmarks, bool isDark) {
+    final activeMode = bookmarks.readingViewMode;
     return Container(
       color: isDark ? const Color(0xFF1E1635) : Colors.amber.shade50,
-      padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Text(
-            'ವೀಕ್ಷಣೆ: ',
-            style: GoogleFonts.notoSansKannada(
-              fontWeight: FontWeight.bold,
-              fontSize: 13,
-            ),
-          ),
-          const SizedBox(width: 8),
-          Expanded(
-            child: SegmentedButton<bool>(
-              segments: <ButtonSegment<bool>>[
-                ButtonSegment<bool>(
-                  value: false,
-                  icon: const Icon(Icons.menu_book_rounded, size: 16),
-                  label: Text(
-                    'ಶಬ್ದಾರ್ಥ & ಭಾವಾರ್ಥ',
-                    style: GoogleFonts.notoSansKannada(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
+      padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 10),
+      child: SegmentedButton<ReadingViewMode>(
+        showSelectedIcon: false,
+        segments: <ButtonSegment<ReadingViewMode>>[
+          for (final m in ReadingViewMode.values)
+            ButtonSegment<ReadingViewMode>(
+              value: m,
+              label: Text(
+                readingViewModeLabel(m, short: true),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: GoogleFonts.notoSansKannada(
+                  fontSize: 11,
+                  fontWeight: FontWeight.w600,
                 ),
-                ButtonSegment<bool>(
-                  value: true,
-                  icon: const Icon(Icons.auto_stories_outlined, size: 16),
-                  label: Text(
-                    'ಕೇವಲ ಶ್ಲೋಕ',
-                    style: GoogleFonts.notoSansKannada(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ),
-              ],
-              selected: <bool>{bookmarks.isShlokaOnlyMode},
-              onSelectionChanged: (Set<bool> newSelection) {
-                bookmarks.isShlokaOnlyMode = newSelection.first;
-              },
-              style: const ButtonStyle(
-                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                visualDensity: VisualDensity.compact,
               ),
             ),
-          ),
         ],
+        selected: <ReadingViewMode>{activeMode},
+        onSelectionChanged: (Set<ReadingViewMode> newSelection) {
+          bookmarks.setReadingViewMode(newSelection.first);
+        },
+        style: SegmentedButton.styleFrom(
+          padding: const EdgeInsets.symmetric(horizontal: 6),
+          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+          visualDensity: VisualDensity.compact,
+        ),
       ),
     );
   }
@@ -704,22 +706,70 @@ class _ReaderScreenState extends State<ReaderScreen> {
           overflow: TextOverflow.ellipsis,
         ),
         actions: [
-          if (hasMeanings)
-            IconButton(
+          AnimatedBuilder(
+            animation: _autoScroll,
+            builder: (context, _) => IconButton(
               icon: Icon(
-                bookmarks.isShlokaOnlyMode
-                    ? Icons.auto_stories_rounded
-                    : Icons.menu_book_rounded,
-                color: bookmarks.isShlokaOnlyMode
+                _autoScroll.isPlaying
+                    ? Icons.pause_circle_filled_rounded
+                    : Icons.play_circle_outline_rounded,
+                color: (_autoScroll.isPlaying || _showAutoScrollBar)
                     ? const Color(0xFFFFD54F)
                     : Colors.white,
               ),
-              tooltip: bookmarks.isShlokaOnlyMode
-                  ? 'ಶಬ್ದಾರ್ಥ & ಭಾವಾರ್ಥ ತೋರಿಸಿ'
-                  : 'ಕೇವಲ ಶ್ಲೋಕ ಮಾತ್ರ ತೋರಿಸಿ',
+              tooltip: 'ಸ್ವಯಂ ಸ್ಕ್ರಾಲ್ (Auto Scroll)',
               onPressed: () {
-                bookmarks.isShlokaOnlyMode = !bookmarks.isShlokaOnlyMode;
+                setState(() {
+                  if (!_showAutoScrollBar) {
+                    _showAutoScrollBar = true;
+                    _autoScroll.play();
+                  } else {
+                    _autoScroll.togglePlayPause();
+                  }
+                });
               },
+            ),
+          ),
+          if (hasMeanings)
+            PopupMenuButton<ReadingViewMode>(
+              initialValue: bookmarks.readingViewMode,
+              tooltip: 'ಓದುವ ವಿಧಾನ (View Mode)',
+              onSelected: (mode) => bookmarks.setReadingViewMode(mode),
+              itemBuilder: (_) => [
+                for (final m in ReadingViewMode.values)
+                  PopupMenuItem<ReadingViewMode>(
+                    value: m,
+                    child: Row(
+                      children: [
+                        Icon(
+                          bookmarks.readingViewMode == m
+                              ? Icons.radio_button_checked
+                              : Icons.radio_button_unchecked,
+                          size: 18,
+                          color: Theme.of(context).colorScheme.primary,
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            readingViewModeLabel(m),
+                            style: GoogleFonts.notoSansKannada(fontSize: 13),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+              ],
+              icon: Icon(
+                bookmarks.readingViewMode == ReadingViewMode.full
+                    ? Icons.menu_book_rounded
+                    : (bookmarks.readingViewMode ==
+                            ReadingViewMode.bhavarthaVyakhyana
+                        ? Icons.article_outlined
+                        : Icons.auto_stories_rounded),
+                color: bookmarks.readingViewMode == ReadingViewMode.full
+                    ? Colors.white
+                    : const Color(0xFFFFD54F),
+              ),
             ),
           IconButton(
             icon: Icon(
@@ -735,9 +785,34 @@ class _ReaderScreenState extends State<ReaderScreen> {
         child: Column(
           children: [
             if (hasMeanings) _buildViewModeControls(bookmarks, isDark),
+            if (_showAutoScrollBar)
+              AutoScrollSpeedBar(
+                driver: _autoScroll,
+                onSpeedChanged: (v) => bookmarks.autoScrollSpeed = v,
+                onClose: () {
+                  _autoScroll.pause();
+                  setState(() => _showAutoScrollBar = false);
+                },
+                backgroundColor: isDark
+                    ? const Color(0xFF1A1230)
+                    : const Color(0xFFFFF3DF),
+                textColor: isDark ? Colors.white : const Color(0xFF2D1B00),
+                mutedTextColor: isDark ? Colors.white60 : Colors.grey.shade700,
+                accentColor: isDark
+                    ? const Color(0xFFE5A93C)
+                    : Theme.of(context).colorScheme.primary,
+                dividerColor: isDark
+                    ? Colors.white.withOpacity(0.10)
+                    : Theme.of(context).colorScheme.primary.withOpacity(0.20),
+              ),
             Expanded(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+              child: Listener(
+                onPointerDown: (_) => _autoScroll.setUserTouching(true),
+                onPointerUp: (_) => _autoScroll.setUserTouching(false),
+                onPointerCancel: (_) => _autoScroll.setUserTouching(false),
+                child: SingleChildScrollView(
+                  controller: _scrollController,
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
@@ -795,6 +870,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
                                       bookmarks.fontSize,
                                       isDark,
                                       bookmarks.isShlokaOnlyMode,
+                                      bookmarks.hideShabdartha,
                                       bookmarks,
                                     ),
                                   ),
@@ -832,6 +908,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
 
                     const SizedBox(height: 40),
                   ],
+                ),
                 ),
               ),
             ),

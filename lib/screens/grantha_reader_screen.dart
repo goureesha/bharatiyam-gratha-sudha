@@ -7,6 +7,7 @@ import '../services/bookmark_service.dart';
 import '../services/scripture_service.dart';
 import '../theme/grantha_themes.dart';
 import '../utils/grantha_content_parser.dart';
+import '../widgets/auto_scroll_controls.dart';
 import '../widgets/grantha_reader_sidebar.dart';
 
 /// Full-screen printed-book style reader dedicated exclusively to Granthas.
@@ -39,8 +40,10 @@ class GranthaReaderScreen extends StatefulWidget {
   State<GranthaReaderScreen> createState() => _GranthaReaderScreenState();
 }
 
-class _GranthaReaderScreenState extends State<GranthaReaderScreen> {
+class _GranthaReaderScreenState extends State<GranthaReaderScreen>
+    with SingleTickerProviderStateMixin {
   final ScrollController _scrollController = ScrollController();
+  late final ReaderAutoScrollDriver _autoScroll;
 
   ScriptureBook? _activeBook;
   int _activeChapterIndex = 0;
@@ -49,12 +52,18 @@ class _GranthaReaderScreenState extends State<GranthaReaderScreen> {
 
   bool _isSidebarOpen = false;
   bool _showDisplayControls = false;
+  bool _showAutoScrollBar = false;
   bool _isFullScreen = false;
-  bool _showShabdartha = true;
 
   @override
   void initState() {
     super.initState();
+    final initialSpeed = context.read<BookmarkService>().autoScrollSpeed;
+    _autoScroll = ReaderAutoScrollDriver(
+      scrollController: _scrollController,
+      vsync: this,
+      initialSpeed: initialSpeed,
+    );
     _initAndLoadChapter();
   }
 
@@ -63,6 +72,7 @@ class _GranthaReaderScreenState extends State<GranthaReaderScreen> {
     if (_isFullScreen) {
       SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
     }
+    _autoScroll.dispose();
     _scrollController.dispose();
     super.dispose();
   }
@@ -136,6 +146,7 @@ class _GranthaReaderScreenState extends State<GranthaReaderScreen> {
 
   Future<void> _loadChapter(ScriptureBook book, int index) async {
     if (book.chapters.isEmpty) return;
+    _autoScroll.pause();
     final safeIndex = index.clamp(0, book.chapters.length - 1);
     final chapter = book.chapters[safeIndex];
 
@@ -238,6 +249,13 @@ class _GranthaReaderScreenState extends State<GranthaReaderScreen> {
                     isBookmarked: isBookmarked,
                   ),
 
+                if (!_isFullScreen &&
+                    _blocks.any((b) =>
+                        b.kind == GranthaBlockKind.shabdartha ||
+                        b.kind == GranthaBlockKind.bhavartha ||
+                        b.kind == GranthaBlockKind.vyakhyana))
+                  _buildViewModeStrip(readingTheme, bookmarks),
+
                 // Main Reading Shell (Inline collapsible sidebar on wide screens)
                 Expanded(
                   child: Row(
@@ -269,6 +287,21 @@ class _GranthaReaderScreenState extends State<GranthaReaderScreen> {
                     ],
                   ),
                 ),
+
+                if (_showAutoScrollBar && !_isFullScreen)
+                  AutoScrollSpeedBar(
+                    driver: _autoScroll,
+                    onSpeedChanged: (v) => bookmarks.autoScrollSpeed = v,
+                    onClose: () {
+                      _autoScroll.pause();
+                      setState(() => _showAutoScrollBar = false);
+                    },
+                    backgroundColor: readingTheme.surface,
+                    textColor: readingTheme.text,
+                    mutedTextColor: readingTheme.mutedText,
+                    accentColor: readingTheme.accent,
+                    dividerColor: readingTheme.divider,
+                  ),
 
                 if (_showDisplayControls && !_isFullScreen)
                   _buildDisplayControlsPanel(readingTheme, bookmarks),
@@ -389,24 +422,49 @@ class _GranthaReaderScreenState extends State<GranthaReaderScreen> {
                   ),
                 ),
               ),
-              // Shloka-only toggle
-              IconButton(
+              // 3-mode Reading View Picker (Full / Bhavartha+Vyakhyana / Moola Only)
+              PopupMenuButton<ReadingViewMode>(
+                initialValue: bookmarks.readingViewMode,
+                tooltip: 'ಓದುವ ವಿಧಾನ (View Mode)',
+                onSelected: (mode) => bookmarks.setReadingViewMode(mode),
+                itemBuilder: (_) => [
+                  for (final m in ReadingViewMode.values)
+                    PopupMenuItem<ReadingViewMode>(
+                      value: m,
+                      child: Row(
+                        children: [
+                          Icon(
+                            bookmarks.readingViewMode == m
+                                ? Icons.radio_button_checked
+                                : Icons.radio_button_unchecked,
+                            size: 18,
+                            color: bookmarks.readingViewMode == m
+                                ? theme.accent
+                                : theme.mutedText,
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              readingViewModeLabel(m),
+                              style: GoogleFonts.notoSansKannada(fontSize: 13),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                ],
                 icon: Icon(
-                  bookmarks.isShlokaOnlyMode
-                      ? Icons.short_text_rounded
-                      : Icons.subject_rounded,
+                  bookmarks.readingViewMode == ReadingViewMode.full
+                      ? Icons.subject_rounded
+                      : (bookmarks.readingViewMode ==
+                              ReadingViewMode.bhavarthaVyakhyana
+                          ? Icons.article_outlined
+                          : Icons.short_text_rounded),
                   size: 20,
-                  color: bookmarks.isShlokaOnlyMode
-                      ? theme.accent
-                      : theme.mutedText,
+                  color: bookmarks.readingViewMode == ReadingViewMode.full
+                      ? theme.mutedText
+                      : theme.accent,
                 ),
-                tooltip: bookmarks.isShlokaOnlyMode
-                    ? 'ಸಂಪೂರ್ಣ ವ್ಯಾಖ್ಯಾನ ತೋರಿಸಿ'
-                    : 'ಕೇವಲ ಮೂಲ ಶ್ಲೋಕ ಮಾತ್ರ',
-                visualDensity: VisualDensity.compact,
-                onPressed: () {
-                  bookmarks.isShlokaOnlyMode = !bookmarks.isShlokaOnlyMode;
-                },
               ),
               // Chapter bookmark toggle
               if (chapter != null)
@@ -469,116 +527,207 @@ class _GranthaReaderScreenState extends State<GranthaReaderScreen> {
                   color: hasPrev ? theme.text : theme.mutedText.withOpacity(0.35),
                 ),
                 tooltip: 'ಹಿಂದಿನ ಅಧ್ಯಾಯ',
+                visualDensity: VisualDensity.compact,
+                padding: EdgeInsets.zero,
+                constraints: const BoxConstraints(minWidth: 34, minHeight: 40),
                 onPressed: hasPrev && book != null
                     ? () => _loadChapter(book, _activeChapterIndex - 1)
                     : null,
               ),
 
-              if (totalChapters > 0)
-                InkWell(
-                  onTap: () => setState(() => _isSidebarOpen = true),
-                  borderRadius: BorderRadius.circular(6),
-                  child: Padding(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
-                    child: Text(
-                      '${_activeChapterIndex + 1}/$totalChapters',
-                      style: TextStyle(
-                        fontSize: 11.5,
-                        fontWeight: FontWeight.w700,
-                        color: theme.mutedText,
-                      ),
-                    ),
-                  ),
-                ),
+              Expanded(
+                child: Center(
+                  child: SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        if (totalChapters > 0)
+                          InkWell(
+                            onTap: () => setState(() => _isSidebarOpen = true),
+                            borderRadius: BorderRadius.circular(6),
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 5, vertical: 4),
+                              child: Text(
+                                '${_activeChapterIndex + 1}/$totalChapters',
+                                style: TextStyle(
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w700,
+                                  color: theme.mutedText,
+                                ),
+                              ),
+                            ),
+                          ),
 
-              const Spacer(),
-
-              // Zoom Out / Reset / Zoom In controls
-              IconButton(
-                icon: Icon(Icons.zoom_out_rounded, size: 20, color: theme.text),
-                tooltip: 'ಜೂಮ್ ಕಡಿಮೆ (Zoom Out)',
-                visualDensity: VisualDensity.compact,
-                onPressed: bookmarks.granthaZoom > 0.76
-                    ? () => bookmarks.granthaZoom = bookmarks.granthaZoom - 0.1
-                    : null,
-              ),
-              InkWell(
-                onTap: () => bookmarks.granthaZoom = 1.0,
-                borderRadius: BorderRadius.circular(6),
-                child: Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
-                  decoration: BoxDecoration(
-                    color: theme.background,
-                    borderRadius: BorderRadius.circular(6),
-                    border: Border.all(color: theme.divider),
-                  ),
-                  child: Text(
-                    '$zoomPercent%',
-                    style: TextStyle(
-                      fontSize: 11.5,
-                      fontWeight: FontWeight.w700,
-                      color: bookmarks.granthaZoom == 1.0
-                          ? theme.mutedText
-                          : theme.accent,
-                    ),
-                  ),
-                ),
-              ),
-              IconButton(
-                icon: Icon(Icons.zoom_in_rounded, size: 20, color: theme.text),
-                tooltip: 'ಜೂಮ್ ಹೆಚ್ಚು (Zoom In)',
-                visualDensity: VisualDensity.compact,
-                onPressed: bookmarks.granthaZoom < 1.99
-                    ? () => bookmarks.granthaZoom = bookmarks.granthaZoom + 0.1
-                    : null,
-              ),
-
-              const SizedBox(width: 4),
-
-              // Display settings (Background theme + Text Size + Zoom slider)
-              InkWell(
-                onTap: () =>
-                    setState(() => _showDisplayControls = !_showDisplayControls),
-                borderRadius: BorderRadius.circular(8),
-                child: Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
-                  decoration: BoxDecoration(
-                    color: _showDisplayControls
-                        ? theme.accent
-                        : theme.background,
-                    borderRadius: BorderRadius.circular(8),
-                    border: Border.all(
-                      color: _showDisplayControls ? theme.accent : theme.divider,
-                    ),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(
-                        Icons.palette_outlined,
-                        size: 15,
-                        color:
-                            _showDisplayControls ? Colors.white : theme.accent,
-                      ),
-                      const SizedBox(width: 4),
-                      Text(
-                        'ಅ ${bookmarks.fontSize.round()}',
-                        style: GoogleFonts.notoSansKannada(
-                          fontSize: 11.5,
-                          fontWeight: FontWeight.w700,
-                          color:
-                              _showDisplayControls ? Colors.white : theme.text,
+                        // Zoom Out / Reset / Zoom In controls
+                        IconButton(
+                          icon: Icon(Icons.zoom_out_rounded,
+                              size: 19, color: theme.text),
+                          tooltip: 'ಜೂಮ್ ಕಡಿಮೆ (Zoom Out)',
+                          visualDensity: VisualDensity.compact,
+                          padding: EdgeInsets.zero,
+                          constraints: const BoxConstraints(
+                              minWidth: 28, minHeight: 36),
+                          onPressed: bookmarks.granthaZoom > 0.76
+                              ? () => bookmarks.granthaZoom =
+                                  bookmarks.granthaZoom - 0.1
+                              : null,
                         ),
-                      ),
-                    ],
+                        InkWell(
+                          onTap: () => bookmarks.granthaZoom = 1.0,
+                          borderRadius: BorderRadius.circular(6),
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 6, vertical: 3),
+                            decoration: BoxDecoration(
+                              color: theme.background,
+                              borderRadius: BorderRadius.circular(6),
+                              border: Border.all(color: theme.divider),
+                            ),
+                            child: Text(
+                              '$zoomPercent%',
+                              style: TextStyle(
+                                fontSize: 11,
+                                fontWeight: FontWeight.w700,
+                                color: bookmarks.granthaZoom == 1.0
+                                    ? theme.mutedText
+                                    : theme.accent,
+                              ),
+                            ),
+                          ),
+                        ),
+                        IconButton(
+                          icon: Icon(Icons.zoom_in_rounded,
+                              size: 19, color: theme.text),
+                          tooltip: 'ಜೂಮ್ ಹೆಚ್ಚು (Zoom In)',
+                          visualDensity: VisualDensity.compact,
+                          padding: EdgeInsets.zero,
+                          constraints: const BoxConstraints(
+                              minWidth: 28, minHeight: 36),
+                          onPressed: bookmarks.granthaZoom < 1.99
+                              ? () => bookmarks.granthaZoom =
+                                  bookmarks.granthaZoom + 0.1
+                              : null,
+                        ),
+
+                        const SizedBox(width: 4),
+
+                        // Display settings (Background theme + Text Size + Zoom slider)
+                        InkWell(
+                          onTap: () => setState(() =>
+                              _showDisplayControls = !_showDisplayControls),
+                          borderRadius: BorderRadius.circular(8),
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 8, vertical: 5),
+                            decoration: BoxDecoration(
+                              color: _showDisplayControls
+                                  ? theme.accent
+                                  : theme.background,
+                              borderRadius: BorderRadius.circular(8),
+                              border: Border.all(
+                                color: _showDisplayControls
+                                    ? theme.accent
+                                    : theme.divider,
+                              ),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(
+                                  Icons.palette_outlined,
+                                  size: 14,
+                                  color: _showDisplayControls
+                                      ? Colors.white
+                                      : theme.accent,
+                                ),
+                                const SizedBox(width: 3),
+                                Text(
+                                  'ಅ ${bookmarks.fontSize.round()}',
+                                  style: GoogleFonts.notoSansKannada(
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w700,
+                                    color: _showDisplayControls
+                                        ? Colors.white
+                                        : theme.text,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+
+                        const SizedBox(width: 4),
+
+                        // Auto-scroll toggle + speed strip trigger
+                        AnimatedBuilder(
+                          animation: _autoScroll,
+                          builder: (context, _) {
+                            final active =
+                                _autoScroll.isPlaying || _showAutoScrollBar;
+                            return InkWell(
+                              onTap: () {
+                                setState(() {
+                                  if (!_showAutoScrollBar) {
+                                    _showAutoScrollBar = true;
+                                    _showDisplayControls = false;
+                                    _autoScroll.play();
+                                  } else {
+                                    _autoScroll.togglePlayPause();
+                                  }
+                                });
+                              },
+                              borderRadius: BorderRadius.circular(8),
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 8, vertical: 5),
+                                decoration: BoxDecoration(
+                                  color: _autoScroll.isPlaying
+                                      ? theme.accent
+                                      : (active
+                                          ? theme.accent.withOpacity(0.14)
+                                          : theme.background),
+                                  borderRadius: BorderRadius.circular(8),
+                                  border: Border.all(
+                                    color:
+                                        active ? theme.accent : theme.divider,
+                                  ),
+                                ),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Icon(
+                                      _autoScroll.isPlaying
+                                          ? Icons.pause_rounded
+                                          : Icons.play_arrow_rounded,
+                                      size: 15,
+                                      color: _autoScroll.isPlaying
+                                          ? Colors.white
+                                          : theme.accent,
+                                    ),
+                                    const SizedBox(width: 2),
+                                    Text(
+                                      'ಸ್ಕ್ರಾಲ್',
+                                      style: GoogleFonts.notoSansKannada(
+                                        fontSize: 11,
+                                        fontWeight: FontWeight.w700,
+                                        color: _autoScroll.isPlaying
+                                            ? Colors.white
+                                            : theme.text,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            );
+                          },
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
-
-              const Spacer(),
 
               // Next chapter button
               IconButton(
@@ -587,6 +736,9 @@ class _GranthaReaderScreenState extends State<GranthaReaderScreen> {
                   color: hasNext ? theme.text : theme.mutedText.withOpacity(0.35),
                 ),
                 tooltip: 'ಮುಂದಿನ ಅಧ್ಯಾಯ',
+                visualDensity: VisualDensity.compact,
+                padding: EdgeInsets.zero,
+                constraints: const BoxConstraints(minWidth: 34, minHeight: 40),
                 onPressed: hasNext && book != null
                     ? () => _loadChapter(book, _activeChapterIndex + 1)
                     : null,
@@ -784,18 +936,26 @@ class _GranthaReaderScreenState extends State<GranthaReaderScreen> {
               ),
               const SizedBox(width: 4),
               InkWell(
-                onTap: () => setState(() => _showShabdartha = !_showShabdartha),
+                onTap: () {
+                  bookmarks.setReadingViewMode(
+                    bookmarks.hideShabdartha
+                        ? ReadingViewMode.full
+                        : ReadingViewMode.bhavarthaVyakhyana,
+                  );
+                },
                 borderRadius: BorderRadius.circular(6),
                 child: Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                   decoration: BoxDecoration(
-                    color: _showShabdartha
+                    color: !bookmarks.hideShabdartha
                         ? theme.accent.withOpacity(0.14)
                         : theme.background,
                     borderRadius: BorderRadius.circular(6),
                     border: Border.all(
-                      color: _showShabdartha ? theme.accent : theme.divider,
+                      color: !bookmarks.hideShabdartha
+                          ? theme.accent
+                          : theme.divider,
                     ),
                   ),
                   child: Text(
@@ -803,13 +963,70 @@ class _GranthaReaderScreenState extends State<GranthaReaderScreen> {
                     style: GoogleFonts.notoSansKannada(
                       fontSize: 11,
                       fontWeight: FontWeight.w700,
-                      color: _showShabdartha ? theme.accent : theme.mutedText,
+                      color: !bookmarks.hideShabdartha
+                          ? theme.accent
+                          : theme.mutedText,
                     ),
                   ),
                 ),
               ),
             ],
           ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildViewModeStrip(
+    GranthaReadingTheme theme,
+    BookmarkService bookmarks,
+  ) {
+    final activeMode = bookmarks.readingViewMode;
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+      decoration: BoxDecoration(
+        color: theme.surface.withOpacity(0.85),
+        border: Border(bottom: BorderSide(color: theme.divider, width: 1)),
+      ),
+      child: Row(
+        children: [
+          for (final mode in ReadingViewMode.values)
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 2.5),
+                child: InkWell(
+                  onTap: () => bookmarks.setReadingViewMode(mode),
+                  borderRadius: BorderRadius.circular(6),
+                  child: Container(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+                    decoration: BoxDecoration(
+                      color: activeMode == mode
+                          ? theme.accent
+                          : theme.background,
+                      borderRadius: BorderRadius.circular(6),
+                      border: Border.all(
+                        color: activeMode == mode ? theme.accent : theme.divider,
+                      ),
+                    ),
+                    alignment: Alignment.center,
+                    child: Text(
+                      readingViewModeLabel(mode, short: true),
+                      style: GoogleFonts.notoSansKannada(
+                        fontSize: 11,
+                        fontWeight: activeMode == mode
+                            ? FontWeight.w700
+                            : FontWeight.w600,
+                        color: activeMode == mode ? Colors.white : theme.text,
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                ),
+              ),
+            ),
         ],
       ),
     );
@@ -840,6 +1057,56 @@ class _GranthaReaderScreenState extends State<GranthaReaderScreen> {
             tooltip: 'ಮೆನು',
             visualDensity: VisualDensity.compact,
             onPressed: () => setState(() => _isSidebarOpen = !_isSidebarOpen),
+          ),
+          AnimatedBuilder(
+            animation: _autoScroll,
+            builder: (context, _) => Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                IconButton(
+                  icon: Icon(
+                    _autoScroll.isPlaying
+                        ? Icons.pause_rounded
+                        : Icons.play_arrow_rounded,
+                    size: 19,
+                    color: _autoScroll.isPlaying ? theme.accent : theme.text,
+                  ),
+                  tooltip: 'ಸ್ಕ್ರಾಲ್',
+                  visualDensity: VisualDensity.compact,
+                  onPressed: _autoScroll.togglePlayPause,
+                ),
+                if (_autoScroll.isPlaying) ...[
+                  IconButton(
+                    icon: Icon(Icons.fast_rewind_rounded,
+                        size: 17, color: theme.text),
+                    tooltip: 'ಸ್ಕ್ರಾಲ್ ನಿಧಾನ',
+                    visualDensity: VisualDensity.compact,
+                    onPressed: () {
+                      final next = (_autoScroll.speed - 8.0).clamp(
+                        ReaderAutoScrollDriver.minSpeed,
+                        ReaderAutoScrollDriver.maxSpeed,
+                      );
+                      _autoScroll.updateSpeed(next);
+                      bookmarks.autoScrollSpeed = next;
+                    },
+                  ),
+                  IconButton(
+                    icon: Icon(Icons.fast_forward_rounded,
+                        size: 17, color: theme.text),
+                    tooltip: 'ಸ್ಕ್ರಾಲ್ ವೇಗ',
+                    visualDensity: VisualDensity.compact,
+                    onPressed: () {
+                      final next = (_autoScroll.speed + 8.0).clamp(
+                        ReaderAutoScrollDriver.minSpeed,
+                        ReaderAutoScrollDriver.maxSpeed,
+                      );
+                      _autoScroll.updateSpeed(next);
+                      bookmarks.autoScrollSpeed = next;
+                    },
+                  ),
+                ],
+              ],
+            ),
           ),
           IconButton(
             icon: Icon(Icons.zoom_out_rounded, size: 18, color: theme.text),
@@ -894,6 +1161,7 @@ class _GranthaReaderScreenState extends State<GranthaReaderScreen> {
 
     final double baseSize = bookmarks.fontSize * bookmarks.granthaZoom;
     final bool shlokaOnly = bookmarks.isShlokaOnlyMode;
+    final bool hideShabdartha = bookmarks.hideShabdartha;
     final bool hasAnyMoola =
         _blocks.any((b) => b.kind == GranthaBlockKind.moola);
 
@@ -906,7 +1174,7 @@ class _GranthaReaderScreenState extends State<GranthaReaderScreen> {
             b.kind == GranthaBlockKind.prose) {
           continue;
         }
-      } else if (!_showShabdartha && b.kind == GranthaBlockKind.shabdartha) {
+      } else if (hideShabdartha && b.kind == GranthaBlockKind.shabdartha) {
         continue;
       }
       visibleBlocks.add(b);
@@ -916,36 +1184,41 @@ class _GranthaReaderScreenState extends State<GranthaReaderScreen> {
     final double sideEdgePadding = isWideScreen ? 14.0 : 8.0;
     final int totalChapters = book?.chapters.length ?? 0;
 
-    return SelectionArea(
-      child: ListView.builder(
-        controller: _scrollController,
-        padding: EdgeInsets.fromLTRB(
-          sideEdgePadding,
-          14,
-          sideEdgePadding,
-          _isFullScreen ? 68 : 28,
-        ),
-        itemCount: visibleBlocks.length + 1,
-        itemBuilder: (context, index) {
-          if (index == visibleBlocks.length) {
-            return _buildChapterFooterNav(
-              theme: theme,
-              book: book,
-              totalChapters: totalChapters,
-            );
-          }
+    return Listener(
+      onPointerDown: (_) => _autoScroll.setUserTouching(true),
+      onPointerUp: (_) => _autoScroll.setUserTouching(false),
+      onPointerCancel: (_) => _autoScroll.setUserTouching(false),
+      child: SelectionArea(
+        child: ListView.builder(
+          controller: _scrollController,
+          padding: EdgeInsets.fromLTRB(
+            sideEdgePadding,
+            14,
+            sideEdgePadding,
+            _isFullScreen ? 68 : 28,
+          ),
+          itemCount: visibleBlocks.length + 1,
+          itemBuilder: (context, index) {
+            if (index == visibleBlocks.length) {
+              return _buildChapterFooterNav(
+                theme: theme,
+                book: book,
+                totalChapters: totalChapters,
+              );
+            }
 
-          final block = visibleBlocks[index];
-          return _buildBlockWidget(
-            block: block,
-            blockIndex: index,
-            theme: theme,
-            baseSize: baseSize,
-            bookmarks: bookmarks,
-            chapter: chapter,
-            book: book,
-          );
-        },
+            final block = visibleBlocks[index];
+            return _buildBlockWidget(
+              block: block,
+              blockIndex: index,
+              theme: theme,
+              baseSize: baseSize,
+              bookmarks: bookmarks,
+              chapter: chapter,
+              book: book,
+            );
+          },
+        ),
       ),
     );
   }

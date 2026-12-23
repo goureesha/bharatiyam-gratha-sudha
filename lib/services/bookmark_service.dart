@@ -5,6 +5,12 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+enum ReadingViewMode {
+  full, // Moola + Shabdartha + Bhavartha + Vyakhyana
+  bhavarthaVyakhyana, // Moola + Bhavartha + Vyakhyana (without Shabdartha)
+  moolaOnly, // Moola Shloka only
+}
+
 class FavoriteShloka {
   final String id;
   final String stotraId;
@@ -51,6 +57,8 @@ class BookmarkService extends ChangeNotifier {
   static const _kShlokaOnlyMode = 'shloka_only_mode';
   static const _kGranthaBgId = 'grantha_bg_id';
   static const _kGranthaZoom = 'grantha_zoom';
+  static const _kHideShabdartha = 'hide_shabdartha';
+  static const _kAutoScrollSpeed = 'auto_scroll_speed';
 
   SharedPreferences? _prefs;
   Set<String> _bookmarkedIds = {};
@@ -62,6 +70,8 @@ class BookmarkService extends ChangeNotifier {
   bool _isShlokaOnlyMode = false;
   String _granthaBgId = 'paper';
   double _granthaZoom = 1.0;
+  bool _hideShabdartha = false;
+  double _autoScrollSpeed = 35.0;
 
   // Cloud backup/sync state
   String? _uid;
@@ -81,6 +91,14 @@ class BookmarkService extends ChangeNotifier {
   bool get isShlokaOnlyMode => _isShlokaOnlyMode;
   String get granthaBgId => _granthaBgId;
   double get granthaZoom => _granthaZoom;
+  bool get hideShabdartha => _hideShabdartha;
+  double get autoScrollSpeed => _autoScrollSpeed;
+  ReadingViewMode get readingViewMode {
+    if (_isShlokaOnlyMode) return ReadingViewMode.moolaOnly;
+    if (_hideShabdartha) return ReadingViewMode.bhavarthaVyakhyana;
+    return ReadingViewMode.full;
+  }
+
   int get count => _bookmarkedIds.length + _favoriteShlokas.length;
 
   bool get isSyncing => _isSyncing;
@@ -114,6 +132,9 @@ class BookmarkService extends ChangeNotifier {
     _granthaBgId = _prefs?.getString(_kGranthaBgId) ?? 'paper';
     _granthaZoom =
         (_prefs?.getDouble(_kGranthaZoom) ?? 1.0).clamp(0.75, 2.0);
+    _hideShabdartha = _prefs?.getBool(_kHideShabdartha) ?? false;
+    _autoScrollSpeed =
+        (_prefs?.getDouble(_kAutoScrollSpeed) ?? 35.0).clamp(10.0, 160.0);
     notifyListeners();
   }
 
@@ -296,6 +317,15 @@ class BookmarkService extends ChangeNotifier {
               (st['granthaZoom'] as num).toDouble().clamp(0.75, 2.0);
           _prefs?.setDouble(_kGranthaZoom, _granthaZoom);
         }
+        if (st['hideShabdartha'] is bool) {
+          _hideShabdartha = st['hideShabdartha'] as bool;
+          _prefs?.setBool(_kHideShabdartha, _hideShabdartha);
+        }
+        if (st['autoScrollSpeed'] is num) {
+          _autoScrollSpeed =
+              (st['autoScrollSpeed'] as num).toDouble().clamp(10.0, 160.0);
+          _prefs?.setDouble(_kAutoScrollSpeed, _autoScrollSpeed);
+        }
       }
 
       _save();
@@ -328,6 +358,8 @@ class BookmarkService extends ChangeNotifier {
           'isShlokaOnlyMode': _isShlokaOnlyMode,
           'granthaBgId': _granthaBgId,
           'granthaZoom': _granthaZoom,
+          'hideShabdartha': _hideShabdartha,
+          'autoScrollSpeed': _autoScrollSpeed,
         },
         'updatedAt': FieldValue.serverTimestamp(),
       };
@@ -419,6 +451,40 @@ class BookmarkService extends ChangeNotifier {
   set granthaZoom(double value) {
     _granthaZoom = value.clamp(0.75, 2.0);
     _prefs?.setDouble(_kGranthaZoom, _granthaZoom);
+    _scheduleBackup();
+    notifyListeners();
+  }
+
+  set hideShabdartha(bool value) {
+    _hideShabdartha = value;
+    _prefs?.setBool(_kHideShabdartha, value);
+    _scheduleBackup();
+    notifyListeners();
+  }
+
+  set autoScrollSpeed(double value) {
+    _autoScrollSpeed = value.clamp(10.0, 160.0);
+    _prefs?.setDouble(_kAutoScrollSpeed, _autoScrollSpeed);
+    _scheduleBackup();
+    notifyListeners();
+  }
+
+  void setReadingViewMode(ReadingViewMode mode) {
+    switch (mode) {
+      case ReadingViewMode.full:
+        _isShlokaOnlyMode = false;
+        _hideShabdartha = false;
+        break;
+      case ReadingViewMode.bhavarthaVyakhyana:
+        _isShlokaOnlyMode = false;
+        _hideShabdartha = true;
+        break;
+      case ReadingViewMode.moolaOnly:
+        _isShlokaOnlyMode = true;
+        break;
+    }
+    _prefs?.setBool(_kShlokaOnlyMode, _isShlokaOnlyMode);
+    _prefs?.setBool(_kHideShabdartha, _hideShabdartha);
     _scheduleBackup();
     notifyListeners();
   }
