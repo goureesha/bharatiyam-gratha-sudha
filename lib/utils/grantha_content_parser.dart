@@ -313,7 +313,7 @@ class GranthaContentParser {
       if (buffer.isEmpty && activeLabel.isEmpty) return;
 
       final lines = buffer.map((l) => l.trimRight()).where((l) => l.isNotEmpty).toList();
-      final String combined = lines.join('\n').trim();
+      final String combined = buffer.map((l) => l.trimRight()).join('\n').trim();
 
       if (activeKind != null) {
         if (activeKind == GranthaBlockKind.moola && lines.isNotEmpty) {
