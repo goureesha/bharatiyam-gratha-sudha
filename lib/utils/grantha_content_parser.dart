@@ -1,6 +1,20 @@
-/// Domain model and parser for full-screen Grantha book chapters.
+/// Domain model and parser for full-screen printed-book style scripture & Grantha reading.
 
 bool isGranthaChapterId(String id) => id.startsWith('grantha_');
+
+bool isScriptureChapterId(String id) =>
+    id.startsWith('grantha_') ||
+    id.startsWith('purana_') ||
+    id.startsWith('gita_') ||
+    id.startsWith('smriti_') ||
+    id.startsWith('upanishad_') ||
+    id.startsWith('uddhava_gita_') ||
+    id.startsWith('kartika_purana_') ||
+    id.startsWith('magha_purana_') ||
+    id.startsWith('narayaneeyam_') ||
+    id.startsWith('devi_narayaneeyam_') ||
+    id.startsWith('guru_charitra_') ||
+    id.startsWith('harikathamrutasara_');
 
 enum GranthaBlockKind {
   pageMarker,
@@ -86,8 +100,17 @@ class GranthaContentParser {
       RegExp(r'^[॥\|]{1,2}\s*[0-9೦-೯]+\s*[॥\|]{1,2}');
   static final RegExp _sutraEndRegex =
       RegExp(r'(?:॥|\|\|)\s*[0-9೦-೯]+\s*(?:॥|\|\|)\s*$');
+  static final RegExp _numberedVerseCloseRegex = RegExp(
+    r'(?:॥|\|\|)\s*(?:[0-9೦-೯]+(?:[\-–—,\.।][0-9೦-೯]+)*)\s*(?:॥|\|\|)\s*$',
+  );
   static final RegExp _endsWithVerseDandaRegex =
       RegExp(r'(?:॥|\|\||[।|]\s*[0-9೦-೯]*\s*॥?)\s*$');
+  static final RegExp _speakerLineRegex = RegExp(
+    r'(?:ಉವಾಚ|ಊಚುಃ|ಉವಾಚ\s*[-–—]*)\s*[।॥\.\-–—]*\s*$',
+  );
+  static final RegExp _imageTagRegex =
+      RegExp(r'^\[(?:CHITRA|IMAGE|ಚಿತ್ರ)\s*:\s*([^\]]+)\]$');
+  static final RegExp _escapedPunctRegex = RegExp(r'\\([।,\;\:\-\|\*\?])');
 
   static const List<String> _moolaExactPrefixes = [
     'ಮೂಲ ಪಠ್ಯ',
@@ -153,6 +176,10 @@ class GranthaContentParser {
     return raw
         .replaceAll('\r\n', '\n')
         .replaceAll('\r', '\n')
+        .replaceAllMapped(
+          _escapedPunctRegex,
+          (m) => m.group(1) ?? '',
+        )
         .replaceAll(_doubleBarNumberRegex, '||');
   }
 
@@ -385,8 +412,15 @@ class GranthaContentParser {
           ));
         }
       } else if (lines.isNotEmpty) {
-        // Infer unlabeled paragraph: heading vs verse/sutra vs prose
-        if (lines.length == 1 && _looksLikeHeading(lines.first, surroundedByBlanks: true)) {
+        // Infer unlabeled paragraph: bullet glossary vs heading vs verse/sutra vs prose
+        if (lines.every((l) => l.trimLeft().startsWith('•'))) {
+          rawBlocks.add(GranthaBlock(
+            kind: GranthaBlockKind.shabdartha,
+            label: 'ಶಬ್ದಾರ್ಥ',
+            text: lines.join('\n'),
+          ));
+        } else if (lines.length == 1 &&
+            _looksLikeHeading(lines.first, surroundedByBlanks: true)) {
           rawBlocks.add(GranthaBlock(
             kind: GranthaBlockKind.heading,
             text: lines.first,
@@ -516,18 +550,39 @@ class GranthaContentParser {
         continue;
       }
 
-      // [CHITRA:asset_path] or [CHITRA:asset_path|caption]
-      if (trimmed.startsWith('[CHITRA:') && trimmed.endsWith(']')) {
+      // [CHITRA:path | caption], [IMAGE:path | caption], or [ಚಿತ್ರ:path | caption]
+      final imgMatch = _imageTagRegex.firstMatch(trimmed);
+      if (imgMatch != null) {
         flushBuffer();
-        final inner = trimmed.substring(8, trimmed.length - 1).trim();
+        final inner = (imgMatch.group(1) ?? '').trim();
         final sep = inner.indexOf('|');
-        final path = (sep == -1 ? inner : inner.substring(0, sep)).trim();
-        final caption = (sep == -1 ? '' : inner.substring(sep + 1)).trim();
-        if (path.isNotEmpty) {
+        final targetPart =
+            (sep == -1 ? inner : inner.substring(0, sep)).trim();
+        final captionPart =
+            (sep == -1 ? '' : inner.substring(sep + 1)).trim();
+        final lowerTarget = targetPart.toLowerCase();
+        final bool isAssetPath = targetPart.contains('/') ||
+            lowerTarget.endsWith('.png') ||
+            lowerTarget.endsWith('.jpg') ||
+            lowerTarget.endsWith('.jpeg') ||
+            lowerTarget.endsWith('.webp');
+        if (isAssetPath) {
+          final normalizedPath = targetPart.startsWith('assets/')
+              ? targetPart
+              : 'assets/$targetPart';
           rawBlocks.add(GranthaBlock(
             kind: GranthaBlockKind.image,
-            imagePath: path,
-            imageCaption: caption,
+            imagePath: normalizedPath,
+            imageCaption: captionPart,
+          ));
+        } else if (inner.isNotEmpty) {
+          // Descriptive diagram note without an image binary (e.g. "[ಚಿತ್ರ: ಕೂರ್ಮಚಕ್ರಮ್]")
+          rawBlocks.add(GranthaBlock(
+            kind: GranthaBlockKind.image,
+            imagePath: '',
+            imageCaption: captionPart.isEmpty
+                ? targetPart
+                : '$targetPart — $captionPart',
           ));
         }
         i++;
@@ -586,6 +641,14 @@ class GranthaContentParser {
         buffer = [];
       }
 
+      // If unlabeled bullet glossary lines directly follow another block without blank line, separate them.
+      if (activeKind == null &&
+          trimmed.startsWith('•') &&
+          buffer.isNotEmpty &&
+          !buffer.last.trimLeft().startsWith('•')) {
+        flushBuffer(nextIsCommentary: true);
+      }
+
       // Centered standalone heading inside/before content
       if (activeKind == null &&
           buffer.isEmpty &&
@@ -601,6 +664,20 @@ class GranthaContentParser {
 
       // Normal content line
       buffer.add(trimmed);
+
+      // Split consecutive Sanskrit shlokas / sutras when a numbered verse ends (e.g. "॥ ೧ ॥")
+      // so raw Purana/Gita chapters without blank lines still highlight and favorite per-shloka.
+      if ((activeKind == null || activeKind == GranthaBlockKind.moola) &&
+          _numberedVerseCloseRegex.hasMatch(trimmed) &&
+          !trimmed.startsWith('•') &&
+          !_speakerLineRegex.hasMatch(trimmed) &&
+          buffer.every((l) => !l.startsWith('•') && l.length <= 220)) {
+        flushBuffer(
+          nextIsCommentary: false,
+          keepMoolaActive: activeKind == GranthaBlockKind.moola,
+        );
+      }
+
       i++;
     }
 

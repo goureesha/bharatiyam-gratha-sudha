@@ -3,14 +3,47 @@ import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import '../models/scripture.dart';
+import '../models/stotra.dart';
 import '../services/bookmark_service.dart';
 import '../services/scripture_service.dart';
+import '../services/stotra_service.dart';
 import '../theme/grantha_themes.dart';
 import '../utils/grantha_content_parser.dart';
 import '../widgets/auto_scroll_controls.dart';
 import '../widgets/grantha_reader_sidebar.dart';
 
-/// Full-screen printed-book style reader dedicated exclusively to Granthas.
+/// Converts a legacy StotraService book category (e.g. Kartika Purana, Uddhava Gita)
+/// into a ScriptureBook so all Scriptures share the same printed-book reader experience.
+ScriptureBook scriptureBookFromStotraCategory(
+  StotraCategory cat, {
+  String category = 'purana',
+}) {
+  return ScriptureBook(
+    id: cat.id,
+    title: cat.title,
+    titleEn: cat.titleEn,
+    category: category,
+    icon: cat.icon,
+    chapters: cat.stotras
+        .map((s) => ScriptureChapter(
+              id: s.id,
+              title: s.title,
+              content: s.content,
+            ))
+        .toList(),
+  );
+}
+
+String _inferLegacyBookCategory(String categoryId) {
+  if (categoryId == 'uddhava_gita') return 'gita';
+  if (categoryId == 'guru_charitra' || categoryId == 'harikathamrutasara') {
+    return 'grantha';
+  }
+  return 'purana';
+}
+
+/// Full-screen printed-book style reader for Puranas, Granthas, Gitas, Smritis,
+/// and Upanishads.
 class GranthaReaderScreen extends StatefulWidget {
   final ScriptureBook? initialBook;
   final int initialChapterIndex;
@@ -79,16 +112,19 @@ class _GranthaReaderScreenState extends State<GranthaReaderScreen>
 
   Future<void> _initAndLoadChapter() async {
     final scriptureService = context.read<ScriptureService>();
+    final stotraService = context.read<StotraService>();
     if (!scriptureService.isLoaded) {
       await scriptureService.init();
+    }
+    if (!stotraService.isLoaded) {
+      await stotraService.init();
     }
 
     ScriptureBook? targetBook = widget.initialBook;
     int targetIndex = widget.initialChapterIndex;
 
     if (targetBook == null && widget.initialChapterId != null) {
-      final granthaBooks = scriptureService.getByCategory('grantha');
-      for (final b in granthaBooks) {
+      for (final b in scriptureService.books) {
         final idx =
             b.chapters.indexWhere((c) => c.id == widget.initialChapterId);
         if (idx != -1) {
@@ -97,13 +133,16 @@ class _GranthaReaderScreenState extends State<GranthaReaderScreen>
           break;
         }
       }
-      // Fallback search across all scripture books if chapter is elsewhere
+      // Fallback check across legacy StotraService book categories (Kartika/Magha Purana, Uddhava Gita, etc.)
       if (targetBook == null) {
-        for (final b in scriptureService.books) {
+        for (final cat in stotraService.extrasCategories) {
           final idx =
-              b.chapters.indexWhere((c) => c.id == widget.initialChapterId);
+              cat.stotras.indexWhere((s) => s.id == widget.initialChapterId);
           if (idx != -1) {
-            targetBook = b;
+            targetBook = scriptureBookFromStotraCategory(
+              cat,
+              category: _inferLegacyBookCategory(cat.id),
+            );
             targetIndex = idx;
             break;
           }
@@ -116,8 +155,11 @@ class _GranthaReaderScreenState extends State<GranthaReaderScreen>
       await _loadChapter(targetBook, safeIdx);
     } else if (widget.initialChapterId != null) {
       // Synthetic single-chapter fallback if book metadata is absent
-      final raw =
+      String raw =
           await scriptureService.loadChapterContent(widget.initialChapterId!);
+      if (raw.trim().isEmpty) {
+        raw = await stotraService.loadStotraContent(widget.initialChapterId!);
+      }
       final syntheticChapter = ScriptureChapter(
         id: widget.initialChapterId!,
         title: widget.fallbackTitle ?? 'ಅಧ್ಯಾಯ',
@@ -160,6 +202,10 @@ class _GranthaReaderScreenState extends State<GranthaReaderScreen>
     if (content.trim().isEmpty) {
       content =
           await context.read<ScriptureService>().loadChapterContent(chapter.id);
+      if (content.trim().isEmpty && mounted) {
+        content =
+            await context.read<StotraService>().loadStotraContent(chapter.id);
+      }
     }
 
     final parsed = GranthaContentParser.parse(content);
@@ -202,8 +248,24 @@ class _GranthaReaderScreenState extends State<GranthaReaderScreen>
   Widget build(BuildContext context) {
     final bookmarks = context.watch<BookmarkService>();
     final scriptureService = context.watch<ScriptureService>();
-    final granthaBooks = scriptureService.getByCategory('grantha');
+    final stotraService = context.watch<StotraService>();
     final readingTheme = GranthaReadingTheme.byId(bookmarks.granthaBgId);
+
+    final allScriptureBooks = <ScriptureBook>[
+      ...scriptureService.books,
+      for (final cat in stotraService.extrasCategories)
+        if (cat.id == 'uddhava_gita' ||
+            cat.id == 'kartika_purana' ||
+            cat.id == 'magha_purana' ||
+            cat.id == 'narayaneeyam' ||
+            cat.id == 'devi_narayaneeyam' ||
+            cat.id == 'guru_charitra' ||
+            cat.id == 'harikathamrutasara')
+          scriptureBookFromStotraCategory(
+            cat,
+            category: _inferLegacyBookCategory(cat.id),
+          ),
+    ];
 
     final double screenWidth = MediaQuery.of(context).size.width;
     final bool isWideScreen = screenWidth >= 760;
@@ -219,7 +281,7 @@ class _GranthaReaderScreenState extends State<GranthaReaderScreen>
 
     final sidebarWidget = activeBook != null
         ? GranthaReaderSidebar(
-            books: granthaBooks.isNotEmpty ? granthaBooks : [activeBook],
+            books: allScriptureBooks.isNotEmpty ? allScriptureBooks : [activeBook],
             activeBook: activeBook,
             activeChapterIndex: _activeChapterIndex,
             theme: readingTheme,
@@ -1652,7 +1714,33 @@ class _GranthaReaderScreenState extends State<GranthaReaderScreen>
     GranthaReadingTheme theme,
     double baseSize,
   ) {
-    final assetPath = 'assets/${block.imagePath}';
+    final String assetPath = block.imagePath;
+    if (assetPath.isEmpty) {
+      if (block.imageCaption.isEmpty) return const SizedBox.shrink();
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        child: Container(
+          width: double.infinity,
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          decoration: BoxDecoration(
+            color: theme.surface.withOpacity(0.6),
+            borderRadius: BorderRadius.circular(8),
+            border: Border.all(color: theme.divider),
+          ),
+          child: Text(
+            '🖼️ ${block.imageCaption}',
+            textAlign: TextAlign.center,
+            style: GoogleFonts.notoSansKannada(
+              fontSize: (baseSize * 0.85).clamp(11.0, 22.0),
+              fontStyle: FontStyle.italic,
+              fontWeight: FontWeight.w600,
+              color: theme.accent,
+            ),
+          ),
+        ),
+      );
+    }
+
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 10),
       child: Column(

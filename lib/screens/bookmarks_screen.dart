@@ -248,7 +248,7 @@ class BookmarksScreen extends StatelessWidget {
                           onTap: () => Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (_) => isGranthaChapterId(stotra.id)
+                              builder: (_) => isScriptureChapterId(stotra.id)
                                   ? GranthaReaderScreen.fromChapterId(
                                       chapterId: stotra.id,
                                       fallbackTitle: stotra.title,
@@ -397,7 +397,7 @@ class BookmarksScreen extends StatelessWidget {
                                               context,
                                               MaterialPageRoute(
                                                 builder: (_) =>
-                                                    isGranthaChapterId(
+                                                    isScriptureChapterId(
                                                             resolvedTarget.id)
                                                         ? GranthaReaderScreen
                                                             .fromChapterId(

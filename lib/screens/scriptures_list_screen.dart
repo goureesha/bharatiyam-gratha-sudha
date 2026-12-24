@@ -5,11 +5,8 @@ import '../services/scripture_service.dart';
 import '../services/stotra_service.dart';
 import '../models/scripture.dart';
 import '../models/stotra.dart';
-import '../utils/grantha_content_parser.dart';
 import 'grantha_reader_screen.dart';
-import 'reader_screen.dart';
 import 'scripture_chapters_screen.dart';
-import 'category_screen.dart';
 
 class ScripturesListScreen extends StatelessWidget {
   final String categoryId;
@@ -213,40 +210,19 @@ class ScripturesListScreen extends StatelessWidget {
                     ),
                     onTap: () {
                       if (book.chapterCount == 1 && book.source == 'scripture_service') {
-                        // Single chapter book (like short Upanishad) - navigate directly to reader
+                        // Single chapter book (like short Upanishad) - navigate directly to printed-book reader
                         final scriptureBook = book.originalObject as ScriptureBook;
-                        final chapter = scriptureBook.chapters[0];
-                        if (scriptureBook.category == 'grantha' ||
-                            isGranthaChapterId(chapter.id)) {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (_) => GranthaReaderScreen(
-                                book: scriptureBook,
-                                initialChapterIndex: 0,
-                              ),
-                            ),
-                          );
-                          return;
-                        }
-                        // Map ScriptureChapter to Stotra
-                        final stotra = Stotra(
-                          id: chapter.id,
-                          title: scriptureBook.title,
-                          content: chapter.content,
-                          font: 'brhknd',
-                          isUnicode: true,
-                          categoryId: scriptureBook.id,
-                          categoryTitle: scriptureBook.title,
-                        );
                         Navigator.push(
                           context,
                           MaterialPageRoute(
-                            builder: (_) => ReaderScreen(stotra: stotra),
+                            builder: (_) => GranthaReaderScreen(
+                              book: scriptureBook,
+                              initialChapterIndex: 0,
+                            ),
                           ),
                         );
                       } else if (book.source == 'scripture_service') {
-                        // Multi-chapter scripture book
+                        // Multi-chapter scripture book (Purana, Grantha, Gita, Smriti, Upanishad)
                         Navigator.push(
                           context,
                           MaterialPageRoute(
@@ -256,12 +232,18 @@ class ScripturesListScreen extends StatelessWidget {
                           ),
                         );
                       } else {
-                        // StotraService category (like Kartika Purana, Guru Charitra)
+                        // StotraService legacy scripture book (Kartika/Magha Purana, Narayaneeyam, Uddhava Gita, etc.)
                         final category = book.originalObject as StotraCategory;
+                        final convertedBook = scriptureBookFromStotraCategory(
+                          category,
+                          category: categoryId == 'charitra' ? 'grantha' : categoryId,
+                        );
                         Navigator.push(
                           context,
                           MaterialPageRoute(
-                            builder: (_) => CategoryScreen(category: category),
+                            builder: (_) => ScriptureChaptersScreen(
+                              book: convertedBook,
+                            ),
                           ),
                         );
                       }

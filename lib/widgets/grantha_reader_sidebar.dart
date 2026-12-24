@@ -3,8 +3,8 @@ import 'package:google_fonts/google_fonts.dart';
 import '../models/scripture.dart';
 import '../theme/grantha_themes.dart';
 
-/// Collapsible side menu for selecting any Grantha and switching its Adhyayas
-/// directly while reading.
+/// Collapsible side menu for selecting any Scripture (Purana, Grantha, Gita,
+/// Smriti, Upanishad) and switching its Adhyayas directly while reading.
 class GranthaReaderSidebar extends StatefulWidget {
   final List<ScriptureBook> books;
   final ScriptureBook activeBook;
@@ -30,13 +30,25 @@ class GranthaReaderSidebar extends StatefulWidget {
 class _GranthaReaderSidebarState extends State<GranthaReaderSidebar> {
   final TextEditingController _searchController = TextEditingController();
   late ScriptureBook _browsingBook;
+  late String _selectedCategory;
   bool _showBookList = false;
   String _query = '';
+
+  static const List<(String, String)> _categoryTabs = [
+    ('all', 'ಎಲ್ಲ'),
+    ('purana', 'ಪುರಾಣ'),
+    ('grantha', 'ಗ್ರಂಥ'),
+    ('gita', 'ಗೀತೆ'),
+    ('smriti', 'ಸ್ಮೃತಿ'),
+    ('upanishad', 'ಉಪನಿಷತ್'),
+  ];
 
   @override
   void initState() {
     super.initState();
     _browsingBook = widget.activeBook;
+    _selectedCategory =
+        widget.activeBook.category.isNotEmpty ? widget.activeBook.category : 'all';
   }
 
   @override
@@ -44,7 +56,26 @@ class _GranthaReaderSidebarState extends State<GranthaReaderSidebar> {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.activeBook.id != widget.activeBook.id) {
       _browsingBook = widget.activeBook;
+      _selectedCategory =
+          widget.activeBook.category.isNotEmpty ? widget.activeBook.category : 'all';
       _showBookList = false;
+    }
+  }
+
+  String _booksTabLabel(String cat) {
+    switch (cat) {
+      case 'purana':
+        return 'ಪುರಾಣಗಳು';
+      case 'gita':
+        return 'ಗೀತೆಗಳು';
+      case 'smriti':
+        return 'ಸ್ಮೃತಿಗಳು';
+      case 'upanishad':
+        return 'ಉಪನಿಷತ್';
+      case 'grantha':
+        return 'ಗ್ರಂಥಗಳು';
+      default:
+        return 'ಪುಸ್ತಕಗಳು';
     }
   }
 
@@ -58,6 +89,12 @@ class _GranthaReaderSidebarState extends State<GranthaReaderSidebar> {
   Widget build(BuildContext context) {
     final t = widget.theme;
     final q = _query.trim().toLowerCase();
+    final List<ScriptureBook> categoryBooks = _selectedCategory == 'all'
+        ? widget.books
+        : widget.books.where((b) => b.category == _selectedCategory).toList();
+    final List<ScriptureBook> effectiveBooks =
+        categoryBooks.isNotEmpty ? categoryBooks : widget.books;
+    final String activeCatLabel = _booksTabLabel(widget.activeBook.category);
 
     return Material(
       color: t.sidebarBg,
@@ -78,9 +115,9 @@ class _GranthaReaderSidebarState extends State<GranthaReaderSidebar> {
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        'ಗ್ರಂಥ ಮತ್ತು ಅಧ್ಯಾಯ',
+                        'ಗ್ರಂಥ / ಪುರಾಣ ಮತ್ತು ಅಧ್ಯಾಯ',
                         style: GoogleFonts.notoSansKannada(
-                          fontSize: 14,
+                          fontSize: 13.5,
                           fontWeight: FontWeight.w700,
                           color: t.text,
                         ),
@@ -118,7 +155,7 @@ class _GranthaReaderSidebarState extends State<GranthaReaderSidebar> {
                     const SizedBox(width: 6),
                     Expanded(
                       child: _ModeTabButton(
-                        label: 'ಗ್ರಂಥಗಳು (${widget.books.length})',
+                        label: '$activeCatLabel (${effectiveBooks.length})',
                         selected: _showBookList,
                         theme: t,
                         onTap: () => setState(() {
@@ -240,9 +277,49 @@ class _GranthaReaderSidebarState extends State<GranthaReaderSidebar> {
 
               Divider(height: 1, color: t.divider),
 
-              // Scrollable List: either All Granthas or Adhyayas of _browsingBook
+              if (_showBookList)
+                Container(
+                  height: 36,
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  child: ListView(
+                    scrollDirection: Axis.horizontal,
+                    children: _categoryTabs.map((cat) {
+                      final selected = _selectedCategory == cat.$1;
+                      return Padding(
+                        padding: const EdgeInsets.only(right: 6),
+                        child: InkWell(
+                          onTap: () => setState(() => _selectedCategory = cat.$1),
+                          borderRadius: BorderRadius.circular(14),
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 9),
+                            alignment: Alignment.center,
+                            decoration: BoxDecoration(
+                              color: selected ? t.accent : t.surface,
+                              borderRadius: BorderRadius.circular(14),
+                              border: Border.all(
+                                color: selected ? t.accent : t.divider,
+                              ),
+                            ),
+                            child: Text(
+                              cat.$2,
+                              style: GoogleFonts.notoSansKannada(
+                                fontSize: 11,
+                                fontWeight: FontWeight.w700,
+                                color: selected ? Colors.white : t.text,
+                              ),
+                            ),
+                          ),
+                        ),
+                      );
+                    }).toList(),
+                  ),
+                ),
+
+              // Scrollable List: either Books in selected category or Adhyayas of _browsingBook
               Expanded(
-                child: _showBookList ? _buildBooksList(q, t) : _buildChaptersList(q, t),
+                child: _showBookList
+                    ? _buildBooksList(effectiveBooks, q, t)
+                    : _buildChaptersList(q, t),
               ),
             ],
           ),
@@ -251,8 +328,12 @@ class _GranthaReaderSidebarState extends State<GranthaReaderSidebar> {
     );
   }
 
-  Widget _buildBooksList(String q, GranthaReadingTheme t) {
-    final filtered = widget.books.where((b) {
+  Widget _buildBooksList(
+    List<ScriptureBook> booksSource,
+    String q,
+    GranthaReadingTheme t,
+  ) {
+    final filtered = booksSource.where((b) {
       if (q.isEmpty) return true;
       return b.title.toLowerCase().contains(q) ||
           b.titleEn.toLowerCase().contains(q);

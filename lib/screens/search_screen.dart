@@ -3,7 +3,9 @@ import 'package:provider/provider.dart';
 import '../services/stotra_service.dart';
 import '../models/stotra.dart';
 import '../widgets/nudi_text.dart';
+import '../utils/grantha_content_parser.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'grantha_reader_screen.dart';
 import 'reader_screen.dart';
 
 class SearchScreen extends StatefulWidget {
@@ -127,7 +129,15 @@ class _SearchScreenState extends State<SearchScreen> {
                         onTap: () => Navigator.push(
                           context,
                           MaterialPageRoute(
-                              builder: (_) => ReaderScreen(stotra: stotra)),
+                            builder: (_) => isScriptureChapterId(stotra.id)
+                                ? GranthaReaderScreen.fromChapterId(
+                                    chapterId: stotra.id,
+                                    fallbackTitle: stotra.title,
+                                    fallbackCategoryTitle:
+                                        stotra.categoryTitle,
+                                  )
+                                : ReaderScreen(stotra: stotra),
+                          ),
                         ),
                       ),
                     );
