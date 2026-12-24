@@ -8,6 +8,7 @@
 .buildlog/
 .history
 .svn/
+.colab_checkpoints/
 migrate_working_dir/
 scratch/*
 !scratch/meru_v1_transcriptions/
