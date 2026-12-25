@@ -69,7 +69,6 @@ class _LoginScreenState extends State<LoginScreen> {
     final auth = context.watch<AuthService>();
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final primary = Theme.of(context).colorScheme.primary;
-    final secondary = Theme.of(context).colorScheme.secondary;
 
     _syncPrefill(auth);
 
@@ -95,32 +94,27 @@ class _LoginScreenState extends State<LoginScreen> {
                   children: [
                     // App Emblem
                     Container(
-                      width: 84,
-                      height: 84,
+                      width: 100,
+                      height: 100,
+                      padding: const EdgeInsets.all(10),
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        gradient: LinearGradient(
-                          colors: [primary, secondary],
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
+                        color: Colors.white,
+                        border: Border.all(
+                          color: primary.withOpacity(0.28),
+                          width: 2,
                         ),
                         boxShadow: [
                           BoxShadow(
-                            color: primary.withOpacity(0.32),
+                            color: primary.withOpacity(0.28),
                             blurRadius: 18,
                             offset: const Offset(0, 6),
                           ),
                         ],
                       ),
-                      child: const Center(
-                        child: Text(
-                          'ॐ',
-                          style: TextStyle(
-                            fontSize: 42,
-                            color: Colors.white,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
+                      child: Image.asset(
+                        'assets/images/app_logo.png',
+                        fit: BoxFit.contain,
                       ),
                     ),
                     const SizedBox(height: 18),

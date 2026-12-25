@@ -89,7 +89,7 @@ class _HomeBody extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Text('🕉️', style: TextStyle(fontSize: 60)),
+              Image.asset('assets/images/app_logo.png', width: 96, height: 96),
               const SizedBox(height: 20),
               const CircularProgressIndicator(),
               const SizedBox(height: 16),

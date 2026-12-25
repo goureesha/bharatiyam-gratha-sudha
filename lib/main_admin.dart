@@ -106,7 +106,11 @@ class _AdminAuthGate extends StatelessWidget {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Text('🕉️', style: TextStyle(fontSize: 48)),
+                    Image.asset(
+                      'assets/images/app_logo.png',
+                      width: 72,
+                      height: 72,
+                    ),
                     const SizedBox(height: 12),
                     const Text(
                       'Purohit Seva Admin Console',
