@@ -178,7 +178,7 @@ service cloud.firestore {
         || (isAuthenticated() && resource.data.clientUid == request.auth.uid);
     }
 
-    // ── Reviews (Client & Peer) ───────────────────────────────────────────
+    // ── Reviews (Client & Peer — approved purohits can directly peer-review any other purohit)
     match /reviews/{reviewId} {
       allow read: if isAuthenticated();
       allow create: if isAuthenticated()
@@ -187,7 +187,11 @@ service cloud.firestore {
         && request.resource.data.toUid != request.auth.uid
         && request.resource.data.stars >= 1
         && request.resource.data.stars <= 5
-        && request.resource.data.get('text', '').size() <= 600;
+        && request.resource.data.get('text', '').size() <= 600
+        && (
+          request.resource.data.get('type', 'client') != 'peer'
+          || isApprovedPurohit()
+        );
       allow update, delete: if isAdmin();
     }
 

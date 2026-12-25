@@ -9,7 +9,8 @@ import '../utils/contact_launcher.dart';
 import '../widgets/purohit_common_widgets.dart';
 
 class PurohitDirectoryScreen extends StatefulWidget {
-  const PurohitDirectoryScreen({super.key});
+  final bool peerReviewMode;
+  const PurohitDirectoryScreen({super.key, this.peerReviewMode = false});
 
   @override
   State<PurohitDirectoryScreen> createState() => _PurohitDirectoryScreenState();
@@ -139,8 +140,10 @@ class _PurohitDirectoryScreenState extends State<PurohitDirectoryScreen> {
               return ListView.builder(
                 padding: const EdgeInsets.fromLTRB(12, 4, 12, 24),
                 itemCount: filtered.length,
-                itemBuilder: (_, idx) =>
-                    _PurohitDirectoryCard(purohit: filtered[idx]),
+                itemBuilder: (_, idx) => _PurohitDirectoryCard(
+                  purohit: filtered[idx],
+                  peerReviewMode: widget.peerReviewMode,
+                ),
               );
             },
           ),
@@ -152,7 +155,37 @@ class _PurohitDirectoryScreenState extends State<PurohitDirectoryScreen> {
 
 class _PurohitDirectoryCard extends StatelessWidget {
   final PurohitProfile purohit;
-  const _PurohitDirectoryCard({required this.purohit});
+  final bool peerReviewMode;
+  const _PurohitDirectoryCard({
+    required this.purohit,
+    this.peerReviewMode = false,
+  });
+
+  Future<void> _promptDirectPeerReview(
+    BuildContext context,
+    PurohitProfile target,
+  ) async {
+    final langSvc = context.read<PurohitLangService>();
+    final svc = context.read<PurohitSevaService>();
+    final res = await showRatingDialog(
+      context,
+      title: '${langSvc.t('give_peer_review')} — ${target.name}',
+      lang: langSvc.lang,
+    );
+    if (res == null || !context.mounted) return;
+    final ok = await svc.submitDirectPeerReview(
+      toPurohitUid: target.uid,
+      stars: res.stars,
+      text: res.text,
+    );
+    if (!context.mounted) return;
+    final msg = ok
+        ? langSvc.t('peer_review_saved')
+        : (svc.error == 'ALREADY_REVIEWED'
+            ? langSvc.t('already_reviewed_peer')
+            : (svc.error ?? 'Could not submit review.'));
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -237,6 +270,12 @@ class _PurohitDirectoryCard extends StatelessWidget {
                         : '★ New',
                     color: Colors.amber.shade800,
                   ),
+                  if (purohit.peerRatingCount > 0)
+                    StatusPill(
+                      label:
+                          '${langSvc.t('peer_rating_label')} ★ ${purohit.peerAvgRating.toStringAsFixed(1)} (${purohit.peerRatingCount})',
+                      color: Colors.deepPurple,
+                    ),
                   StatusPill(
                     label: '${purohit.jobsDone} jobs',
                     color: primary,
@@ -264,7 +303,20 @@ class _PurohitDirectoryCard extends StatelessWidget {
                   ),
                 ],
               ),
-              if (purohit.phone.isNotEmpty) ...[
+              if (peerReviewMode &&
+                  svc.isApprovedPurohit &&
+                  purohit.uid != svc.uid) ...[
+                const SizedBox(height: 10),
+                SizedBox(
+                  width: double.infinity,
+                  child: OutlinedButton.icon(
+                    onPressed: () => _promptDirectPeerReview(context, purohit),
+                    icon: Icon(Icons.star_rate_rounded,
+                        size: 18, color: Colors.amber.shade800),
+                    label: Text(langSvc.t('give_peer_review')),
+                  ),
+                ),
+              ] else if (purohit.phone.isNotEmpty) ...[
                 const SizedBox(height: 10),
                 Row(
                   children: [
@@ -368,8 +420,21 @@ class _PurohitDirectoryCard extends StatelessWidget {
                   .toList(),
             ),
             const SizedBox(height: 14),
-            const Text('Reviews',
-                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
+            Row(
+              children: [
+                const Expanded(
+                  child: Text('Reviews',
+                      style:
+                          TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
+                ),
+                if (svc.isApprovedPurohit && p.uid != svc.uid)
+                  ElevatedButton.icon(
+                    onPressed: () => _promptDirectPeerReview(context, p),
+                    icon: const Icon(Icons.star_rate_rounded, size: 17),
+                    label: Text(langSvc.t('give_peer_review')),
+                  ),
+              ],
+            ),
             const SizedBox(height: 6),
             StreamBuilder<List<PurohitReview>>(
               stream: svc.streamReviewsForPurohit(p.uid),

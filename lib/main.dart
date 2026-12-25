@@ -66,10 +66,14 @@ void main() async {
       displayName: authService.displayName,
       photoUrl: authService.photoUrl,
     );
+    scriptureService.setAdminAccess(purohitSevaService.isAdmin);
   }
 
   syncAuthUser();
   authService.addListener(syncAuthUser);
+  purohitSevaService.addListener(() {
+    scriptureService.setAdminAccess(purohitSevaService.isAdmin);
+  });
 
   stotraService.init(); // Load async, show loading state
   scriptureService.init(); // Load async

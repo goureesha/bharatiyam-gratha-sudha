@@ -7,6 +7,7 @@ import '../models/purohit_models.dart';
 import '../services/purohit_seva_service.dart';
 import '../utils/contact_launcher.dart';
 import '../widgets/purohit_common_widgets.dart';
+import 'purohit_directory_screen.dart';
 
 class PeerContractsScreen extends StatefulWidget {
   const PeerContractsScreen({super.key});
@@ -22,7 +23,10 @@ class _PeerContractsScreenState extends State<PeerContractsScreen>
   @override
   void initState() {
     super.initState();
-    _tabCtrl = TabController(length: 2, vsync: this);
+    _tabCtrl = TabController(length: 3, vsync: this);
+    _tabCtrl.addListener(() {
+      if (mounted) setState(() {});
+    });
   }
 
   @override
@@ -44,9 +48,10 @@ class _PeerContractsScreenState extends State<PeerContractsScreen>
         children: [
           TabBar(
             controller: _tabCtrl,
-            tabs: const [
-              Tab(text: 'Open Requests'),
-              Tab(text: 'My Posted'),
+            tabs: [
+              const Tab(text: 'Open Requests'),
+              const Tab(text: 'My Posted'),
+              Tab(text: langSvc.t('fellow_purohits')),
             ],
           ),
           Expanded(
@@ -55,19 +60,23 @@ class _PeerContractsScreenState extends State<PeerContractsScreen>
               children: [
                 _OpenPeerRequestsTab(myUid: uid),
                 _MyPeerRequestsTab(myUid: uid),
+                const PurohitDirectoryScreen(peerReviewMode: true),
               ],
             ),
           ),
         ],
       ),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => Navigator.push(
-          context,
-          MaterialPageRoute(builder: (_) => const PostPeerRequestScreen()),
-        ),
-        icon: const Icon(Icons.add_rounded),
-        label: Text(langSvc.t('post_peer_request')),
-      ),
+      floatingActionButton: _tabCtrl.index == 2
+          ? null
+          : FloatingActionButton.extended(
+              onPressed: () => Navigator.push(
+                context,
+                MaterialPageRoute(
+                    builder: (_) => const PostPeerRequestScreen()),
+              ),
+              icon: const Icon(Icons.add_rounded),
+              label: Text(langSvc.t('post_peer_request')),
+            ),
     );
   }
 }
@@ -401,6 +410,41 @@ class _PeerRequestDetailScreenState extends State<PeerRequestDetailScreen> {
                     const SizedBox(height: 6),
                     Text(req.notes),
                   ],
+                  if (!widget.isPoster &&
+                      svc.isApprovedPurohit &&
+                      req.posterUid != svc.uid) ...[
+                    const SizedBox(height: 10),
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: OutlinedButton.icon(
+                        onPressed: () async {
+                          final r = await showRatingDialog(
+                            context,
+                            title:
+                                '${langSvc.t('give_peer_review')} — ${req.posterName}',
+                            lang: lang,
+                          );
+                          if (r == null || !context.mounted) return;
+                          final ok = await svc.submitDirectPeerReview(
+                            toPurohitUid: req.posterUid,
+                            stars: r.stars,
+                            text: r.text,
+                          );
+                          if (!context.mounted) return;
+                          final msg = ok
+                              ? langSvc.t('peer_review_saved')
+                              : (svc.error == 'ALREADY_REVIEWED'
+                                  ? langSvc.t('already_reviewed_peer')
+                                  : (svc.error ?? 'Could not submit review.'));
+                          ScaffoldMessenger.of(context)
+                              .showSnackBar(SnackBar(content: Text(msg)));
+                        },
+                        icon: Icon(Icons.star_rate_rounded,
+                            size: 17, color: Colors.amber.shade800),
+                        label: Text(langSvc.t('give_peer_review')),
+                      ),
+                    ),
+                  ],
                 ],
               ),
             ),
@@ -715,22 +759,55 @@ class _ResponderTileForPosterState extends State<_ResponderTileForPoster> {
             ],
             const SizedBox(height: 10),
             if (r.status == 'interested' && widget.req.isOpen)
-              ElevatedButton.icon(
-                onPressed: () async {
-                  final ok = await svc.approvePeerResponder(
-                    req: widget.req,
-                    responder: r,
-                  );
-                  if (ok) {
-                    _fetchPhone();
-                  } else if (context.mounted && svc.error != null) {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text(svc.error!)),
-                    );
-                  }
-                },
-                icon: const Icon(Icons.verified_user_outlined, size: 18),
-                label: Text(langSvc.t('approve_purohit')),
+              Wrap(
+                spacing: 8,
+                runSpacing: 6,
+                children: [
+                  ElevatedButton.icon(
+                    onPressed: () async {
+                      final ok = await svc.approvePeerResponder(
+                        req: widget.req,
+                        responder: r,
+                      );
+                      if (ok) {
+                        _fetchPhone();
+                      } else if (context.mounted && svc.error != null) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(content: Text(svc.error!)),
+                        );
+                      }
+                    },
+                    icon: const Icon(Icons.verified_user_outlined, size: 18),
+                    label: Text(langSvc.t('approve_purohit')),
+                  ),
+                  OutlinedButton.icon(
+                    onPressed: () async {
+                      final res = await showRatingDialog(
+                        context,
+                        title:
+                            '${langSvc.t('give_peer_review')} — ${r.purohitName}',
+                        lang: widget.lang,
+                      );
+                      if (res == null || !context.mounted) return;
+                      final ok = await svc.submitDirectPeerReview(
+                        toPurohitUid: r.purohitUid,
+                        stars: res.stars,
+                        text: res.text,
+                      );
+                      if (!context.mounted) return;
+                      final msg = ok
+                          ? langSvc.t('peer_review_saved')
+                          : (svc.error == 'ALREADY_REVIEWED'
+                              ? langSvc.t('already_reviewed_peer')
+                              : (svc.error ?? 'Could not submit review.'));
+                      ScaffoldMessenger.of(context)
+                          .showSnackBar(SnackBar(content: Text(msg)));
+                    },
+                    icon: Icon(Icons.star_rate_rounded,
+                        size: 17, color: Colors.amber.shade800),
+                    label: Text(langSvc.t('give_peer_review')),
+                  ),
+                ],
               )
             else if (r.isApproved && _phone != null) ...[
               Text('Phone: $_phone',

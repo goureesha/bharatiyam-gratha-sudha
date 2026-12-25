@@ -4,6 +4,7 @@ import 'package:bharatiyam_gratha_sudha/features/purohit_seva/data/pooja_master_
 import 'package:bharatiyam_gratha_sudha/features/purohit_seva/l10n/purohit_l10n.dart';
 import 'package:bharatiyam_gratha_sudha/features/purohit_seva/models/purohit_models.dart';
 import 'package:bharatiyam_gratha_sudha/features/purohit_seva/utils/contact_launcher.dart';
+import 'package:bharatiyam_gratha_sudha/services/scripture_service.dart';
 
 void main() {
   const langs = ['kn', 'en', 'sa', 'hi', 'te', 'ta'];
@@ -146,6 +147,39 @@ void main() {
     test('normalizes 10-digit Indian phone numbers', () {
       expect(ContactLauncher.normalizeDigits('98450 12345'), '919845012345');
       expect(ContactLauncher.normalizeDigits('+91 98450-12345'), '919845012345');
+    });
+  });
+
+  group('ScriptureService hidden Granthas', () {
+    test('hides Prashna Marga and Prashna Sangraha parts from public', () {
+      expect(
+        ScriptureService.isHiddenFromPublic('grantha_prashna_marga_part1'),
+        isTrue,
+      );
+      expect(
+        ScriptureService.isHiddenFromPublic('grantha_prashna_marga_part2'),
+        isTrue,
+      );
+      expect(
+        ScriptureService.isHiddenFromPublic('grantha_prashna_sangraha_part1'),
+        isTrue,
+      );
+      expect(
+        ScriptureService.isHiddenFromPublic('grantha_prashna_sangraha_part2'),
+        isTrue,
+      );
+      expect(
+        ScriptureService.isHiddenChapterId('grantha_prashna_marga_part1_a01'),
+        isTrue,
+      );
+      expect(
+        ScriptureService.isHiddenChapterId('grantha_prashna_sangraha_part2_a17'),
+        isTrue,
+      );
+      // Prashna Upanishad and other Granthas remain public
+      expect(ScriptureService.isHiddenFromPublic('upanishad_prashna'), isFalse);
+      expect(ScriptureService.isHiddenChapterId('upanishad_prashna_ch_1'), isFalse);
+      expect(ScriptureService.isHiddenFromPublic('grantha_meru_tantram_vol1'), isFalse);
     });
   });
 }

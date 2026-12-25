@@ -719,42 +719,128 @@ class PurohitSevaService extends ChangeNotifier {
     bool markJobRated = false,
   }) async {
     if (_uid == null || _uid == toPurohitUid) return false;
+    if (type == 'peer' && !isApprovedPurohit) {
+      _error = 'Only approved purohits can submit peer reviews.';
+      notifyListeners();
+      return false;
+    }
+    _error = null;
     try {
       final reviewId = '${type}_${jobId}_$_uid';
-      final batch = _db.batch();
-      batch.set(_db.collection('reviews').doc(reviewId), {
-        'jobId': jobId,
-        'fromUid': _uid,
-        'fromName': _myProfile?.name ?? _displayName ?? 'User',
-        'toUid': toPurohitUid,
-        'stars': stars.clamp(1, 5),
-        'text': text.trim(),
-        'type': type,
-        'createdAt': FieldValue.serverTimestamp(),
+      final reviewRef = _db.collection('reviews').doc(reviewId);
+      final targetRef = _db.collection('purohit_profiles').doc(toPurohitUid);
+      final clampedStars = stars.clamp(1, 5);
+
+      final created = await _db.runTransaction<bool>((tx) async {
+        final existing = await tx.get(reviewRef);
+        if (existing.exists) return false;
+
+        tx.set(reviewRef, {
+          'jobId': jobId,
+          'fromUid': _uid,
+          'fromName': _myProfile?.name ?? _displayName ?? 'User',
+          'toUid': toPurohitUid,
+          'stars': clampedStars,
+          'text': text.trim(),
+          'type': type,
+          'createdAt': FieldValue.serverTimestamp(),
+        });
+
+        if (type == 'peer') {
+          tx.update(targetRef, {
+            'peerRatingSum': FieldValue.increment(clampedStars),
+            'peerRatingCount': FieldValue.increment(1),
+            'updatedAt': FieldValue.serverTimestamp(),
+          });
+        } else {
+          tx.update(targetRef, {
+            'ratingSum': FieldValue.increment(clampedStars),
+            'ratingCount': FieldValue.increment(1),
+            'updatedAt': FieldValue.serverTimestamp(),
+          });
+        }
+
+        if (markJobRated) {
+          tx.update(_db.collection('jobs').doc(jobId), {'rated': true});
+        }
+        return true;
       });
 
-      if (type == 'peer') {
-        batch.update(_db.collection('purohit_profiles').doc(toPurohitUid), {
-          'peerRatingSum': FieldValue.increment(stars.clamp(1, 5)),
-          'peerRatingCount': FieldValue.increment(1),
-          'updatedAt': FieldValue.serverTimestamp(),
-        });
-      } else {
-        batch.update(_db.collection('purohit_profiles').doc(toPurohitUid), {
-          'ratingSum': FieldValue.increment(stars.clamp(1, 5)),
-          'ratingCount': FieldValue.increment(1),
-          'updatedAt': FieldValue.serverTimestamp(),
-        });
+      if (!created) {
+        _error = 'You have already submitted a review for this.';
+        notifyListeners();
+        return false;
       }
-
-      if (markJobRated) {
-        batch.update(_db.collection('jobs').doc(jobId), {'rated': true});
-      }
-
-      await batch.commit();
       return true;
     } catch (e) {
       _error = 'Failed to submit rating: $e';
+      notifyListeners();
+      return false;
+    }
+  }
+
+  /// Allows any approved purohit to directly review another purohit
+  /// without needing a completed job (limited to 1 direct review per pair).
+  Future<bool> submitDirectPeerReview({
+    required String toPurohitUid,
+    required int stars,
+    required String text,
+  }) async {
+    if (_uid == null || _uid == toPurohitUid) return false;
+    if (!isApprovedPurohit) {
+      _error = 'Only approved purohits can submit peer reviews.';
+      notifyListeners();
+      return false;
+    }
+    _error = null;
+    try {
+      final reviewId = 'peer_direct_${toPurohitUid}_$_uid';
+      final reviewRef = _db.collection('reviews').doc(reviewId);
+      final targetRef = _db.collection('purohit_profiles').doc(toPurohitUid);
+      final clampedStars = stars.clamp(1, 5);
+      final reviewerName = _myProfile?.name ?? _displayName ?? 'Purohit';
+
+      final created = await _db.runTransaction<bool>((tx) async {
+        final existing = await tx.get(reviewRef);
+        if (existing.exists) return false;
+
+        tx.set(reviewRef, {
+          'jobId': 'DIRECT',
+          'fromUid': _uid,
+          'fromName': reviewerName,
+          'toUid': toPurohitUid,
+          'stars': clampedStars,
+          'text': text.trim(),
+          'type': 'peer',
+          'createdAt': FieldValue.serverTimestamp(),
+        });
+
+        tx.update(targetRef, {
+          'peerRatingSum': FieldValue.increment(clampedStars),
+          'peerRatingCount': FieldValue.increment(1),
+          'updatedAt': FieldValue.serverTimestamp(),
+        });
+        return true;
+      });
+
+      if (!created) {
+        _error = 'ALREADY_REVIEWED';
+        notifyListeners();
+        return false;
+      }
+
+      unawaited(sendInboxItem(
+        toUid: toPurohitUid,
+        title: 'New Peer Review ($clampedStars★)',
+        body: text.trim().isNotEmpty
+            ? '$reviewerName rated you $clampedStars★: "${text.trim()}"'
+            : '$reviewerName gave you a $clampedStars★ peer review.',
+        type: 'peer_review',
+        refId: reviewId,
+      ));
+      return true;
+    } catch (e) {
+      _error = 'Failed to submit peer review: $e';
       notifyListeners();
       return false;
     }
