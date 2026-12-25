@@ -15,6 +15,9 @@ import 'veda_browser_screen.dart';
 import 'scriptures_list_screen.dart';
 import 'svara_category_screen.dart';
 import 'collection_browser_screen.dart';
+import '../features/purohit_seva/l10n/purohit_l10n.dart';
+import '../features/purohit_seva/screens/purohit_seva_hub_screen.dart';
+import '../features/purohit_seva/services/purohit_seva_service.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -200,6 +203,120 @@ class _HomeBody extends StatelessWidget {
                     '${context.watch<BookmarkService>().count}', 'ಉಳಿಸಿದ'),
               ],
             ),
+          ),
+        ),
+
+        // Purohit Seva Marketplace Entry Card
+        SliverToBoxAdapter(
+          child: Consumer2<PurohitSevaService, PurohitLangService>(
+            builder: (context, purohitSvc, langSvc, _) {
+              final primary = Theme.of(context).colorScheme.primary;
+              final secondary = Theme.of(context).colorScheme.secondary;
+              return Padding(
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+                child: Material(
+                  borderRadius: BorderRadius.circular(18),
+                  elevation: 3,
+                  shadowColor: primary.withOpacity(0.25),
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(18),
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => const PurohitSevaHubScreen(),
+                      ),
+                    ),
+                    child: Container(
+                      padding: const EdgeInsets.all(16),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(18),
+                        gradient: LinearGradient(
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                          colors: isDark
+                              ? [
+                                  const Color(0xFF2B133D),
+                                  const Color(0xFF4A192C),
+                                ]
+                              : [primary, secondary],
+                        ),
+                      ),
+                      child: Row(
+                        children: [
+                          Container(
+                            width: 48,
+                            height: 48,
+                            decoration: BoxDecoration(
+                              color: Colors.white.withOpacity(0.18),
+                              shape: BoxShape.circle,
+                            ),
+                            child: const Center(
+                              child: Text('🪔', style: TextStyle(fontSize: 24)),
+                            ),
+                          ),
+                          const SizedBox(width: 14),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  children: [
+                                    Expanded(
+                                      child: Text(
+                                        '${langSvc.t('app_title')} · Purohit Seva',
+                                        style: const TextStyle(
+                                          color: Colors.white,
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                    ),
+                                    if (purohitSvc.unreadInboxCount > 0)
+                                      Container(
+                                        padding: const EdgeInsets.symmetric(
+                                            horizontal: 8, vertical: 2),
+                                        decoration: BoxDecoration(
+                                          color: Colors.amber,
+                                          borderRadius:
+                                              BorderRadius.circular(12),
+                                        ),
+                                        child: Text(
+                                          '${purohitSvc.unreadInboxCount} new',
+                                          style: const TextStyle(
+                                            color: Colors.black,
+                                            fontSize: 11,
+                                            fontWeight: FontWeight.bold,
+                                          ),
+                                        ),
+                                      ),
+                                  ],
+                                ),
+                                const SizedBox(height: 3),
+                                Text(
+                                  langSvc.t('app_subtitle'),
+                                  style: TextStyle(
+                                    color: Colors.white.withOpacity(0.9),
+                                    fontSize: 12,
+                                  ),
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ],
+                            ),
+                          ),
+                          const SizedBox(width: 6),
+                          const Icon(
+                            Icons.arrow_forward_ios_rounded,
+                            color: Colors.white,
+                            size: 16,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              );
+            },
           ),
         ),
 

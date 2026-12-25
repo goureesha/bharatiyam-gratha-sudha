@@ -22,6 +22,25 @@ if (flutterVersionName == null) {
     flutterVersionName = "1.0.0"
 }
 
+// Permanent release signing config (loaded from android/key.properties or CI env vars)
+def keystoreProperties = new Properties()
+def keystorePropertiesFile = rootProject.file("key.properties")
+if (keystorePropertiesFile.exists()) {
+    keystorePropertiesFile.withReader("UTF-8") { reader ->
+        keystoreProperties.load(reader)
+    }
+}
+
+def releaseStoreFilePath = System.getenv("ANDROID_KEYSTORE_PATH") ?: keystoreProperties.getProperty("storeFile")
+def releaseStorePassword = System.getenv("ANDROID_KEYSTORE_PASSWORD") ?: keystoreProperties.getProperty("storePassword")
+def releaseKeyAlias = System.getenv("ANDROID_KEY_ALIAS") ?: keystoreProperties.getProperty("keyAlias")
+def releaseKeyPassword = System.getenv("ANDROID_KEY_PASSWORD") ?: keystoreProperties.getProperty("keyPassword")
+def hasReleaseKeystore = releaseStoreFilePath != null && !releaseStoreFilePath.trim().isEmpty() &&
+        releaseStorePassword != null && !releaseStorePassword.trim().isEmpty() &&
+        releaseKeyAlias != null && !releaseKeyAlias.trim().isEmpty() &&
+        releaseKeyPassword != null && !releaseKeyPassword.trim().isEmpty() &&
+        file(releaseStoreFilePath).exists()
+
 android {
     namespace = "com.bharatiyam.granthasudha"
     compileSdk = 34
@@ -45,9 +64,25 @@ android {
         multiDexEnabled true
     }
 
+    signingConfigs {
+        if (hasReleaseKeystore) {
+            release {
+                storeFile file(releaseStoreFilePath)
+                storePassword releaseStorePassword
+                keyAlias releaseKeyAlias
+                keyPassword releaseKeyPassword
+            }
+        }
+    }
+
     buildTypes {
         release {
-            signingConfig = signingConfigs.debug
+            if (hasReleaseKeystore) {
+                signingConfig = signingConfigs.release
+            } else {
+                logger.warn("⚠️ Release keystore not configured (android/key.properties or ANDROID_KEYSTORE_* env vars missing). Falling back to debug keystore — SHA-1 may change across builds!")
+                signingConfig = signingConfigs.debug
+            }
         }
     }
 }

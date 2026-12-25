@@ -2,50 +2,406 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // ── Categories: anyone can read ──
+    // ── Existing Library Collections ───────────────────────────────────────
     match /categories/{categoryId} {
       allow read: if true;
       allow write: if isAdmin();
     }
 
-    // ── Books: anyone can read ──
     match /books/{bookId} {
       allow read: if true;
       allow write: if isAdmin();
     }
 
-    // ── Chapters: anyone can read ──
     match /chapters/{chapterId} {
       allow read: if true;
       allow write: if isAdmin();
     }
 
-    // ── Shlokas: anyone can read ──
     match /shlokas/{shlokaId} {
       allow read: if true;
       allow write: if isAdmin();
     }
 
-    // ── Config: anyone can read content version ──
+    // ── Config: readable by everyone; writable only by admins ─────────────
     match /config/{configId} {
       allow read: if true;
       allow write: if isAdmin();
     }
 
-    // ── Users: users can read/write their own doc; admins can monitor all users ──
-    match /users/{userId} {
-      allow read: if isAdmin() || (request.auth != null && request.auth.uid == userId);
-      allow write: if request.auth != null && request.auth.uid == userId;
+    // ── Admins: readable by self or any admin; writable only by super admin
+    match /admins/{adminUid} {
+      allow read: if isAuthenticated() && (request.auth.uid == adminUid || isAdmin());
+      allow write: if isSuperAdmin();
     }
 
-    // ── Helper functions ──
+    // ── Approved Purohits (keyed by lowercase Gmail) ──────────────────────
+    match /approved_purohits/{emailLower} {
+      allow read: if isAdmin() || (hasEmail() && authEmail() == emailLower);
+      allow write: if isAdmin();
+    }
+
+    // ── Users ─────────────────────────────────────────────────────────────
+    match /users/{userId} {
+      allow read: if isAdmin() || (isAuthenticated() && request.auth.uid == userId);
+      allow create: if isAuthenticated()
+        && request.auth.uid == userId
+        && request.resource.data.get('status', 'active') == 'active';
+      allow update: if isAdmin() || (
+        isAuthenticated()
+        && request.auth.uid == userId
+        && resource.data.get('status', 'active') != 'blocked'
+        && request.resource.data.get('status', 'active') == resource.data.get('status', 'active')
+      );
+      allow delete: if isAdmin() || (isAuthenticated() && request.auth.uid == userId);
+    }
+
+    // ── Purohit Profiles ──────────────────────────────────────────────────
+    match /purohit_profiles/{purohitUid} {
+      allow read: if isAuthenticated();
+
+      allow create: if isAdmin() || (
+        isAuthenticated()
+        && request.auth.uid == purohitUid
+        && isNotBlocked()
+        && validWorkDistricts(request.resource.data)
+        && request.resource.data.get('ratingSum', 0) == 0
+        && request.resource.data.get('ratingCount', 0) == 0
+        && request.resource.data.get('jobsDone', 0) == 0
+        && request.resource.data.get('cancellations', 0) == 0
+        && request.resource.data.get('peerRatingSum', 0) == 0
+        && request.resource.data.get('peerRatingCount', 0) == 0
+        && (
+          request.resource.data.get('status', 'pending') == 'pending'
+          || (request.resource.data.get('status', 'pending') == 'active' && isApprovedPurohit())
+        )
+      );
+
+      allow update: if isAdmin()
+        || (
+          // Purohit updating own profile fields (cannot tamper with ranking stats)
+          isAuthenticated()
+          && request.auth.uid == purohitUid
+          && isNotBlocked()
+          && validWorkDistricts(request.resource.data)
+          && request.resource.data.get('ratingSum', 0) == resource.data.get('ratingSum', 0)
+          && request.resource.data.get('ratingCount', 0) == resource.data.get('ratingCount', 0)
+          && request.resource.data.get('jobsDone', 0) == resource.data.get('jobsDone', 0)
+          && request.resource.data.get('cancellations', 0) == resource.data.get('cancellations', 0)
+          && request.resource.data.get('peerRatingSum', 0) == resource.data.get('peerRatingSum', 0)
+          && request.resource.data.get('peerRatingCount', 0) == resource.data.get('peerRatingCount', 0)
+          && (
+            request.resource.data.get('status', 'pending') == resource.data.get('status', 'pending')
+            || (resource.data.get('status', 'pending') == 'pending'
+                && request.resource.data.get('status', 'pending') == 'active'
+                && isApprovedPurohit())
+          )
+        )
+        || (
+          // Rule-checked stat increment by another signed-in user (job completion/cancel/review)
+          isAuthenticated()
+          && request.auth.uid != purohitUid
+          && isNotBlocked()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'jobsDone', 'cancellations', 'ratingSum', 'ratingCount',
+            'peerRatingSum', 'peerRatingCount', 'updatedAt'
+          ])
+          && deltaInRange(request.resource.data.get('jobsDone', 0), resource.data.get('jobsDone', 0), 0, 1)
+          && deltaInRange(request.resource.data.get('cancellations', 0), resource.data.get('cancellations', 0), 0, 1)
+          && deltaInRange(request.resource.data.get('ratingCount', 0), resource.data.get('ratingCount', 0), 0, 1)
+          && deltaInRange(request.resource.data.get('ratingSum', 0), resource.data.get('ratingSum', 0), 0, 5)
+          && deltaInRange(request.resource.data.get('peerRatingCount', 0), resource.data.get('peerRatingCount', 0), 0, 1)
+          && deltaInRange(request.resource.data.get('peerRatingSum', 0), resource.data.get('peerRatingSum', 0), 0, 5)
+        );
+
+      allow delete: if isAdmin() || (isAuthenticated() && request.auth.uid == purohitUid);
+    }
+
+    // ── Client Jobs (Public Metadata) ─────────────────────────────────────
+    match /jobs/{jobId} {
+      allow read: if isAuthenticated();
+
+      // Max 1 open job per client enforced via users/{uid}.openJobId
+      allow create: if isAuthenticated()
+        && isNotBlocked()
+        && request.resource.data.clientUid == request.auth.uid
+        && request.resource.data.status == 'open'
+        && request.resource.data.get('notes', '').size() <= 800
+        && request.resource.data.get('otherText', '').size() <= 120
+        && request.resource.data.get('town', '').size() <= 120
+        && userHasNoOpenJob()
+        && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.openJobId == jobId;
+
+      allow update: if isAdmin() || (
+        isAuthenticated()
+        && resource.data.clientUid == request.auth.uid
+        && request.resource.data.clientUid == resource.data.clientUid
+        && request.resource.data.get('notes', '').size() <= 800
+      );
+
+      allow delete: if isAdmin();
+
+      // Purohit Call / WhatsApp contact log on a job
+      match /contacts/{purohitUid} {
+        allow read: if isAdmin()
+          || (isAuthenticated() && request.auth.uid == purohitUid)
+          || (isAuthenticated() && get(/databases/$(database)/documents/jobs/$(jobId)).data.clientUid == request.auth.uid);
+
+        allow create, update: if isApprovedPurohit()
+          && request.auth.uid == purohitUid
+          && get(/databases/$(database)/documents/jobs/$(jobId)).data.status == 'open'
+          && purohitCoversJob(get(/databases/$(database)/documents/jobs/$(jobId)).data);
+
+        allow delete: if isAdmin();
+      }
+    }
+
+    // ── Client Jobs Private Details (Phone, Address) ──────────────────────
+    match /jobs_private/{jobId} {
+      allow read: if isAdmin()
+        || (isAuthenticated() && resource.data.clientUid == request.auth.uid)
+        || (
+          isApprovedPurohit()
+          && get(/databases/$(database)/documents/jobs/$(jobId)).data.status == 'open'
+          && request.time < resource.data.deleteAfter
+          && purohitCoversJob(get(/databases/$(database)/documents/jobs/$(jobId)).data)
+        );
+
+      allow create: if isAuthenticated()
+        && isNotBlocked()
+        && request.resource.data.clientUid == request.auth.uid
+        && getAfter(/databases/$(database)/documents/jobs/$(jobId)).data.clientUid == request.auth.uid
+        && request.resource.data.phone.size() >= 10
+        && request.resource.data.phone.size() <= 20;
+
+      allow update, delete: if isAdmin()
+        || (isAuthenticated() && resource.data.clientUid == request.auth.uid);
+    }
+
+    // ── Reviews (Client & Peer) ───────────────────────────────────────────
+    match /reviews/{reviewId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated()
+        && isNotBlocked()
+        && request.resource.data.fromUid == request.auth.uid
+        && request.resource.data.toUid != request.auth.uid
+        && request.resource.data.stars >= 1
+        && request.resource.data.stars <= 5
+        && request.resource.data.get('text', '').size() <= 600;
+      allow update, delete: if isAdmin();
+    }
+
+    // ── Client Flags (HIDDEN from clients! Readable ONLY by approved purohits & admin)
+    match /client_flags/{flagId} {
+      allow read: if isAdmin() || isApprovedPurohit();
+      allow create: if isApprovedPurohit()
+        && request.resource.data.byPurohitUid == request.auth.uid
+        && request.resource.data.removed == false
+        && request.resource.data.get('note', '').size() <= 400
+        && flagId == request.resource.data.jobId + '_' + request.auth.uid
+        && exists(/databases/$(database)/documents/jobs/$(request.resource.data.jobId)/contacts/$(request.auth.uid));
+      allow update, delete: if isAdmin();
+    }
+
+    // ── Directory Phone View Rate Limit (max 30/day) & Contact Logs ───────
+    match /directory_views/{viewId} {
+      allow read: if isAdmin()
+        || (isAuthenticated() && viewId.matches('^' + request.auth.uid + '_[0-9]{8}$'));
+      allow create, update: if isAuthenticated()
+        && isNotBlocked()
+        && viewId.matches('^' + request.auth.uid + '_[0-9]{8}$')
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.count >= 1
+        && request.resource.data.count <= 30;
+      allow delete: if isAdmin();
+    }
+
+    match /directory_contacts/{contactId} {
+      allow read: if isAdmin()
+        || (isAuthenticated() && (resource.data.clientUid == request.auth.uid || resource.data.purohitUid == request.auth.uid));
+      allow create: if isAuthenticated()
+        && isNotBlocked()
+        && request.resource.data.clientUid == request.auth.uid;
+      allow update, delete: if isAdmin();
+    }
+
+    // ── Shared Availability Calendar (Approved Purohits Only) ─────────────
+    match /availability/{slotId} {
+      allow read: if isAdmin() || isApprovedPurohit();
+      allow create: if isAdmin()
+        || (isApprovedPurohit() && request.resource.data.purohitUid == request.auth.uid);
+      allow update, delete: if isAdmin()
+        || (isApprovedPurohit() && resource.data.purohitUid == request.auth.uid);
+    }
+
+    // ── Purohit-to-Purohit Peer Requests (No limit per purohit) ───────────
+    match /peer_requests/{reqId} {
+      allow read: if isAdmin() || isApprovedPurohit();
+
+      allow create: if isApprovedPurohit()
+        && request.resource.data.posterUid == request.auth.uid
+        && request.resource.data.status == 'open'
+        && request.resource.data.positions >= 1
+        && request.resource.data.positions <= 30
+        && request.resource.data.approvedCount == 0
+        && request.resource.data.get('notes', '').size() <= 1000;
+
+      allow update: if isAdmin()
+        || (isApprovedPurohit() && resource.data.posterUid == request.auth.uid);
+
+      allow delete: if isAdmin()
+        || (isApprovedPurohit() && resource.data.posterUid == request.auth.uid);
+
+      // Poster's phone: readable ONLY by poster, admin, or an APPROVED responder
+      match /private/{docId} {
+        allow read: if isAdmin()
+          || (isApprovedPurohit() && get(/databases/$(database)/documents/peer_requests/$(reqId)).data.posterUid == request.auth.uid)
+          || (
+            isApprovedPurohit()
+            && exists(/databases/$(database)/documents/peer_requests/$(reqId)/responses/$(request.auth.uid))
+            && get(/databases/$(database)/documents/peer_requests/$(reqId)/responses/$(request.auth.uid)).data.status == 'approved'
+          );
+
+        allow create: if isApprovedPurohit()
+          && request.resource.data.posterUid == request.auth.uid
+          && getAfter(/databases/$(database)/documents/peer_requests/$(reqId)).data.posterUid == request.auth.uid;
+
+        allow update, delete: if isAdmin()
+          || (isApprovedPurohit() && resource.data.posterUid == request.auth.uid);
+      }
+
+      // Interested / Approved Purohit Responses
+      match /responses/{responderUid} {
+        allow read: if isAdmin()
+          || (isApprovedPurohit() && request.auth.uid == responderUid)
+          || (isApprovedPurohit() && get(/databases/$(database)/documents/peer_requests/$(reqId)).data.posterUid == request.auth.uid);
+
+        allow create: if isApprovedPurohit()
+          && request.auth.uid == responderUid
+          && request.resource.data.purohitUid == request.auth.uid
+          && request.resource.data.status == 'interested'
+          && get(/databases/$(database)/documents/peer_requests/$(reqId)).data.status == 'open'
+          && get(/databases/$(database)/documents/peer_requests/$(reqId)).data.posterUid != request.auth.uid;
+
+        allow update: if isAdmin()
+          || (isApprovedPurohit()
+              && get(/databases/$(database)/documents/peer_requests/$(reqId)).data.posterUid == request.auth.uid
+              && request.resource.data.status in ['approved', 'not_selected'])
+          || (isApprovedPurohit()
+              && request.auth.uid == responderUid
+              && request.resource.data.status == 'withdrawn');
+
+        allow delete: if isAdmin() || (isApprovedPurohit() && request.auth.uid == responderUid);
+
+        // Responder's phone: readable by poster ONLY AFTER status == 'approved'
+        match /contact/{docId} {
+          allow read: if isAdmin()
+            || (isApprovedPurohit() && request.auth.uid == responderUid)
+            || (
+              isApprovedPurohit()
+              && get(/databases/$(database)/documents/peer_requests/$(reqId)).data.posterUid == request.auth.uid
+              && get(/databases/$(database)/documents/peer_requests/$(reqId)/responses/$(responderUid)).data.status == 'approved'
+            );
+
+          allow create, update, delete: if isAdmin()
+            || (isApprovedPurohit() && request.auth.uid == responderUid);
+        }
+      }
+    }
+
+    // ── In-App Notifications Inbox (Spark-friendly) ───────────────────────
+    match /inbox/{userId} {
+      allow read, write: if isAdmin() || (isAuthenticated() && request.auth.uid == userId);
+
+      match /items/{itemId} {
+        allow read, update, delete: if isAdmin() || (isAuthenticated() && request.auth.uid == userId);
+        allow create: if isAuthenticated()
+          && isNotBlocked()
+          && request.resource.data.get('title', '').size() <= 160
+          && request.resource.data.get('body', '').size() <= 500;
+      }
+    }
+
+    match /inbox_meta/{userId} {
+      allow read: if isAdmin() || (isAuthenticated() && request.auth.uid == userId);
+      allow create, update: if isAuthenticated() && isNotBlocked();
+      allow delete: if isAdmin() || (isAuthenticated() && request.auth.uid == userId);
+    }
+
+    // ── Admin Audit Log (immutable; 90-day cleanup by super admin only) ───
+    match /audit_logs/{logId} {
+      allow read, create: if isAdmin();
+      allow update: if false;
+      allow delete: if isSuperAdmin();
+    }
+
+    // ── Helper Functions ──────────────────────────────────────────────────
     function isAuthenticated() {
       return request.auth != null;
     }
 
+    function hasEmail() {
+      return request.auth != null && request.auth.token.email != null;
+    }
+
+    function authEmail() {
+      return request.auth.token.email.lower();
+    }
+
+    function isBootstrapAdmin() {
+      return hasEmail() && authEmail() in ['goureesha@gmail.com', 'goureesh3690@gmail.com'];
+    }
+
     function isAdmin() {
-      return request.auth != null
-        && request.auth.token.email in ['goureesha@gmail.com', 'goureesh3690@gmail.com'];
+      return isBootstrapAdmin()
+        || (isAuthenticated() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+    }
+
+    function isSuperAdmin() {
+      return isBootstrapAdmin()
+        || (isAuthenticated()
+            && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+            && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.role == 'super');
+    }
+
+    function isNotBlocked() {
+      return !exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        || get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('status', 'active') != 'blocked';
+    }
+
+    function isApprovedPurohit() {
+      return hasEmail()
+        && isNotBlocked()
+        && exists(/databases/$(database)/documents/approved_purohits/$(authEmail()))
+        && get(/databases/$(database)/documents/approved_purohits/$(authEmail())).data.status == 'active';
+    }
+
+    function validWorkDistricts(data) {
+      return data.workDistricts is list
+        && data.workDistricts.size() >= 1
+        && data.workDistricts.size() <= 5
+        && data.homeDistrict is string
+        && data.homeDistrict in data.workDistricts;
+    }
+
+    function userHasNoOpenJob() {
+      return !exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        || get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('openJobId', null) == null
+        || get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('openJobId', '') == '';
+    }
+
+    function purohitCoversJob(jobData) {
+      return exists(/databases/$(database)/documents/purohit_profiles/$(request.auth.uid))
+        && (
+          (jobData.mode == 'online'
+            && get(/databases/$(database)/documents/purohit_profiles/$(request.auth.uid)).data.get('online', false) == true)
+          ||
+          (jobData.district in get(/databases/$(database)/documents/purohit_profiles/$(request.auth.uid)).data.get('workDistricts', []))
+        );
+    }
+
+    function deltaInRange(afterVal, beforeVal, minD, maxD) {
+      return (afterVal - beforeVal) >= minD && (afterVal - beforeVal) <= maxD;
     }
   }
 }

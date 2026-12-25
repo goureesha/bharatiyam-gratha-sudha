@@ -32,13 +32,41 @@ jobs:
       - name: Get dependencies
         run: flutter pub get
 
-      - name: Cache Android Debug Keystore
-        uses: actions/cache@v4
-        with:
-          path: ~/.android/debug.keystore
-          key: android-debug-keystore-v1
+      - name: Decode google-services.json (if secret configured)
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          if [ -n "$GOOGLE_SERVICES_JSON" ]; then
+            echo "$GOOGLE_SERVICES_JSON" | base64 -d > android/app/google-services.json
+            echo "✅ Decoded android/app/google-services.json"
+          else
+            echo "ℹ️ GOOGLE_SERVICES_JSON secret not set (using Dart FirebaseOptions)"
+          fi
+
+      - name: Decode Permanent Release Keystore (from GitHub Secrets)
+        id: signing
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ] && [ -n "$ANDROID_KEYSTORE_PASSWORD" ] && [ -n "$ANDROID_KEY_ALIAS" ] && [ -n "$ANDROID_KEY_PASSWORD" ]; then
+            KEYSTORE_FILE="$RUNNER_TEMP/upload-keystore.jks"
+            echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$KEYSTORE_FILE"
+            echo "ANDROID_KEYSTORE_PATH=$KEYSTORE_FILE" >> "$GITHUB_ENV"
+            echo "mode=Permanent Release Keystore" >> "$GITHUB_OUTPUT"
+            echo "✅ Permanent release keystore decoded — SHA-1 will stay identical on every build."
+          else
+            echo "mode=Temporary Debug Keystore (add ANDROID_KEYSTORE_* secrets to lock SHA-1)" >> "$GITHUB_OUTPUT"
+            echo "⚠️ Permanent keystore secrets not set yet; falling back to debug keystore."
+          fi
 
       - name: Build APK
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: flutter build apk --release
 
       - name: Print APK Signing SHA-1 / SHA-256 (for Firebase Console)
@@ -56,6 +84,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           CERT_INFO: ${{ steps.cert.outputs.info }}
+          SIGNING_MODE: ${{ steps.signing.outputs.mode }}
           COMMIT_SHA: ${{ github.sha }}
           RUN_NUMBER: ${{ github.run_number }}
           RUN_ATTEMPT: ${{ github.run_attempt }}
@@ -69,8 +98,8 @@ jobs:
           APK_NAME="bharatiyam-gratha-sudha-v${VER_NAME}-r${RUN_NUMBER}.apk"
           cp build/app/outputs/flutter-apk/app-release.apk "$APK_NAME"
 
-          printf 'Automated APK build for commit `%s` (Workflow Run #%s.%s).\n\n**App Version:** `%s`\n\n**Signing Fingerprints:**\n```\n%s\n```\n' \
-            "$COMMIT_SHA" "$RUN_NUMBER" "$RUN_ATTEMPT" "$RAW_VER" "$CERT_INFO" > release_notes.md
+          printf 'Automated APK build for commit `%s` (Workflow Run #%s.%s).\n\n**App Version:** `%s`\n**Signing Mode:** %s\n\n**Signing Fingerprints:**\n```\n%s\n```\n' \
+            "$COMMIT_SHA" "$RUN_NUMBER" "$RUN_ATTEMPT" "$RAW_VER" "$SIGNING_MODE" "$CERT_INFO" > release_notes.md
 
           gh release create "$TAG" "$APK_NAME" \
             --draft \

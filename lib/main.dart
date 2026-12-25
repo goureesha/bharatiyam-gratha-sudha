@@ -7,6 +7,8 @@ import 'services/bookmark_service.dart';
 import 'services/veda_service.dart';
 import 'services/scripture_service.dart';
 import 'services/auth_service.dart';
+import 'features/purohit_seva/l10n/purohit_l10n.dart';
+import 'features/purohit_seva/services/purohit_seva_service.dart';
 import 'theme/app_theme.dart';
 import 'screens/home_screen.dart';
 import 'screens/login_screen.dart';
@@ -44,21 +46,30 @@ void main() async {
   final vedaService = VedaService();
   final scriptureService = ScriptureService();
   final authService = AuthService();
+  final purohitLangService = PurohitLangService();
+  final purohitSevaService = PurohitSevaService();
 
   await bookmarkService.init();
   await authService.init();
-  bookmarkService.attachUser(
-    uid: authService.uid,
-    email: authService.email,
-    displayName: authService.displayName,
-  );
-  authService.addListener(() {
+  await purohitLangService.init();
+  await purohitSevaService.init();
+
+  void syncAuthUser() {
     bookmarkService.attachUser(
       uid: authService.uid,
       email: authService.email,
       displayName: authService.displayName,
     );
-  });
+    purohitSevaService.attachUser(
+      uid: authService.uid,
+      email: authService.email,
+      displayName: authService.displayName,
+      photoUrl: authService.photoUrl,
+    );
+  }
+
+  syncAuthUser();
+  authService.addListener(syncAuthUser);
 
   stotraService.init(); // Load async, show loading state
   scriptureService.init(); // Load async
@@ -71,6 +82,8 @@ void main() async {
         ChangeNotifierProvider.value(value: vedaService),
         ChangeNotifierProvider.value(value: scriptureService),
         ChangeNotifierProvider.value(value: authService),
+        ChangeNotifierProvider.value(value: purohitLangService),
+        ChangeNotifierProvider.value(value: purohitSevaService),
       ],
       child: const BharatiyamGranthaSudhaApp(),
     ),

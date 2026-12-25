@@ -41,10 +41,12 @@ jobs:
       - name: Build Web
         run: flutter build web --release --base-href "/bharatiyam-gratha-sudha/" --web-renderer html --no-tree-shake-icons --dart-define=Dart2jsOptimization=O2
 
-      - name: Copy Admin Dashboard
+      - name: Build Flutter Web Admin Dashboard
         run: |
-          mkdir -p ./build/web/admin
-          cp ./admin_dashboard/index.html ./build/web/admin/index.html
+          flutter build web -t lib/main_admin.dart --release --base-href "/bharatiyam-gratha-sudha/admin/" --web-renderer html --no-tree-shake-icons --dart-define=Dart2jsOptimization=O2 -o "$PWD/build/admin_web"
+          mkdir -p ./build/web/admin ./build/web/admin-legacy
+          cp -r ./build/admin_web/* ./build/web/admin/
+          cp ./admin_dashboard/index.html ./build/web/admin-legacy/index.html
 
       - name: Deploy to gh-pages branch
         uses: peaceiris/actions-gh-pages@v4

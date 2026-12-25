@@ -54,6 +54,7 @@ scratch/*
 /android/app/release
 *.jks
 *.keystore
+**/key.properties
 local.properties
 
 # Firebase secrets — DO NOT COMMIT
