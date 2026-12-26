@@ -17054,6 +17054,11 @@
         "id": "grantha_muhurta_chintamani_c01",
         "title": "ಪ್ರಕರಣ ೧ — ಶುಭಾಶುಭಪ್ರಕರಣಮ್ (ಪುಟಗಳು ೧-೭೦)",
         "file": "assets/data/chapters/grantha_muhurta_chintamani_c01.txt"
+      },
+      {
+        "id": "grantha_muhurta_chintamani_c02",
+        "title": "ಪ್ರಕರಣ ೨ — ನಕ್ಷತ್ರಪ್ರಕರಣಮ್ (ಪುಟಗಳು ೭೧-೧೫೩)",
+        "file": "assets/data/chapters/grantha_muhurta_chintamani_c02.txt"
       }
     ]
   }
