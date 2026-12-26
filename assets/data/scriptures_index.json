@@ -17036,5 +17036,25 @@
         "file": "assets/data/chapters/grantha_jataka_parijata_c18.txt"
       }
     ]
+  },
+  {
+    "id": "grantha_muhurta_chintamani",
+    "category": "grantha",
+    "title": "ಮುಹೂರ್ತಚಿನ್ತಾಮಣಿಃ (ಪೀಯೂಷಧಾರಾ ಸಂಸ್ಕೃತ ವ್ಯಾಖ್ಯಾನ ಮತ್ತು ಕನ್ನಡ ಅನುವಾದ ಸಹಿತ)",
+    "titleEn": "Muhurta Chintamani with Piyushadhara Commentary",
+    "subtitle": "ದೈವಜ್ಞಾನನ್ತಸುತ ಶ್ರೀರಾಮಾಚಾರ್ಯ ವಿರಚಿತ — ಶ್ರೀಮದ್ಗೋವಿನ್ದ ವಿರಚಿತ ‘ಪೀಯೂಷಧಾರಾ’ ಸಂಸ್ಕೃತ ಟೀಕಾ ಮತ್ತು ಪೂರ್ಣ ಕನ್ನಡ ಅನುವಾದ ಸಹಿತ",
+    "icon": "🕰️",
+    "chapters": [
+      {
+        "id": "grantha_muhurta_chintamani_c00",
+        "title": "ಮುಖಪುಟ, ಮಂಗಳಾಚರಣೆ ಮತ್ತು ವಿಷಯಸೂಚಿ (ಪೀಠಿಕೆ)",
+        "file": "assets/data/chapters/grantha_muhurta_chintamani_c00.txt"
+      },
+      {
+        "id": "grantha_muhurta_chintamani_c01",
+        "title": "ಪ್ರಕರಣ ೧ — ಶುಭಾಶುಭಪ್ರಕರಣಮ್ (ಪುಟಗಳು ೧-೭೦)",
+        "file": "assets/data/chapters/grantha_muhurta_chintamani_c01.txt"
+      }
+    ]
   }
 ]
