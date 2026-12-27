@@ -177,7 +177,10 @@ class _GranthaReaderScreenState extends State<GranthaReaderScreen>
       setState(() {
         _activeBook = syntheticBook;
         _activeChapterIndex = 0;
-        _blocks = GranthaContentParser.parse(raw);
+        _blocks = GranthaContentParser.parse(
+          raw,
+          chapterId: widget.initialChapterId,
+        );
         _isLoading = false;
       });
     } else {
@@ -208,7 +211,10 @@ class _GranthaReaderScreenState extends State<GranthaReaderScreen>
       }
     }
 
-    final parsed = GranthaContentParser.parse(content);
+    final parsed = GranthaContentParser.parse(
+      content,
+      chapterId: chapter.id,
+    );
     if (!mounted) return;
     setState(() {
       _blocks = parsed;

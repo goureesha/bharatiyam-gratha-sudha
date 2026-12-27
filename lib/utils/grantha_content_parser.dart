@@ -185,7 +185,10 @@ class GranthaContentParser {
         .replaceAll(_doubleBarNumberRegex, '||');
   }
 
-  static _SectionHeaderMatch? _matchHeader(String line) {
+  static _SectionHeaderMatch? _matchHeader(
+    String line, {
+    bool allowParenTippanHeader = true,
+  }) {
     final trimmed = line.trim();
     if (trimmed.isEmpty) return null;
 
@@ -247,7 +250,8 @@ class GranthaContentParser {
         : null;
 
     // Catch parenthesis-prefixed vyakhyana e.g. "(ಅಡಿಟಿಪ್ಪಣಿ:", "(ಗ್ರಂಥಕಾರರ ವಿವರಣೆ:"
-    if (matchedKind == null &&
+    if (allowParenTippanHeader &&
+        matchedKind == null &&
         hasExplicitSeparator &&
         candidateHead.startsWith('(') &&
         (candidateHead.contains('ಟಿಪ್ಪಣಿ') ||
@@ -377,7 +381,12 @@ class GranthaContentParser {
     return hasAnyDanda && avgLen <= 100;
   }
 
-  static List<GranthaBlock> parse(String rawContent) {
+  static List<GranthaBlock> parse(
+    String rawContent, {
+    String? chapterId,
+  }) {
+    final bool isMuhurtaChintamani =
+        chapterId != null && chapterId.startsWith('grantha_muhurta_chintamani');
     final cleaned = cleanText(rawContent);
     final rawLines = cleaned.split('\n');
     final List<GranthaBlock> rawBlocks = [];
@@ -435,7 +444,8 @@ class GranthaContentParser {
             kind: GranthaBlockKind.heading,
             text: lines.join('\n'),
           ));
-        } else if (_looksLikeUnlabeledVerseParagraph(lines, nextIsCommentary)) {
+        } else if (!isMuhurtaChintamani &&
+            _looksLikeUnlabeledVerseParagraph(lines, nextIsCommentary)) {
           rawBlocks.addAll(_splitLeadingHeadingsFromMoola('', lines));
         } else {
           rawBlocks.add(GranthaBlock(
@@ -470,7 +480,10 @@ class GranthaContentParser {
           }
           bool nextIsCommentary = false;
           if (k < rawLines.length) {
-            final nextMatch = _matchHeader(rawLines[k]);
+            final nextMatch = _matchHeader(
+              rawLines[k],
+              allowParenTippanHeader: !isMuhurtaChintamani,
+            );
             if (nextMatch != null && nextMatch.kind != GranthaBlockKind.moola) {
               nextIsCommentary = true;
             }
@@ -488,41 +501,46 @@ class GranthaContentParser {
         } else if (activeKind != null &&
             activeKind != GranthaBlockKind.moola &&
             buffer.isNotEmpty) {
-          // Check after blank line whether commentary ended and a fresh Sutra/Shloka begins.
-          int k = i + 1;
-          while (k < rawLines.length && rawLines[k].trim().isEmpty) {
-            k++;
-          }
-          if (k < rawLines.length) {
-            final nextTrimmed = rawLines[k].trim();
-            if (_matchHeader(nextTrimmed) == null &&
-                !_dividerRegex.hasMatch(nextTrimmed) &&
-                !_pageMarkerRegex.hasMatch(nextTrimmed) &&
-                !_isTableLine(nextTrimmed)) {
-              final peek = _peekParagraph(rawLines, k);
-              final paraLines = peek.lines;
-              final nextHdr = peek.nextHeader;
-              bool isNewSutra = false;
-              if (paraLines.isNotEmpty) {
-                if (_sutraStartRegex.hasMatch(paraLines.first) ||
-                    _sutraEndRegex.hasMatch(paraLines.last)) {
-                  isNewSutra = true;
-                } else if (nextHdr != null &&
-                    (nextHdr.kind == GranthaBlockKind.shabdartha ||
-                        nextHdr.kind == GranthaBlockKind.bhavartha)) {
-                  if (activeKind == GranthaBlockKind.shabdartha &&
-                      !paraLines.first.startsWith('•')) {
-                    isNewSutra = _looksLikeUnlabeledVerseParagraph(paraLines, true);
-                  } else if (activeKind == GranthaBlockKind.vyakhyana ||
-                      activeKind == GranthaBlockKind.bhavartha) {
-                    isNewSutra = _looksLikeUnlabeledVerseParagraph(paraLines, true);
+          // Muhurta Chintamani explicitly marks every Moola block with "ಮೂಲ ಪಠ್ಯ:";
+          // multi-paragraph Bhavartha/Piyushadhara commentaries often end paragraphs
+          // with "॥ <num> ॥" and must remain commentary rather than unlabeled sutras.
+          if (!isMuhurtaChintamani) {
+            // Check after blank line whether commentary ended and a fresh Sutra/Shloka begins.
+            int k = i + 1;
+            while (k < rawLines.length && rawLines[k].trim().isEmpty) {
+              k++;
+            }
+            if (k < rawLines.length) {
+              final nextTrimmed = rawLines[k].trim();
+              if (_matchHeader(nextTrimmed) == null &&
+                  !_dividerRegex.hasMatch(nextTrimmed) &&
+                  !_pageMarkerRegex.hasMatch(nextTrimmed) &&
+                  !_isTableLine(nextTrimmed)) {
+                final peek = _peekParagraph(rawLines, k);
+                final paraLines = peek.lines;
+                final nextHdr = peek.nextHeader;
+                bool isNewSutra = false;
+                if (paraLines.isNotEmpty) {
+                  if (_sutraStartRegex.hasMatch(paraLines.first) ||
+                      _sutraEndRegex.hasMatch(paraLines.last)) {
+                    isNewSutra = true;
+                  } else if (nextHdr != null &&
+                      (nextHdr.kind == GranthaBlockKind.shabdartha ||
+                          nextHdr.kind == GranthaBlockKind.bhavartha)) {
+                    if (activeKind == GranthaBlockKind.shabdartha &&
+                        !paraLines.first.startsWith('•')) {
+                      isNewSutra = _looksLikeUnlabeledVerseParagraph(paraLines, true);
+                    } else if (activeKind == GranthaBlockKind.vyakhyana ||
+                        activeKind == GranthaBlockKind.bhavartha) {
+                      isNewSutra = _looksLikeUnlabeledVerseParagraph(paraLines, true);
+                    }
                   }
                 }
-              }
-              if (isNewSutra) {
-                flushBuffer();
-                i = k;
-                continue;
+                if (isNewSutra) {
+                  flushBuffer();
+                  i = k;
+                  continue;
+                }
               }
             }
           }
@@ -593,6 +611,8 @@ class GranthaContentParser {
 
       // Contiguous pipe-delimited table
       if (_isTableLine(trimmed)) {
+        final GranthaBlockKind? interruptedKind =
+            isMuhurtaChintamani ? activeKind : null;
         flushBuffer();
         final List<List<String>> rows = [];
         while (i < rawLines.length) {
@@ -609,11 +629,19 @@ class GranthaContentParser {
             tableRows: rows,
           ));
         }
+        if (interruptedKind != null) {
+          activeKind = interruptedKind;
+          activeLabel = '';
+          buffer = [];
+        }
         continue;
       }
 
       // Section header line?
-      final headerMatch = _matchHeader(trimmed);
+      final headerMatch = _matchHeader(
+        trimmed,
+        allowParenTippanHeader: !isMuhurtaChintamani,
+      );
       if (headerMatch != null) {
         final bool nextIsCommentary =
             headerMatch.kind != GranthaBlockKind.moola;
@@ -669,7 +697,8 @@ class GranthaContentParser {
 
       // Split consecutive Sanskrit shlokas / sutras when a numbered verse ends (e.g. "॥ ೧ ॥")
       // so raw Purana/Gita chapters without blank lines still highlight and favorite per-shloka.
-      if ((activeKind == null || activeKind == GranthaBlockKind.moola) &&
+      if ((activeKind == GranthaBlockKind.moola ||
+              (!isMuhurtaChintamani && activeKind == null)) &&
           _numberedVerseCloseRegex.hasMatch(trimmed) &&
           !trimmed.startsWith('•') &&
           !_speakerLineRegex.hasMatch(trimmed) &&
@@ -700,6 +729,7 @@ class GranthaContentParser {
           }
           if (nb.kind == GranthaBlockKind.bhavartha ||
               nb.kind == GranthaBlockKind.vyakhyana) {
+            if (isMuhurtaChintamani && nb.text.trim().isEmpty) continue;
             final prefix = nb.label.isNotEmpty ? '${nb.label}: ' : '';
             meaningParts.add('$prefix${nb.text}');
             if (meaningParts.length >= 2) break;
