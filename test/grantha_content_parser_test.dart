@@ -184,4 +184,106 @@ void main() {
       },
     );
   });
+
+  group('GranthaContentParser - Baudhayana Prayoga Ratna Mala (no-highlight)', () {
+    test(
+      'keeps all prayoga prose, Kannada mantras with dandas/numbers, and footnotes unhighlighted as prose/heading',
+      () {
+        const sample = '''
+[ಪುಟ: ೧೯೯]
+(ಮುದ್ರಿತ ಪತ್ರ: ೯೪)
+॥ ಜಾತಕರ್ಮಪ್ರಯೋಗಃ ॥
+
+ಅನಂತರ ಮೃತ್ಯುದೇವತಾ ಆಜ್ಯಾಹುತಿಗಳನ್ನು ಹೋಮ ಮಾಡಬೇಕು.
+
+ಓಂ ಸದ್ಯಶ್ಚಕಮಾನಾಯ । ಪ್ರವೇಪಾನಾಯ ಮೃತ್ಯವೇ । ಪ್ರಾಸ್ಮಾ ಆಶಾ ಅಶೃಣ್ವನ್ । ಕಾಮೇನಾಜನಯನ್ಪುನಃ ಸ್ವಾಹಾ ॥ ಮೃತ್ಯವ ಇದಮ್ ॥ ೧ ॥
+
+ಓಂ ಹರಿಗ್ಂ ಹರನ್ತಮನುಯನ್ತಿ ದೇವಾ ವಿಶ್ವಸ್ಯಾಶಾನಂ ವೃಷಭಂ ಮತೀನಾಮ್ । ಬ್ರಹ್ಮ ಸರ್ರೂಪಮನುಮೇದಮಾಗಾದಯನಂ ಮಾ ವಿವಧೀರ್ವಿಕ್ರಮಸ್ವೋಶಂ ಮಾ ಛಿದೋ ಮೃತ್ಯೋ ಮಾ ವಧೀರ್ಮಾ ಮೇ ಬಲಂ ವಿವೃಹೋ ಮಾ ಪ್ರಮೋಷೀಃ । ಪ್ರಜಾಂ ಮಾ ಮೇ ರೀರಿಷ ಆಯುರುಗ್ರ ನೃಚಕ್ಷಸಂ ಸಾ ಹವಿಷಾ ವಿಧೇಮ ಸ್ವಾಹಾ ॥ ಮೃತ್ಯವ ಇದಮ್ ॥
+
+ಟಿಪ್ಪಣಿ: ಇಲ್ಲಿ 'ವಿವಾಹಮ್' ಎಂಬುದಕ್ಕೆ 'ರಂಭೆಯ ವಿವಾಹ' ಎಂಬುದು ಶೇಷಾರ್ಥವು.
+
+ತದನಂತರ ವ್ಯಾಹೃತಿಹೋಮವನ್ನು ಮಾಡಿ ಪಕ್ವಹೋಮವನ್ನು ಆಚರಿಸಬೇಕು.
+''';
+
+        final blocks = GranthaContentParser.parse(
+          sample,
+          chapterId: 'grantha_baudhayana_prayoga_ratna_mala_c07',
+        );
+
+        expect(blocks.where((b) => b.kind == GranthaBlockKind.moola), isEmpty);
+        expect(blocks.where((b) => b.kind == GranthaBlockKind.shabdartha), isEmpty);
+        expect(blocks.where((b) => b.kind == GranthaBlockKind.bhavartha), isEmpty);
+        expect(blocks.where((b) => b.kind == GranthaBlockKind.vyakhyana), isEmpty);
+
+        expect(
+          blocks.where((b) => b.kind == GranthaBlockKind.heading).map((b) => b.text),
+          contains('॥ ಜಾತಕರ್ಮಪ್ರಯೋಗಃ ॥'),
+        );
+
+        final proseBlocks =
+            blocks.where((b) => b.kind == GranthaBlockKind.prose).toList();
+        expect(proseBlocks.length, 5);
+        expect(proseBlocks[1].text, contains('ಮೃತ್ಯವ ಇದಮ್ ॥ ೧ ॥'));
+        expect(proseBlocks[3].label, 'ಟಿಪ್ಪಣಿ');
+        expect(proseBlocks[3].text, contains('ರಂಭೆಯ ವಿವಾಹ'));
+        expect(proseBlocks[4].label, isEmpty);
+        expect(proseBlocks[4].text, contains('ತದನಂತರ ವ್ಯಾಹೃತಿಹೋಮವನ್ನು'));
+      },
+    );
+
+    test(
+      'parses all 16 real Baudhayana Prayoga Ratna Mala chapters with zero moola highlighting and no misparsed mantra headings',
+      () {
+        for (int idx = 0; idx <= 15; idx++) {
+          final chap = idx.toString().padLeft(2, '0');
+          final chapterId = 'grantha_baudhayana_prayoga_ratna_mala_c$chap';
+          final file = File('assets/data/chapters/$chapterId.txt');
+          expect(file.existsSync(), isTrue, reason: 'Missing ${file.path}');
+
+          final blocks = GranthaContentParser.parse(
+            file.readAsStringSync(),
+            chapterId: chapterId,
+          );
+
+          expect(
+            blocks.where((b) => b.kind == GranthaBlockKind.moola),
+            isEmpty,
+            reason: 'Unexpected moola highlight in $chapterId',
+          );
+          expect(
+            blocks.where((b) => b.kind == GranthaBlockKind.shabdartha),
+            isEmpty,
+            reason: 'Unexpected shabdartha block in $chapterId',
+          );
+          expect(
+            blocks.where((b) => b.kind == GranthaBlockKind.bhavartha),
+            isEmpty,
+            reason: 'Unexpected bhavartha block in $chapterId',
+          );
+          expect(
+            blocks.where((b) => b.kind == GranthaBlockKind.vyakhyana),
+            isEmpty,
+            reason: 'Unexpected vyakhyana block in $chapterId',
+          );
+          expect(
+            blocks.where((b) => b.kind == GranthaBlockKind.prose),
+            isNotEmpty,
+            reason: 'No prose blocks parsed in $chapterId',
+          );
+          for (final h in blocks.where((b) => b.kind == GranthaBlockKind.heading)) {
+            expect(
+              h.text.contains('ಸ್ವಾಹಾ'),
+              isFalse,
+              reason: 'Mantra misparsed as heading in $chapterId: ${h.text}',
+            );
+            expect(
+              h.text.contains('ಇದಮ್'),
+              isFalse,
+              reason: 'Devata-tyaga misparsed as heading in $chapterId: ${h.text}',
+            );
+          }
+        }
+      },
+    );
+  });
 }

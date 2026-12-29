@@ -312,11 +312,12 @@ class GranthaContentParser {
     if (t.startsWith('•') || t.startsWith('-') && t.startsWith('- ')) return false;
     if (_headingBoundaryRegex.hasMatch(t)) return true;
     if (t.startsWith('ಅಥ ') && !t.contains('॥')) return true;
+    final strippedEnd = t.replaceAll(RegExp(r'''["'”’\s]+$'''), '');
     if (surroundedByBlanks &&
         t.length <= 125 &&
-        !t.endsWith('।') &&
-        !t.endsWith('॥') &&
-        !t.endsWith('.')) {
+        !strippedEnd.endsWith('।') &&
+        !strippedEnd.endsWith('॥') &&
+        !strippedEnd.endsWith('.')) {
       return true;
     }
     return false;
@@ -387,6 +388,8 @@ class GranthaContentParser {
   }) {
     final bool isMuhurtaChintamani =
         chapterId != null && chapterId.startsWith('grantha_muhurta_chintamani');
+    final bool isPrayogaRatnaMala = chapterId != null &&
+        chapterId.startsWith('grantha_baudhayana_prayoga_ratna_mala');
     final cleaned = cleanText(rawContent);
     final rawLines = cleaned.split('\n');
     final List<GranthaBlock> rawBlocks = [];
@@ -424,7 +427,8 @@ class GranthaContentParser {
         }
       } else if (lines.isNotEmpty) {
         // Infer unlabeled paragraph: bullet glossary vs heading vs verse/sutra vs prose
-        if (lines.every((l) => l.trimLeft().startsWith('•'))) {
+        if (!isPrayogaRatnaMala &&
+            lines.every((l) => l.trimLeft().startsWith('•'))) {
           rawBlocks.add(GranthaBlock(
             kind: GranthaBlockKind.shabdartha,
             label: 'ಶಬ್ದಾರ್ಥ',
@@ -445,6 +449,7 @@ class GranthaContentParser {
             text: lines.join('\n'),
           ));
         } else if (!isMuhurtaChintamani &&
+            !isPrayogaRatnaMala &&
             _looksLikeUnlabeledVerseParagraph(lines, nextIsCommentary)) {
           rawBlocks.addAll(_splitLeadingHeadingsFromMoola('', lines));
         } else {
@@ -501,6 +506,11 @@ class GranthaContentParser {
         } else if (activeKind != null &&
             activeKind != GranthaBlockKind.moola &&
             buffer.isNotEmpty) {
+          if (isPrayogaRatnaMala) {
+            flushBuffer();
+            i++;
+            continue;
+          }
           // Muhurta Chintamani explicitly marks every Moola block with "ಮೂಲ ಪಠ್ಯ:";
           // multi-paragraph Bhavartha/Piyushadhara commentaries often end paragraphs
           // with "॥ <num> ॥" and must remain commentary rather than unlabeled sutras.
@@ -638,10 +648,19 @@ class GranthaContentParser {
       }
 
       // Section header line?
-      final headerMatch = _matchHeader(
+      final rawHeaderMatch = _matchHeader(
         trimmed,
         allowParenTippanHeader: !isMuhurtaChintamani,
       );
+      final headerMatch = rawHeaderMatch == null
+          ? null
+          : (isPrayogaRatnaMala
+              ? _SectionHeaderMatch(
+                  kind: GranthaBlockKind.prose,
+                  label: rawHeaderMatch.label,
+                  trailingText: rawHeaderMatch.trailingText,
+                )
+              : rawHeaderMatch);
       if (headerMatch != null) {
         final bool nextIsCommentary =
             headerMatch.kind != GranthaBlockKind.moola;
@@ -657,7 +676,8 @@ class GranthaContentParser {
 
       // If chapter title lines directly precede a numbered sutra without a blank line
       // (e.g. "ಅಧ್ಯಾಯ ೨: ...\n॥ ೧ ॥ ಅಥ ವೈ ..."), flush the headings first.
-      if (activeKind == null &&
+      if (!isPrayogaRatnaMala &&
+          activeKind == null &&
           buffer.isNotEmpty &&
           _sutraStartRegex.hasMatch(trimmed) &&
           buffer.every((l) =>
@@ -672,7 +692,8 @@ class GranthaContentParser {
       }
 
       // If unlabeled bullet glossary lines directly follow another block without blank line, separate them.
-      if (activeKind == null &&
+      if (!isPrayogaRatnaMala &&
+          activeKind == null &&
           trimmed.startsWith('•') &&
           buffer.isNotEmpty &&
           !buffer.last.trimLeft().startsWith('•')) {
@@ -698,7 +719,9 @@ class GranthaContentParser {
       // Split consecutive Sanskrit shlokas / sutras when a numbered verse ends (e.g. "॥ ೧ ॥")
       // so raw Purana/Gita chapters without blank lines still highlight and favorite per-shloka.
       if ((activeKind == GranthaBlockKind.moola ||
-              (!isMuhurtaChintamani && activeKind == null)) &&
+              (!isMuhurtaChintamani &&
+                  !isPrayogaRatnaMala &&
+                  activeKind == null)) &&
           _numberedVerseCloseRegex.hasMatch(trimmed) &&
           !trimmed.startsWith('•') &&
           !_speakerLineRegex.hasMatch(trimmed) &&
