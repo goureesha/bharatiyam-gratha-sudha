@@ -90,7 +90,7 @@ class GranthaContentParser {
     r'^(?:ಶ್ಲೋಕ\s*(?:ಸಂಖ್ಯೆ)?\s*[:.\-–—]?\s*[0-9೦-೯\-–—,\s]*|ಮೂಲ\s*ಶ್ಲೋಕ\s*[0-9೦-೯\-–—]*)\s*[:\-–—]*\s*(.*)$',
   );
   static final RegExp _pageMarkerRegex = RegExp(
-    r'^(?:\[ಪುಟ\s*:.*\]|\((?:ಮುದ್ರಿತ\s*(?:ಪುಟ|ಪತ್ರ)|ಪುಸ್ತಕ\s*ಪುಟ|ಮೂಲ\s*ಪುಟ).*?\))$',
+    r'^(?:\[ಪುಟ\s*:[^\]]*\](?:\s*\((?:ಮುದ್ರಿತ\s*(?:ಪುಟ|ಪತ್ರ)|ಪುಸ್ತಕ\s*ಪುಟ|ಮೂಲ\s*ಪುಟ)[^)]*\))?|\((?:ಮುದ್ರಿತ\s*(?:ಪುಟ|ಪತ್ರ)|ಪುಸ್ತಕ\s*ಪುಟ|ಮೂಲ\s*ಪುಟ)[^)]*\))$',
   );
   static final RegExp _dividerRegex = RegExp(r'^[-_=~•*]{4,}$');
   static final RegExp _tableDividerRowRegex = RegExp(r'^[\|\s:\-]+$');
@@ -306,13 +306,29 @@ class GranthaContentParser {
     return rowText.split('|').map((c) => c.trim()).toList();
   }
 
-  static bool _looksLikeHeading(String line, {bool surroundedByBlanks = false}) {
+  static bool _looksLikeHeading(
+    String line, {
+    bool surroundedByBlanks = false,
+    bool isPrayogaRatnaMala = false,
+  }) {
     final t = line.trim();
     if (t.isEmpty || t.length > 140) return false;
     if (t.startsWith('•') || t.startsWith('-') && t.startsWith('- ')) return false;
     if (_headingBoundaryRegex.hasMatch(t)) return true;
-    if (t.startsWith('ಅಥ ') && !t.contains('॥')) return true;
+    if (!isPrayogaRatnaMala && t.startsWith('ಅಥ ') && !t.contains('॥')) {
+      return true;
+    }
     final strippedEnd = t.replaceAll(RegExp(r'''["'”’\s]+$'''), '');
+    if (isPrayogaRatnaMala) {
+      if (t.endsWith('-') ||
+          t.contains('॥') ||
+          t.contains('।') ||
+          t.contains('‘') ||
+          t.contains('“') ||
+          t.contains("'")) {
+        return false;
+      }
+    }
     if (surroundedByBlanks &&
         t.length <= 125 &&
         !strippedEnd.endsWith('।') &&
@@ -401,6 +417,7 @@ class GranthaContentParser {
     void flushBuffer({
       bool nextIsCommentary = false,
       bool keepMoolaActive = false,
+      bool allowHeadingInference = true,
     }) {
       if (buffer.isEmpty && activeLabel.isEmpty) {
         if (!keepMoolaActive) {
@@ -434,14 +451,24 @@ class GranthaContentParser {
             label: 'ಶಬ್ದಾರ್ಥ',
             text: lines.join('\n'),
           ));
-        } else if (lines.length == 1 &&
-            _looksLikeHeading(lines.first, surroundedByBlanks: true)) {
+        } else if (allowHeadingInference &&
+            lines.length == 1 &&
+            _looksLikeHeading(
+              lines.first,
+              surroundedByBlanks: true,
+              isPrayogaRatnaMala: isPrayogaRatnaMala,
+            )) {
           rawBlocks.add(GranthaBlock(
             kind: GranthaBlockKind.heading,
             text: lines.first,
           ));
-        } else if (lines.length <= 3 &&
-            lines.every((l) => _looksLikeHeading(l, surroundedByBlanks: true)) &&
+        } else if (allowHeadingInference &&
+            lines.length <= 3 &&
+            lines.every((l) => _looksLikeHeading(
+                  l,
+                  surroundedByBlanks: true,
+                  isPrayogaRatnaMala: isPrayogaRatnaMala,
+                )) &&
             !lines.any((l) => _endsWithVerseDandaRegex.hasMatch(l)) &&
             !lines.any((l) => _sutraStartRegex.hasMatch(l))) {
           rawBlocks.add(GranthaBlock(
@@ -571,7 +598,7 @@ class GranthaContentParser {
       }
 
       if (_pageMarkerRegex.hasMatch(trimmed)) {
-        flushBuffer();
+        flushBuffer(allowHeadingInference: !isPrayogaRatnaMala);
         rawBlocks.add(GranthaBlock(
           kind: GranthaBlockKind.pageMarker,
           text: trimmed,

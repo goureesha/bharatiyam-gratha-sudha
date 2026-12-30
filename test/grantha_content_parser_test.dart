@@ -285,5 +285,91 @@ void main() {
         }
       },
     );
+
+    test(
+      'keeps mid-paragraph page-break prose fragments unhighlighted and not promoted to centered headings',
+      () {
+        const sample = '''
+ಅಧ್ಯಾಯ ೯ — ಉಪನಯನ
+
+[ಪುಟ: ೨೧೩] (ಮುದ್ರಿತ ಪತ್ರ: ೧೦೧)
+ಪಾರಿಜಾತೇ
+[ಪುಟ: ೨೧೪] (ಮುದ್ರಿತ ಪತ್ರ: ೧೦೧ರ ಹಿಂಬದಿ)
+‘ಕುಮಾರಸ್ಯ ದ್ವಿತೀಯೇಽಬ್ದೇ...’ ಇತಿ ॥
+''';
+        final blocks = GranthaContentParser.parse(
+          sample,
+          chapterId: 'grantha_baudhayana_prayoga_ratna_mala_moola_c09',
+        );
+        expect(
+          blocks.where((b) => b.kind == GranthaBlockKind.heading).map((b) => b.text),
+          equals(['ಅಧ್ಯಾಯ ೯ — ಉಪನಯನ']),
+        );
+        expect(
+          blocks.where((b) => b.kind == GranthaBlockKind.prose).map((b) => b.text),
+          contains('ಪಾರಿಜಾತೇ'),
+        );
+      },
+    );
+
+    test(
+      'parses all 16 real Baudhayana Prayoga Ratna Mala Moola chapters with zero moola highlighting and no misparsed fragments',
+      () {
+        for (int idx = 0; idx <= 15; idx++) {
+          final chap = idx.toString().padLeft(2, '0');
+          final chapterId = 'grantha_baudhayana_prayoga_ratna_mala_moola_c$chap';
+          final file = File('assets/data/chapters/$chapterId.txt');
+          expect(file.existsSync(), isTrue, reason: 'Missing ${file.path}');
+
+          final blocks = GranthaContentParser.parse(
+            file.readAsStringSync(),
+            chapterId: chapterId,
+          );
+
+          expect(
+            blocks.where((b) => b.kind == GranthaBlockKind.moola),
+            isEmpty,
+            reason: 'Unexpected moola highlight in $chapterId',
+          );
+          expect(
+            blocks.where((b) => b.kind == GranthaBlockKind.shabdartha),
+            isEmpty,
+            reason: 'Unexpected shabdartha block in $chapterId',
+          );
+          expect(
+            blocks.where((b) => b.kind == GranthaBlockKind.bhavartha),
+            isEmpty,
+            reason: 'Unexpected bhavartha block in $chapterId',
+          );
+          expect(
+            blocks.where((b) => b.kind == GranthaBlockKind.vyakhyana),
+            isEmpty,
+            reason: 'Unexpected vyakhyana block in $chapterId',
+          );
+          expect(
+            blocks.where((b) => b.kind == GranthaBlockKind.prose),
+            isNotEmpty,
+            reason: 'No prose blocks parsed in $chapterId',
+          );
+          for (final h in blocks.where((b) => b.kind == GranthaBlockKind.heading)) {
+            expect(
+              h.text.contains('ಸ್ವಾಹಾ'),
+              isFalse,
+              reason: 'Mantra misparsed as heading in $chapterId: ${h.text}',
+            );
+            expect(
+              h.text.contains('ಪಾರಿಜಾತೇ'),
+              isFalse,
+              reason: 'Mid-page fragment misparsed as heading in $chapterId: ${h.text}',
+            );
+            expect(
+              h.text.contains('॥'),
+              isFalse,
+              reason: 'Sanskrit danda text misparsed as heading in $chapterId: ${h.text}',
+            );
+          }
+        }
+      },
+    );
   });
 }

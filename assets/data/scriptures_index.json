@@ -17206,5 +17206,95 @@
         "file": "assets/data/chapters/grantha_baudhayana_prayoga_ratna_mala_c15.txt"
       }
     ]
+  },
+  {
+    "id": "grantha_baudhayana_prayoga_ratna_mala_moola",
+    "category": "grantha",
+    "title": "ಬೌಧಾಯನೀಯ ಪ್ರಯೋಗರತ್ನಮಾಲಾ (ಮೂಲ ಸಂಸ್ಕೃತ — ಕನ್ನಡ ಲಿಪ್ಯಂತರಣ)",
+    "titleEn": "Baudhayana Prayoga Ratna Mala (Sanskrit Original in Kannada Script)",
+    "subtitle": "ಶ್ರೀ ವೇಂಕಟೇಶಭಟ್ಟ ವಿರಚಿತ ಮೂಲ ಸಂಸ್ಕೃತ ಗ್ರಂಥ (ಕನ್ನಡ ಲಿಪಿಯಲ್ಲಿ ಯಥಾವತ್ ಪಠ್ಯ) — ವೇ. ಶ್ರೀ ಸೂರಿ ರಾಮಚಂದ್ರ ಶಾಸ್ತ್ರಿ ಟಿಪ್ಪಣೀ ಸಹಿತ",
+    "icon": "📜",
+    "chapters": [
+      {
+        "id": "grantha_baudhayana_prayoga_ratna_mala_moola_c00",
+        "title": "ಮುಖಪುಟ, ಕಿಞ್ಚಿತ್ಪ್ರಾಸ್ತಾವಿಕಮ್ ಮತ್ತು ೧೦೭ ವಿಷಯಾನುಕ್ರಮಣಿಕಾ (ಪುಟಗಳು ೫-೧೨)",
+        "file": "assets/data/chapters/grantha_baudhayana_prayoga_ratna_mala_moola_c00.txt"
+      },
+      {
+        "id": "grantha_baudhayana_prayoga_ratna_mala_moola_c01",
+        "title": "ಅಧ್ಯಾಯ ೧ — ಮಂಗಳಾಚರಣ, ಸಪ್ತಪಾಕಯಜ್ಞವಿಚಾರ, ಸಂಸ್ಕಾರ, ಮಂಡಲಲಕ್ಷಣ ಮತ್ತು ಸ್ನಾನಪವನಾದಿ ಪ್ರಯೋಗ (ಪತ್ರ ೧-೧೧)",
+        "file": "assets/data/chapters/grantha_baudhayana_prayoga_ratna_mala_moola_c01.txt"
+      },
+      {
+        "id": "grantha_baudhayana_prayoga_ratna_mala_moola_c02",
+        "title": "ಅಧ್ಯಾಯ ೨ — ಪುಣ್ಯಾಹಪ್ರಯೋಗ, ಆಚಾರ್ಯವರಣ, ಉದಕಶಾಂತಿ ಮತ್ತು ಪ್ರತಿಸರಬಂಧ (ಪತ್ರ ೧೧-೧೯)",
+        "file": "assets/data/chapters/grantha_baudhayana_prayoga_ratna_mala_moola_c02.txt"
+      },
+      {
+        "id": "grantha_baudhayana_prayoga_ratna_mala_moola_c03",
+        "title": "ಅಧ್ಯಾಯ ೩ — ಸರ್ವಕರ್ಮಸಾಧಾರಣ ಅಗ್ನಿಮುಖಪ್ರಯೋಗ, ಆಪೂರ್ವಿಕವಿಧಿ ಮತ್ತು ಸರ್ವಕರ್ಮಾಂಗ ಪ್ರಾಯಶ್ಚಿತ್ತ (ಪತ್ರ ೨೦-೩೬)",
+        "file": "assets/data/chapters/grantha_baudhayana_prayoga_ratna_mala_moola_c03.txt"
+      },
+      {
+        "id": "grantha_baudhayana_prayoga_ratna_mala_moola_c04",
+        "title": "ಅಧ್ಯಾಯ ೪ — ನೈಮಿತ್ತಿಕ ಪ್ರಾಯಶ್ಚಿತ್ತಗಳು, ಸ್ಥಾಲೀಪಾಕ, ಪರ್ವನಿರ್ಣಯ ಮತ್ತು ಅನ್ವಾರಂಭಣೀಯ (ಪತ್ರ ೩೬-೪೬)",
+        "file": "assets/data/chapters/grantha_baudhayana_prayoga_ratna_mala_moola_c04.txt"
+      },
+      {
+        "id": "grantha_baudhayana_prayoga_ratna_mala_moola_c05",
+        "title": "ಅಧ್ಯಾಯ ೫ — ಗ್ರಹಶಾಂತಿ, ಗ್ರಹಪೂಜಾ ಮತ್ತು ಗ್ರಹಶಾಂತಿಸೂತ್ರ (ಪತ್ರ ೪೬-೬೨)",
+        "file": "assets/data/chapters/grantha_baudhayana_prayoga_ratna_mala_moola_c05.txt"
+      },
+      {
+        "id": "grantha_baudhayana_prayoga_ratna_mala_moola_c06",
+        "title": "ಅಧ್ಯಾಯ ೬ — ಸಂಸ್ಕಾರಕಾಂಡಾರಂಭ, ಋತುಶಾಂತಿ, ಗರ್ಭಾಧಾನ, ಪುಂಸವನ, ಸೀಮಂತ ಮತ್ತು ವಿಷ್ಣುಬಲಿ (ಪತ್ರ ೬೨-೭೮)",
+        "file": "assets/data/chapters/grantha_baudhayana_prayoga_ratna_mala_moola_c06.txt"
+      },
+      {
+        "id": "grantha_baudhayana_prayoga_ratna_mala_moola_c07",
+        "title": "ಅಧ್ಯಾಯ ೭ — ಜಾತಕರ್ಮ, ನಾಮಕರಣ, ಉಪನಿಷ್ಕ್ರಮಣ, ಅನ್ನಪ್ರಾಶನ, ಕರ್ಣವೇಧನ, ಚೌಲ ಮತ್ತು ಯಮಲಸಂಸ್ಕಾರ (ಪತ್ರ ೭೮-೮೯)",
+        "file": "assets/data/chapters/grantha_baudhayana_prayoga_ratna_mala_moola_c07.txt"
+      },
+      {
+        "id": "grantha_baudhayana_prayoga_ratna_mala_moola_c08",
+        "title": "ಅಧ್ಯಾಯ ೮ — ಗರ್ಭಾಧಾನಾದಿ ಸಮಾನತಂತ್ರಪ್ರಯೋಗ ಮತ್ತು ಅಕ್ಷರಾರಂಭವಿಧಿ (ಪತ್ರ ೮೯-೧೦೦)",
+        "file": "assets/data/chapters/grantha_baudhayana_prayoga_ratna_mala_moola_c08.txt"
+      },
+      {
+        "id": "grantha_baudhayana_prayoga_ratna_mala_moola_c09",
+        "title": "ಅಧ್ಯಾಯ ೯ — ಉಪನಯನ, ಅಗ್ನಿಕಾರ್ಯ, ಪುನರುಪನಯನ ಮತ್ತು ಉಪವೀತ ಪ್ರಾಯಶ್ಚಿತ್ತಗಳು (ಪತ್ರ ೧೦೦-೧೧೩)",
+        "file": "assets/data/chapters/grantha_baudhayana_prayoga_ratna_mala_moola_c09.txt"
+      },
+      {
+        "id": "grantha_baudhayana_prayoga_ratna_mala_moola_c10",
+        "title": "ಅಧ್ಯಾಯ ೧೦ — ಉಪಾಕರ್ಮ, ಉತ್ಸರ್ಜನ, ಮಹಾತರ್ಪಣ ಮತ್ತು ಅನಧ್ಯಾಯ ಪ್ರಕರಣ (ಪತ್ರ ೧೧೩-೧೨೪)",
+        "file": "assets/data/chapters/grantha_baudhayana_prayoga_ratna_mala_moola_c10.txt"
+      },
+      {
+        "id": "grantha_baudhayana_prayoga_ratna_mala_moola_c11",
+        "title": "ಅಧ್ಯಾಯ ೧೧ — ವೇದಾರಂಭ, ವ್ರತಸಮಾವರ್ತನ ಮತ್ತು ಸಮಾವರ್ತನಪ್ರಯೋಗ (ಪತ್ರ ೧೨೪-೧೩೬)",
+        "file": "assets/data/chapters/grantha_baudhayana_prayoga_ratna_mala_moola_c11.txt"
+      },
+      {
+        "id": "grantha_baudhayana_prayoga_ratna_mala_moola_c12",
+        "title": "ಅಧ್ಯಾಯ ೧೨ — ವಿವಾಹಪ್ರಕರಣ (ಜ್ಯೋತಿಷ, ಮುಹೂರ್ತ ಮತ್ತು ಧರ್ಮಶಾಸ್ತ್ರ ನಿರ್ಣಯ) (ಪತ್ರ ೧೩೭-೧೫೭)",
+        "file": "assets/data/chapters/grantha_baudhayana_prayoga_ratna_mala_moola_c12.txt"
+      },
+      {
+        "id": "grantha_baudhayana_prayoga_ratna_mala_moola_c13",
+        "title": "ಅಧ್ಯಾಯ ೧೩ — ವಿವಾಹಪ್ರಯೋಗ: ಸಂಭಾಪೂಜಾ, ವಾಗ್ದಾನ, ಮಧುಪರ್ಕ, ಕನ್ಯಾದಾನ, ಅಕ್ಷತಾರೋಪಣ ಮತ್ತು ವಿವಾಹಹೋಮ (ಪತ್ರ ೧೫೭-೧೭೧)",
+        "file": "assets/data/chapters/grantha_baudhayana_prayoga_ratna_mala_moola_c13.txt"
+      },
+      {
+        "id": "grantha_baudhayana_prayoga_ratna_mala_moola_c14",
+        "title": "ಅಧ್ಯಾಯ ೧೪ — ಗೃಹಪ್ರವೇಶ, ಔಪಾಸನ, ಚತುರ್ಥೀ, ಸ್ಥಾಲೀಪಾಕ, ಸಮಾರೋಪಣ ಮತ್ತು ವೈಶ್ವದೇವಾರಂಭ (ಪತ್ರ ೧೭೧-೧೮೨)",
+        "file": "assets/data/chapters/grantha_baudhayana_prayoga_ratna_mala_moola_c14.txt"
+      },
+      {
+        "id": "grantha_baudhayana_prayoga_ratna_mala_moola_c15",
+        "title": "ಅಧ್ಯಾಯ ೧೫ — ಕುಲದೇವತೋತ್ಥಾಪನ, ವಿವಾಹಪ್ರಾಯಶ್ಚಿತ್ತ, ಪುನರ್ವಿವಾಹ, ಅರ್ಕವಿವಾಹ ಮತ್ತು ರಂಭಾವಿವಾಹ (ಪತ್ರ ೧೮೨-೧೯೦)",
+        "file": "assets/data/chapters/grantha_baudhayana_prayoga_ratna_mala_moola_c15.txt"
+      }
+    ]
   }
 ]
